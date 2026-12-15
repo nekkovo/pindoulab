@@ -7,7 +7,8 @@
 <title>拼拼豆豆子</title>
 <meta name="claude:search" content="A cute pixel virtual-pet themed perler / fuse bead planner for a 221-color bead set. Convert pictures or read existing bead patterns into a bead grid, edit it, follow it board by board in a guided bead-placing mode, record finished pieces, group patterns into albums with a materials list, and keep a stock ledger with restock entries and a restock list. Pastel candy-plastic look with a small pixel mascot.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pixelify+Sans:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&text=%20%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C3%97%C2%B7%E2%80%93%E2%80%94%E2%80%A6%E2%86%92%E2%86%90%E2%86%91%E2%86%93%E2%9C%93&display=swap" rel="stylesheet">
 <script>try{const m=localStorage.getItem('pindou-mode2');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
 <style>
 /* ================= 拼拼豆豆子 · 糖果文具风设计系统 ================= */
@@ -23,7 +24,7 @@
  --sh:0 2px 0 rgba(237,199,187,.55),0 10px 26px rgba(232,140,165,.10);--shp:0 18px 44px rgba(120,60,90,.18);--hi:inset 0 1.5px 0 rgba(255,255,255,.9);
  --bar:rgba(255,246,242,.84);--bad:#EF5A73;--ok:#34B489;--warn:#EFA23A;
  --e:160ms cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
- --font:"Nunito","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--px:"Pixelify Sans","Nunito",monospace;--cute:"ZCOOL KuaiLe","Nunito","PingFang SC",sans-serif;
+ --font:"Nunito","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--px:"DotGothic16","Nunito",monospace;--cute:"ZCOOL KuaiLe","Nunito","PingFang SC",sans-serif;
  color-scheme:light}
 :root[data-mode=dark]{
  --bg:#221B27;--card:#2C2433;--el:#342B3C;--hov:#3F3448;--dots:#2C2433;
@@ -41,7 +42,8 @@
 html{scroll-padding-top:80px}
 body{margin:0;color:var(--t1);font:600 14px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;background-color:var(--bg);background-image:radial-gradient(var(--dots) 1.6px,transparent 1.8px);background-size:24px 24px}
 h1,h2,h3{margin:0;line-height:1.2;font-family:var(--cute);font-weight:400;letter-spacing:.02em}
-.m{font-family:var(--px);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.m{font-family:var(--px);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.m,#tot,.cc h3,.date,#kpi b,.cd-kv b{font-synthesis:none}
 .lbl{font-size:12px;font-weight:600;color:var(--t2)}.mut{color:var(--t3)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{flex:1}
 .wrap{max-width:1320px;margin:0 auto;padding:0 24px}
@@ -594,7 +596,7 @@ function petSVG(mood='normal',size=40){const g=PET_BASE.map(r=>r.split('')),set=
  else if(mood==='sleep'){closed();set(7,11,'m');set(8,11,'m')}
  if(document.documentElement.dataset.mode==='dark'){for(let x=6;x<=11;x++)set(x,1,'c');for(let x=4;x<=12;x++)set(x,2,'c');for(let x=4;x<=12;x++)if(g[3][x]!=='.')set(x,3,x===4||x===12?'o':'c');set(12,0,'y');set(13,0,'y');set(13,1,'y');set(12,1,'c')}
  let r='';g.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(c==='.'){x++;continue}let n=1;while(x+n<16&&row[x+n]===c)n++;r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${PCOL[c]}"/>`;x+=n}});
- const z=mood==='sleep'?`<text x="12.5" y="4" font-size="4" font-family="Pixelify Sans,monospace" fill="#7A6A9E">z</text>`:'';
+ const z=mood==='sleep'?`<text x="12.5" y="4" font-size="4" font-family="DotGothic16,monospace" fill="#7A6A9E">z</text>`:'';
  return`<svg viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges" aria-hidden="true">${r}${z}</svg>`}
 const Pet={base:'normal',cur:null,tab:'add',t:0,
  set(m,ms){this.cur=m;clearTimeout(this.t);petRender(m==='happy'||m==='love');if(ms)this.t=setTimeout(()=>{this.cur=null;petRender()},ms)},
@@ -1367,7 +1369,7 @@ const pinCv=$('#pinCv'),pctx=pinCv.getContext('2d');let pinCs=20,pinM=22;
 function pinDraw(){const B=boards()[PN.bi],W=PN.p.cols,maxW=Math.max(260,$('#pinStage').clientWidth-30),maxH=Math.max(300,innerHeight-260);
  pinCs=Math.max(8,Math.min(48,Math.floor(Math.min((maxW-pinM)/B.w,(maxH-pinM)/B.h)*PN.zoom)));const w=pinM+B.w*pinCs,h=pinM+B.h*pinCs,dpr=w*h>5e6?1:Math.min(2,devicePixelRatio||1);
  pinCv.width=w*dpr;pinCv.height=h*dpr;pinCv.style.width=w+'px';pinCv.style.height=h+'px';const x=pctx;x.setTransform(dpr,0,0,dpr,0,0);
- x.fillStyle=cssv('--mat');x.fillRect(0,0,w,h);x.fillStyle=cssv('--t2');x.font=`700 ${Math.min(11,pinCs*.5)}px "Pixelify Sans",sans-serif`;x.textAlign='center';x.textBaseline='middle';
+ x.fillStyle=cssv('--mat');x.fillRect(0,0,w,h);x.fillStyle=cssv('--t2');x.font=`700 ${Math.min(11,pinCs*.5)}px "DotGothic16",sans-serif`;x.textAlign='center';x.textBaseline='middle';
  for(let i=0;i<B.w;i++){const n=B.x0+i+1;if(pinCs>=16||n%5===0||i===0)x.fillText(n,pinM+i*pinCs+pinCs/2,pinM/2)}
  for(let j=0;j<B.h;j++){const n=B.y0+j+1;if(pinCs>=16||n%5===0||j===0)x.fillText(n,pinM/2,pinM+j*pinCs+pinCs/2)}
  const rowMode=PN.mode==='row',r=Math.min(PN.row,B.h-1);
@@ -1377,7 +1379,7 @@ function pinDraw(){const B=boards()[PN.bi],W=PN.p.cols,maxW=Math.max(260,$('#pin
   const focus=rowMode?j===r:(PN.sel==null||PN.sel===v),pl=isP(k),ex=PN.ex.has(v);
   x.globalAlpha=ex?.12:!focus?.16:pl?.4:1;x.fillStyle=P[v].h;x.beginPath();x.arc(cx,cy,pinCs*.45,0,7);x.fill();
   if(P[v].lab[0]>88||P[v].lab[0]<12){x.strokeStyle=cssv('--rim');x.lineWidth=1;x.stroke()}
-  if(focus&&!pl&&!ex&&pinCs>=18){x.globalAlpha=1;x.fillStyle=P[v].lab[0]>58?'#2a2026':'#fff';x.font=`700 ${Math.floor(pinCs*.32)}px "Pixelify Sans",sans-serif`;x.fillText(P[v].c,cx,cy+.5)}
+  if(focus&&!pl&&!ex&&pinCs>=18){x.globalAlpha=1;x.fillStyle=P[v].lab[0]>58?'#2a2026':'#fff';x.font=`700 ${Math.floor(pinCs*.32)}px "DotGothic16",sans-serif`;x.fillText(P[v].c,cx,cy+.5)}
   if(pl&&focus){x.globalAlpha=1;x.strokeStyle=P[v].lab[0]>58?'#2a2026':'#ffffff';x.lineWidth=Math.max(1.5,pinCs*.09);x.beginPath();x.moveTo(cx-pinCs*.18,cy);x.lineTo(cx-pinCs*.04,cy+pinCs*.14);x.lineTo(cx+pinCs*.2,cy-pinCs*.14);x.stroke()}}
  x.globalAlpha=1;const line=(ev,c,wd)=>{x.strokeStyle=c;x.lineWidth=wd;x.beginPath();for(let i=1;i<B.w;i++)if((B.x0+i)%ev===0){const X=Math.round(pinM+i*pinCs)+.5;x.moveTo(X,pinM);x.lineTo(X,pinM+B.h*pinCs)}for(let j=1;j<B.h;j++)if((B.y0+j)%ev===0){const Y=Math.round(pinM+j*pinCs)+.5;x.moveTo(pinM,Y);x.lineTo(pinM+B.w*pinCs,Y)}x.stroke()};
  line(5,cssv('--g5'),1);line(10,cssv('--g10'),pinCs>=14?2:1);x.strokeStyle=cssv('--bd2');x.lineWidth=1.5;x.strokeRect(pinM+.5,pinM+.5,B.w*pinCs-1,B.h*pinCs-1)}
