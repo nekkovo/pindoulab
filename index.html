@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="拼拼豆豆子">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFF4F1">
+<title>拼拼豆豆子</title>
+<meta name="claude:search" content="A cute pixel virtual-pet themed perler / fuse bead planner for a 221-color bead set. Convert pictures or read existing bead patterns into a bead grid, edit it, follow it board by board in a guided bead-placing mode, record finished pieces, group patterns into albums with a materials list, and keep a stock ledger with restock entries and a restock list. Pastel candy-plastic look with a small pixel mascot.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Pixelify+Sans:wght@500;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<script>try{const m=localStorage.getItem('pindou-mode2');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<style>
+/* ================= 拼拼豆豆子 · 糖果文具风设计系统 ================= */
+:root{
+ --bg:#FFF6F2;--card:#FFFFFF;--el:#FFF9F6;--hov:#FFEFE9;--dots:#FBE3DA;
+ --bd:#F5DFD7;--bd2:#EDC7BB;--sh2:#F0CFC4;
+ --t1:#5A3D48;--t2:#977884;--t3:#C8B0B9;
+ --pink:#FF8FAB;--pinkH:#FF7A9C;--pinkD:#E86A8E;--pinkS:#FFE4EC;--pinkT:#D94F78;
+ --mint:#5ECDA8;--mintS:#DDF6EC;--lemon:#FFD166;--lemonS:#FFF3D1;--lav:#A894FF;--lavS:#EFEAFF;--sky:#8EC9FF;--skyS:#E3F1FF;
+ --stage:#FAF7F4;--peg:#E9E1DC;--mat:#FAF7F4;--d1:#E9E1DC;
+ --habit:#FFEAF0;--habitDot:#FFD3DF;--habitBd:#F7C1CF;
+ --rim:rgba(90,61,72,.2);--g5:rgba(90,61,72,.16);--g10:rgba(90,61,72,.46);--gl:rgba(90,61,72,.06);
+ --sh:0 2px 0 rgba(237,199,187,.55),0 10px 26px rgba(232,140,165,.10);--shp:0 18px 44px rgba(120,60,90,.18);--hi:inset 0 1.5px 0 rgba(255,255,255,.9);
+ --bar:rgba(255,246,242,.84);--bad:#EF5A73;--ok:#34B489;--warn:#EFA23A;
+ --e:160ms cubic-bezier(.2,0,0,1);--spring:cubic-bezier(.34,1.56,.64,1);
+ --font:"Nunito","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--px:"Pixelify Sans","Nunito",monospace;--cute:"ZCOOL KuaiLe","Nunito","PingFang SC",sans-serif;
+ color-scheme:light}
+:root[data-mode=dark]{
+ --bg:#221B27;--card:#2C2433;--el:#342B3C;--hov:#3F3448;--dots:#2C2433;
+ --bd:#43374D;--bd2:#584966;--sh2:#17111C;
+ --t1:#FBEFF4;--t2:#CBB3C2;--t3:#8A7684;
+ --pinkS:rgba(255,143,171,.18);--pinkT:#FFA8C0;--mintS:rgba(94,205,168,.17);--lemonS:rgba(255,209,102,.15);--lavS:rgba(168,148,255,.18);--skyS:rgba(142,201,255,.16);
+ --stage:#1E1B21;--peg:#2D2932;--mat:#1E1B21;--d1:#2D2932;
+ --habit:#4A2D41;--habitDot:#5C3852;--habitBd:#7C4C68;
+ --rim:rgba(255,255,255,.22);--g5:rgba(255,255,255,.18);--g10:rgba(255,255,255,.46);--gl:rgba(255,255,255,.06);
+ --sh:0 2px 0 rgba(0,0,0,.3),0 10px 26px rgba(0,0,0,.28);--shp:0 18px 44px rgba(0,0,0,.5);--hi:inset 0 1.5px 0 rgba(255,255,255,.05);
+ --bar:rgba(34,27,39,.84);color-scheme:dark}
+
+/* ---------- 基础 ---------- */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent;color:var(--t1);font:600 14px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;background-color:var(--bg);background-image:radial-gradient(var(--dots) 1.6px,transparent 1.8px);background-size:24px 24px}
+h1,h2,h3{margin:0;line-height:1.2;font-family:var(--cute);font-weight:400;letter-spacing:.02em}
+.m{font-family:var(--px);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.lbl{font-size:12px;font-weight:600;color:var(--t2)}.mut{color:var(--t3)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{flex:1}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+@media(max-width:700px){.wrap{padding:0 12px}}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:10px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-track{background:transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--bd2) transparent}
+
+/* ---------- 按钮与表单（弹性手感） ---------- */
+button,input,select,textarea{font:inherit;color:inherit}
+button{height:36px;padding:0 16px;border-radius:14px;border:1.5px solid var(--bd2);background:var(--card);box-shadow:0 2px 0 var(--sh2);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:transform 220ms var(--spring),box-shadow 160ms,background var(--e),border-color var(--e),color var(--e)}
+button:hover{background:var(--hov);transform:translateY(-1px);box-shadow:0 3px 0 var(--sh2)}
+button:active{transform:translateY(1px) scale(.97);box-shadow:0 0 0 var(--sh2);transition-duration:80ms}
+button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+button.cta{background:var(--pink);color:#fff;border-color:var(--pinkD);box-shadow:0 2px 0 var(--pinkD),var(--hi)}
+button.cta:hover{background:var(--pinkH);box-shadow:0 3px 0 var(--pinkD),var(--hi)}button.cta:active{box-shadow:0 0 0 var(--pinkD)}
+button.gh{background:transparent;border-color:transparent;box-shadow:none;color:var(--t2)}button.gh:hover{background:var(--hov);color:var(--t1);box-shadow:none}
+button.ic{width:36px;padding:0;justify-content:center}button.sm{height:30px;padding:0 12px;font-size:13px;border-radius:12px}button.sm.ic{width:30px;padding:0}
+input,select,textarea{height:36px;padding:0 12px;border:1.5px solid var(--bd);border-radius:12px;background:var(--el);outline:none;font-weight:600;transition:border-color var(--e),box-shadow var(--e)}
+textarea{height:auto;padding:10px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--pinkS)}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;accent-color:var(--pink);margin:0;box-shadow:none}
+input[type=range]{height:auto;padding:0;border:0;background:transparent;accent-color:var(--pink);box-shadow:none}
+.mini{height:26px!important;padding:0 6px!important;border-radius:9px!important;font-size:12px}
+
+/* ---------- 卡片、分段、标签 ---------- */
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:24px;box-shadow:var(--hi),var(--sh)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--el);border:1.5px solid var(--bd);border-radius:16px}
+.seg button{height:30px;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--t2);box-shadow:none}
+.seg button:hover{background:var(--hov);box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--pinkT);box-shadow:0 2px 0 var(--sh2),0 0 0 1.5px var(--bd2)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:12px;background:var(--el);border:1.5px solid var(--bd);font-size:12px;font-weight:700;color:var(--t2);transition:background var(--e),color var(--e)}
+.chip:has(input:checked){background:var(--pinkS);border-color:transparent;color:var(--pinkT)}
+.sw{--c:#888;display:inline-block;width:20px;height:20px;border-radius:50%;flex:none;vertical-align:middle;background:radial-gradient(circle,var(--card) 0 26%,var(--c) 30%);box-shadow:0 0 0 1px var(--rim),0 1px 2px rgba(0,0,0,.08)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.stt,.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:10px;padding:2px 10px;white-space:nowrap}
+.tag.in{background:var(--mintS);color:var(--ok)}.tag.use{background:var(--pinkS);color:var(--pinkT)}.tag.adjust{background:var(--lavS);color:#7C66E0}.tag.init{background:var(--lemonS);color:#B7851A}
+:root[data-mode=dark] .tag.adjust{color:#C3B6FF}:root[data-mode=dark] .tag.init{color:#FFD98A}
+.info{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:12px;background:var(--lavS);color:var(--t2);font-size:12px;font-family:var(--font)}
+.note{margin:8px 0;padding:8px 12px;border-radius:12px;background:var(--lemonS);color:var(--t1);font-size:12px}.note.bad{background:var(--pinkS)}
+.short{color:var(--bad)}.fine{color:var(--t2)}.pos{color:var(--ok)}.neg{color:var(--bad)}
+
+/* ---------- 表格 ---------- */
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:72px;z-index:1;height:38px;padding:0 12px;background:var(--card);border-bottom:1.5px solid var(--bd);text-align:start;font-size:12px;font-weight:700;color:var(--t2);white-space:nowrap}
+td{height:44px;padding:4px 12px;border-bottom:1px solid var(--bd);text-align:start}
+tbody tr{transition:background var(--e)}tbody tr:hover>td{background:var(--gl)}td.n,th.n{text-align:end}
+.scroll{overflow-x:auto}@media(min-width:701px){.scroll{overflow:visible}}
+@media(max-width:700px){th{position:static}}
+tr.tr td{height:36px;background:var(--el);font-size:12px;color:var(--t2)}tr.tr td:first-child{padding-inline-start:48px}
+tr.done td:not(:first-child){opacity:.45}tr.cl{cursor:pointer}
+.chev{color:var(--t3);transition:transform 260ms var(--spring)}tr.open .chev{transform:rotate(90deg)}
+
+/* ---------- 糖果条纹进度条 ---------- */
+.bar3{height:7px;border-radius:7px;background:var(--hov);overflow:hidden;margin-top:4px;box-shadow:inset 0 1px 1px rgba(0,0,0,.05)}
+.bar3 i{--c:var(--lav);display:block;height:100%;border-radius:7px;background-color:var(--c);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.38) 0 5px,transparent 5px 10px);background-size:28px 28px;animation:candy 1.1s linear infinite;transition:width 420ms var(--spring)}
+.bar3.x i{--c:var(--bad)}
+@keyframes candy{to{background-position:28px 0}}
+
+/* ---------- 豆板预览区（中性奶油 / 浅灰豆板点阵） ---------- */
+.stage,.mat{background-color:var(--stage);background-image:radial-gradient(var(--peg) 1.4px,transparent 1.6px);background-size:12px 12px;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--bd),inset 0 2px 6px rgba(120,80,90,.05)}
+.stage{padding:14px;display:grid;place-items:center;overflow:hidden}
+.mat{aspect-ratio:4/3;padding:12px;display:grid;place-items:center;overflow:hidden;position:relative}
+.mat img{max-width:100%;max-height:100%;image-rendering:pixelated;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.mat .refb{position:absolute;inset-inline-end:8px;bottom:8px;width:48px;height:36px;padding:0;border-radius:10px;overflow:hidden;border:2px solid var(--card);background:var(--el);box-shadow:var(--sh)}
+.mat .refb img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+
+/* ---------- 顶栏与豆豆小屋 ---------- */
+#top{position:sticky;top:0;z-index:20;height:72px;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1.5px solid var(--bd)}
+#top .wrap{height:100%;display:flex;align-items:center;gap:18px}
+#top h1{display:flex;align-items:center;gap:12px;font:400 26px/1 var(--cute);white-space:nowrap;color:var(--t1)}
+.petbox{position:relative;flex:none;width:56px;height:48px;border-radius:16px;display:grid;place-items:center;cursor:pointer;background-color:var(--habit);background-image:radial-gradient(var(--habitDot) 1.3px,transparent 1.5px);background-size:8px 8px;box-shadow:inset 0 0 0 2.5px var(--habitBd),inset 0 2px 6px rgba(200,90,130,.12),0 2px 0 var(--sh2);transition:transform 260ms var(--spring)}
+.petbox:hover{transform:translateY(-1px) rotate(-3deg)}.petbox:active{transform:scale(.94)}
+.petbox #pet{display:block;line-height:0;animation:bob 1.4s steps(2) infinite}
+.petbox.jump #pet{animation:hop .5s steps(5) 2}
+@keyframes bob{50%{transform:translateY(-1px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}70%{transform:translateY(-2px)}}
+#hearts{position:absolute;inset:0;pointer-events:none}
+#hearts i{position:absolute;bottom:20px;width:8px;height:7px;background:#FF5C86;clip-path:polygon(0 25%,25% 0,50% 25%,75% 0,100% 25%,100% 50%,50% 100%,0 50%);opacity:0;animation:heart 1.4s ease-out forwards}
+#hearts i.spk{width:7px;height:7px;background:#FFD166;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes heart{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-32px) scale(1.2)}}
+#petSay{position:absolute;top:calc(100% + 10px);left:-4px;z-index:30;width:max-content;max-width:220px;padding:7px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--bd2);box-shadow:0 2px 0 var(--sh2),var(--shp);font:700 13px/1.45 var(--font);color:var(--t1);white-space:normal;pointer-events:none;opacity:0;transform:translateY(-6px) scale(.9);transform-origin:20px 0;transition:opacity 160ms,transform 320ms var(--spring)}
+#petSay::before{content:"";position:absolute;top:-7px;left:22px;width:12px;height:12px;background:var(--card);border-left:1.5px solid var(--bd2);border-top:1.5px solid var(--bd2);transform:rotate(45deg);border-top-left-radius:3px}
+#petSay.on{opacity:1;transform:none}
+.petbig{display:inline-block;line-height:0;animation:bob 1.6s steps(2) infinite}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#tabs a{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 8px;border-radius:21px;border:1.5px solid transparent;color:var(--t2);text-decoration:none;font-weight:800;white-space:nowrap;transition:background var(--e),color var(--e),transform 260ms var(--spring)}
+#tabs a i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--k);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.1);transition:box-shadow var(--e),transform 300ms var(--spring)}
+#tabs a:hover{background:var(--hov);color:var(--t1)}#tabs a:hover i{transform:scale(1.12) rotate(-8deg)}
+#tabs a[aria-current]{background:color-mix(in srgb,var(--k) 18%,var(--card));border-color:color-mix(in srgb,var(--k) 45%,transparent);color:var(--t1);box-shadow:0 2px 0 color-mix(in srgb,var(--k) 40%,transparent)}
+#tabs a[aria-current] i{box-shadow:inset 0 -3px 0 rgba(0,0,0,.1),inset 0 2px 0 rgba(255,255,255,.6),0 0 0 4px color-mix(in srgb,var(--k) 28%,transparent),0 0 12px var(--k);animation:pop 420ms var(--spring)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+#tabs .m{font-size:11px;line-height:16px;padding:0 6px;border-radius:999px;background:var(--card);border:1.5px solid var(--bd);color:var(--t2)}#tabs .m:empty{display:none}
+#util{margin-inline-start:auto;display:flex;align-items:center;gap:2px}
+#sync{width:36px;height:36px;display:grid;place-items:center;cursor:help}
+@media(max-width:760px){#top .wrap{gap:8px}#tabs a{padding:0 8px 0 6px}#tabs a i{width:18px;height:18px}#top h1{font-size:0}#top h1>span:last-child{display:none}}
+@media(max-width:480px){#sync{display:none}#top .wrap{gap:6px}#tabs{gap:2px}#tabs a{font-size:13px;padding:0 7px 0 5px;gap:5px;height:38px}#tabs a i{width:14px;height:14px}#tabs .m{display:none}.petbox{width:44px;height:40px}.petbox svg{width:32px;height:32px}#util button.ic{width:30px}}
+
+/* ---------- 页面布局 ---------- */
+main section{padding:24px 0 80px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1020px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.pane{padding:20px}.pane>h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;font-size:20px}
+.pane>h2 .m{font-size:12px;color:var(--t2);background:var(--el);border-radius:999px;padding:2px 10px;font-family:var(--px)}.pane>h2 .m:empty{display:none}
+.hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.hd h2{font-size:26px}
+.f{display:grid;gap:4px}.fs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin:14px 0}.fs input,.fs select{width:100%}
+.empty{display:grid;justify-items:center;gap:14px;padding:72px 16px;text-align:center;color:var(--t2)}
+
+/* ---------- 新建图纸 ---------- */
+#t-add.gridMode .ph{display:none!important}
+#drop{padding:30px 16px;border:2px dashed var(--bd2);border-radius:20px;background:var(--el);text-align:center;color:var(--t2);cursor:pointer;transition:background var(--e),border-color var(--e),transform 260ms var(--spring)}
+#drop:hover,#drop.on{background:var(--pinkS);border-color:var(--pink);transform:scale(1.01)}#drop b{color:var(--pinkT)}
+#queue{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px;align-items:center}
+#queue .q{flex:none;display:inline-flex;align-items:center;max-width:200px;border:1.5px solid var(--bd);border-radius:999px;background:var(--card)}
+#queue .q.cur{border-color:var(--pink);background:var(--pinkS);color:var(--pinkT)}
+#queue .q button{display:block;height:28px;max-width:160px;padding:0 4px 0 12px;border:0;background:transparent;box-shadow:none;font-size:12px;line-height:28px;overflow:hidden;text-overflow:ellipsis}
+#queue .q button:hover{transform:none}#queue .q button.x{padding:0 8px;color:var(--t3)}#queue .q button.x:hover{color:var(--bad)}#queue .ok{color:var(--ok)}
+#src{max-width:100%;display:block;touch-action:none;border-radius:4px}
+.presets{display:flex;gap:4px;flex-wrap:wrap}
+details.adj{margin-top:12px;padding:4px 14px;border:1.5px solid var(--bd);border-radius:20px;background:var(--el)}
+details.adj summary{display:flex;align-items:center;gap:8px;padding:8px 0;font-weight:800;list-style:none;cursor:pointer}details.adj summary::-webkit-details-marker{display:none}
+details.adj summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--t2);border-bottom:2px solid var(--t2);transform:rotate(-45deg);transition:transform 300ms var(--spring)}details.adj[open] summary::before{transform:rotate(45deg)}
+.sl{display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:10px;align-items:center;margin:6px 0}.sl output{text-align:end;font-size:12px;color:var(--t2)}
+#tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}#tools .seg button{padding:0 10px}
+#curCol{height:30px;padding:0 10px 0 6px;font-size:13px}
+#outStage{display:block;position:relative;max-height:620px;overflow:auto;text-align:center}
+#out{display:inline-block;vertical-align:top;touch-action:none}
+#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}
+#zoomL{min-width:46px;text-align:center;font-size:12px;color:var(--t2)}
+#tot{font-family:var(--px);font-weight:700}
+#cmp{margin-top:20px}
+#cmpW{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#cmpW .chip button{width:18px;height:18px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--t3);justify-content:center}
+#cmpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.cc{display:grid;gap:8px;padding:12px;transition:border-color var(--e),transform 300ms var(--spring)}.cc:hover{border-color:var(--pink);transform:translateY(-3px) rotate(-.4deg)}
+.cc .mat{aspect-ratio:1;padding:10px;cursor:zoom-in}
+.cc canvas{max-width:100%;max-height:100%;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.cc h3{font-size:18px;font-family:var(--px)}.cc .saved{color:var(--ok);font-size:12px}
+
+/* ---------- 我的图纸 ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.pc{display:grid;gap:10px;padding:12px;transition:border-color var(--e),transform 300ms var(--spring)}.pc:hover{border-color:var(--bd2);transform:translateY(-3px)}
+.pc h3{font-family:var(--font);font-size:15px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:12px;color:var(--t2)}
+.acts{display:flex;flex-wrap:nowrap;gap:2px;align-items:center}.acts button.ic{width:28px;height:28px}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:10px}
+.collage div{display:grid;place-items:center;overflow:hidden;border-radius:8px;background:var(--card);box-shadow:0 1px 0 var(--bd)}
+.collage img{max-width:88%;max-height:88%;image-rendering:pixelated}
+.month{margin:22px 0 10px;font-family:var(--cute);font-size:18px;color:var(--t2)}
+.drow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;margin-bottom:10px}
+.drow .t{width:72px;height:56px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:var(--stage);box-shadow:inset 0 0 0 1.5px var(--bd)}
+.drow .t img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.drow h3{font-family:var(--font);font-size:15px;font-weight:800}.drow .note{margin-top:2px;font-size:13px;color:var(--t2)}
+.date{padding:2px 10px;border-radius:10px;background:var(--pinkS);color:var(--pinkT);font-family:var(--px);font-size:13px;white-space:nowrap}
+
+/* ---------- 相册 ---------- */
+#albDetail .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+#albName{width:min(360px,100%);height:42px;font-size:20px;font-weight:800;background:transparent;border-color:transparent}#albName:hover{border-color:var(--bd2);background:var(--el)}
+.ab{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1020px){.ab{grid-template-columns:minmax(0,1fr)}}
+.mem{display:grid;grid-template-columns:18px 44px minmax(0,1fr) 76px 30px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.mem .t{width:44px;height:36px;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:var(--stage)}.mem .t img{max-width:100%;max-height:100%;image-rendering:pixelated}
+.mem input{height:30px}
+
+/* ---------- 库存 ---------- */
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0}
+#kpi div{padding:16px 18px;border-radius:22px;border-color:transparent;box-shadow:0 2px 0 rgba(0,0,0,.04);transition:transform 300ms var(--spring)}#kpi div:hover{transform:translateY(-2px) rotate(-.5deg)}
+#kpi b{display:block;font-family:var(--px);font-size:28px;font-weight:700;line-height:1.1}
+#kpi div:nth-child(1){background:var(--lavS)}#kpi div:nth-child(2){background:var(--mintS)}#kpi div:nth-child(3){background:var(--pinkS)}#kpi div:nth-child(4){background:var(--lemonS)}
+#stab td input{width:88px;height:30px}
+.lg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 16px;margin-bottom:10px}
+.lg.undone{opacity:.5}.lg.undone .sum{text-decoration:line-through}
+.lg .sum{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:13px}.lg .sum span{display:inline-flex;align-items:center;gap:4px}
+.cd-head{display:flex;gap:14px;align-items:center}.cd-head .sw{width:52px;height:52px}
+.cd-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.cd-kv div{padding:10px 12px;border-radius:14px;background:var(--el)}.cd-kv b{display:block;font-family:var(--px);font-size:20px}
+.cd-list{max-height:220px;overflow:auto;border:1.5px solid var(--bd);border-radius:14px}
+.cd-list div{display:flex;gap:10px;padding:8px 12px;border-bottom:1px solid var(--bd);font-size:13px}.cd-list div:last-child{border-bottom:0}
+
+/* ---------- 拼豆模式 ---------- */
+#pin{position:fixed;inset:0;z-index:35;overflow:auto;background-color:var(--bg);background-image:radial-gradient(var(--dots) 1.6px,transparent 1.8px);background-size:24px 24px}
+.pinTop{position:sticky;top:0;z-index:2;padding:12px 0;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1.5px solid var(--bd)}
+.pinTop h2{font-size:22px}
+.pinBody{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start;padding-top:20px;padding-bottom:40px}
+@media(max-width:900px){.pinBody{grid-template-columns:minmax(0,1fr)}}
+.pinBody h3{margin-bottom:10px;font-size:18px}
+.boards{display:grid;gap:6px}
+.boards button{flex-direction:column;justify-content:center;gap:2px;height:auto;min-height:56px;padding:6px 4px;border-radius:14px;font-size:12px}
+.boards button[aria-pressed=true]{background:var(--pinkS);border-color:var(--pink);color:var(--pinkT)}
+.boards button .bar3{width:80%;margin:2px auto 0}.boards button .bar3 i{--c:var(--mint)}
+#pinStage{display:block;max-height:calc(100vh - 230px);overflow:auto;text-align:center}
+#pinCv{display:inline-block;vertical-align:top;cursor:pointer;touch-action:manipulation}
+.pcl{display:grid;gap:4px;max-height:52vh;overflow:auto;padding-right:4px}
+.pcrow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:center}
+.pcsel{justify-content:flex-start;height:42px;border-radius:12px;box-shadow:none}.pcsel:hover{transform:translateX(2px)}
+.pcsel[aria-pressed=true]{background:var(--pinkS);border-color:var(--pink)}
+.pchk{width:44px;height:42px;padding:0;justify-content:center;border-radius:50%;font-size:18px;color:var(--t3);background:var(--el)}
+.pchk[aria-pressed=true]{background:var(--mint);border-color:#3FAE8A;color:#fff;box-shadow:0 2px 0 #3FAE8A;animation:pop 420ms var(--spring)}
+.pcrow.fin .pcsel{opacity:.55}.pcrow.fin .pcsel b{text-decoration:line-through}
+.pcl .cnt{margin-inline-start:auto;font-size:12px;color:var(--t2)}
+.rowseq{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.rowseq span{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;background:var(--el);border:1.5px solid var(--bd);font-size:12px}
+
+/* ---------- 弹窗、弹出层、选色器 ---------- */
+.ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(60,35,50,.32);backdrop-filter:blur(3px);animation:fade 180ms ease-out}
+.dlg{display:grid;gap:14px;width:min(440px,100%);padding:22px;border-radius:24px;background:var(--card);border:1.5px solid var(--bd2);box-shadow:0 3px 0 var(--sh2),var(--shp);animation:pup 360ms var(--spring)}
+.dlg h3{font-size:19px}
+@keyframes fade{from{opacity:0}}@keyframes pup{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.pop{position:fixed;z-index:50;display:flex;flex-direction:column;max-height:min(470px,80vh);overflow:hidden;border-radius:22px;background:var(--card);border:1.5px solid var(--bd2);box-shadow:0 3px 0 var(--sh2),var(--shp);animation:pup 300ms var(--spring)}
+.pop .li{display:grid;gap:2px;padding:6px;overflow:auto}
+.pop .li label{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px}.pop .li label:hover{background:var(--hov)}
+#pk{width:350px}
+#pk .ph{display:grid;gap:8px;padding:10px;border-bottom:1.5px solid var(--bd)}#pk .ph input{width:100%}
+#pk .pt{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+#pk .pt button{height:26px;padding:0 10px;border:0;border-radius:10px;background:transparent;box-shadow:none;font-size:12px;color:var(--t2)}#pk .pt button[aria-pressed=true]{background:var(--pinkS);color:var(--pinkT)}
+#pk .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:2px;padding:8px;overflow:auto}
+#pk .pg button{display:grid;justify-items:center;gap:1px;height:46px;padding:3px 0;border:0;border-radius:14px;background:transparent;box-shadow:none;font-size:10px;color:var(--t2)}
+#pk .pg button .sw{transition:transform 260ms var(--spring)}
+#pk .pg button:hover{background:var(--hov);color:var(--t1);transform:none}#pk .pg button:hover .sw{transform:scale(1.25) translateY(-1px)}
+#pk .pg button.sel{box-shadow:0 0 0 2px var(--pink);color:var(--pinkT)}
+#pk .pg .lt{grid-column:1/-1;padding:6px 4px 2px;font-size:11px;font-weight:800;color:var(--t3)}
+#pk .pf{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border-top:1.5px solid var(--bd);background:var(--el)}#pk .pf .sw{width:34px;height:34px}
+
+/* ---------- 气泡提示、大图查看、彩纸 ---------- */
+#toast{position:fixed;left:50%;bottom:22px;z-index:60;display:flex;gap:8px;align-items:center;max-width:90vw;padding:8px 16px 8px 10px;border-radius:20px;background:var(--card);border:1.5px solid var(--bd2);box-shadow:0 3px 0 var(--sh2),var(--shp);font-weight:700;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(14px) scale(.92);transition:opacity 160ms,transform 380ms var(--spring)}
+#toast::after{content:"";position:absolute;left:24px;bottom:-8px;width:13px;height:13px;background:var(--card);border-right:1.5px solid var(--bd2);border-bottom:1.5px solid var(--bd2);transform:rotate(45deg);border-bottom-right-radius:3px}
+#toast.on{opacity:1;transform:translateX(-50%)}#toast .tp{line-height:0}
+#viewer{position:fixed;inset:0;z-index:45;overflow:hidden;touch-action:none;background:rgba(30,20,28,.9)}
+#viewer img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;cursor:grab}
+#viewer .vb{position:absolute;top:14px;inset-inline-end:14px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#viewer .vb button{background:rgba(255,255,255,.95);color:#5A3D48;border-color:transparent}#viewer .vb button.del{color:#D94F78}
+#confetti{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+#confetti i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9) 0 24%,var(--c) 28%);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap">
+  <h1><span id="petBox" class="petbox" title="摸摸豆豆" role="button" tabindex="0" aria-label="摸摸豆豆"><span id="pet"></span><span id="hearts"></span><span id="petSay" role="status"></span></span><span>拼拼豆豆子</span></h1>
+  <nav id="tabs" aria-label="主导航">
+    <a href="#add" data-t="add" style="--k:#FF8FAB"><i></i>新建图纸</a>
+    <a href="#library" data-t="library" style="--k:#6FD3B1"><i></i>我的图纸<span class="m" id="nLib"></span></a>
+    <a href="#albums" data-t="albums" style="--k:#8EC9FF"><i></i>相册<span class="m" id="nAlb"></span></a>
+    <a href="#stock" data-t="stock" style="--k:#FFD166"><i></i>库存</a>
+  </nav>
+  <div id="util">
+    <span id="sync" title="正在连接存储…"><span class="dot" style="background:var(--t3)"></span></span>
+    <button class="gh ic" id="modeBtn" title="切换白天 / 夜间模式"></button>
+    <button class="gh ic" id="bkBtn" title="备份数据"><svg class="i" viewBox="0 0 16 16"><path d="M3 10v2.5A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V10M8 2v8M5 7l3 3 3-3"/></svg></button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section id="t-add">
+  <div class="grid2">
+    <div class="card pane">
+      <h2>新建一张图纸</h2>
+      <div class="seg" role="group" aria-label="怎么新建" id="modes" style="margin-bottom:10px">
+        <button data-m="img" aria-pressed="true">图片转换</button>
+        <button data-m="grid" aria-pressed="false">导入现成图纸</button>
+        <button data-m="text" aria-pressed="false">贴色号清单</button>
+        <button data-m="ai" aria-pressed="false">AI 读色号表</button>
+      </div>
+      <p class="lbl" id="modeHint" style="margin:0 0 12px"></p>
+      <div id="m-img">
+        <div id="drop" tabindex="0" role="button">把图片拖进来，或者 <b>点这里选图</b>（可以一次选好几张）<div class="lbl" id="dropSub" style="margin-top:4px"></div></div>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+        <div id="queue"></div>
+        <div id="imgui" hidden>
+          <p class="lbl" id="cropGuide" style="margin:10px 0 8px"></p>
+          <div class="stage"><canvas id="src"></canvas></div>
+          <details class="adj ph" id="adj"><summary>画面调整 <span class="lbl" id="adjSum"></span></summary>
+            <div class="row" style="margin:2px 0 12px"><button class="cta sm" id="oneClick">✿ 一键优化</button><span class="lbl">自动调色、去杂点、合并零星颜色，一键变干净</span></div>
+            <div class="lbl">调颜色</div>
+            <div class="row" style="margin:6px 0 4px"><label class="chip"><input type="checkbox" id="oWB"> 自动白平衡</label><label class="chip"><input type="checkbox" id="oLv"> 自动色阶</label><label class="chip">降噪 <select id="oDn" class="mini"><option value="0">关</option><option value="1">轻一点</option><option value="2">适中</option><option value="3">用力</option></select></label></div>
+            <div class="sl"><span class="lbl">亮度</span><input type="range" id="aB" min="-100" max="100" value="0" aria-label="亮度"><output class="m" for="aB">0</output></div>
+            <div class="sl"><span class="lbl">对比度</span><input type="range" id="aC" min="-100" max="100" value="0" aria-label="对比度"><output class="m" for="aC">0</output></div>
+            <div class="sl"><span class="lbl">饱和度</span><input type="range" id="aS" min="-100" max="100" value="0" aria-label="饱和度"><output class="m" for="aS">0</output></div>
+            <div class="lbl" style="margin-top:10px">精简颜色</div>
+            <div class="row" style="margin:6px 0 4px"><label class="chip">少于 <input id="oMin" class="m mini" type="number" min="0" max="9999" value="0" style="width:58px"> 颗的颜色并进相近色</label><label class="chip"><input type="checkbox" id="dither"> 抖动（渐变多的照片更自然）</label></div>
+            <div class="lbl" style="margin-top:10px">清清杂点</div>
+            <div class="row" style="margin:6px 0 10px"><label class="chip">清掉孤零零的杂点 <select id="oCl" class="mini"><option value="0">关</option><option value="1">轻一点</option><option value="2">适中</option><option value="3">用力</option></select></label><span class="sp"></span><button class="sm gh" id="adjReset">全部恢复原样</button></div>
+          </details>
+          <div class="fs">
+            <label class="f"><span class="lbl" id="colsL">宽度（颗）</span><input id="cols" class="m" type="number" min="1" max="400" value="52"></label>
+            <label class="f"><span class="lbl" id="rowsL">高度（颗）</span><input id="rows" class="m" type="number" min="1" max="400" value="52"></label>
+            <label class="f ph"><span class="lbl">高度怎么算</span><select id="lock"><option value="1">按原图比例</option><option value="0">我自己填</option></select></label>
+            <label class="f ph"><span class="lbl">取色方式</span><select id="how"><option value="mode">主色（像素图用这个）</option><option value="smart">智能（杂色多的图）</option><option value="avg">平均色（照片用这个）</option></select></label>
+            <label class="f ph" title="会挑出最有代表性的几种颜色"><span class="lbl">最多用几种颜色（0 = 不限）</span><input id="maxc" class="m" type="number" min="0" max="221" value="0"></label>
+          </div>
+          <div class="row ph"><span class="lbl">按豆板大小</span><div class="presets"><button class="sm" data-p="52,52">52×52</button><button class="sm" data-p="104,52">104×52</button><button class="sm" data-p="52,104">52×104</button><button class="sm" data-p="104,104">104×104</button></div></div>
+          <div class="row" style="margin-top:14px">
+            <button class="sm ph" id="pix">1 像素 = 1 颗豆</button><button class="sm" id="full">选整张图</button>
+            <label class="chip"><input type="checkbox" id="keepRef" checked> 顺便存下原图</label>
+            <span class="sp"></span><button class="ph" id="cmpBtn">多比几个尺寸</button><button class="cta" id="go">生成图纸</button>
+          </div>
+          <div class="info m" id="cropinfo"></div>
+        </div>
+      </div>
+      <div id="m-text" hidden>
+        <textarea id="paste" rows="8" style="width:100%" class="m" placeholder="A1 120&#10;H7 300&#10;C13 45" aria-label="色号清单"></textarea>
+        <div class="row" style="margin-top:10px"><label class="lbl row">附上原图（可不填）<input type="file" id="textRef" accept="image/*" style="height:auto;padding:6px;max-width:230px"></label><span class="sp"></span><button class="cta" id="parse">读一下清单</button></div>
+        <div id="parseWarn"></div>
+      </div>
+      <div id="m-ai" hidden>
+        <input type="file" id="aifile" accept="image/*" style="height:auto;padding:8px;width:100%" aria-label="选择图纸图片">
+        <div class="row" style="margin-top:10px"><span class="lbl" id="aist"></span><span class="sp"></span><button class="cta" id="aigo" disabled>开始读表</button></div>
+      </div>
+    </div>
+
+    <div class="card pane" id="res">
+      <h2>看看效果，存起来 <span class="m" id="resDim"></span></h2>
+      <div id="resEmpty" class="lbl" style="padding:48px 0;text-align:center"><span class="petbig" data-mood="normal" style="display:block;margin:0 auto 10px"></span>图纸做好后会出现在这里哦</div>
+      <div id="resui" hidden>
+        <div id="edWrap">
+          <div id="tools">
+            <div class="seg" id="toolSeg" role="group" aria-label="编辑工具">
+              <button data-tool="pan" aria-pressed="true" title="查看与拖动（V）">查看</button>
+              <button data-tool="brush" aria-pressed="false" title="画笔（B）">画笔</button>
+              <button data-tool="eraser" aria-pressed="false" title="橡皮：清空格子（E）">橡皮</button>
+              <button data-tool="pick" aria-pressed="false" title="吸管：吸取格子颜色（I）">吸管</button>
+              <button data-tool="fill" aria-pressed="false" title="填充：替换相连的同色区域（G）">填充</button>
+            </div>
+            <button class="sm" id="cleanBtn" title="清理孤立杂点，可撤销">清理杂点</button>
+            <button class="sm" id="curCol" title="当前画笔颜色，点一下换色"><span class="sw"></span><span class="m"></span></button>
+            <span class="sp"></span>
+            <span class="row" style="gap:2px"><button class="sm ic gh" id="undo" title="撤销（Ctrl+Z）"><svg class="i" viewBox="0 0 16 16"><path d="M5 4 2.5 6.5 5 9M2.5 6.5H10a3.5 3.5 0 0 1 0 7H7"/></svg></button>
+            <button class="sm ic gh" id="redo" title="重做（Ctrl+Y）"><svg class="i" viewBox="0 0 16 16"><path d="M11 4l2.5 2.5L11 9M13.5 6.5H6a3.5 3.5 0 0 0 0 7h3"/></svg></button>
+            <button class="sm ic gh" id="zOut" title="缩小">−</button><span id="zoomL" class="m">100%</span><button class="sm ic gh" id="zIn" title="放大">+</button><button class="sm gh" id="zFit">看全图</button></span>
+          </div>
+          <div class="stage" id="outStage"><canvas id="out" data-tool="pan"></canvas></div>
+          <div class="row" style="margin-top:10px" id="outCtl">
+            <label class="chip"><input type="checkbox" id="oCodes"> 显示色号</label>
+            <label class="chip"><input type="checkbox" id="oGuides" checked> 5 格、10 格参考线</label>
+            <label class="chip">豆板分界线 <select id="oSeams" class="mini"><option value="0">不显示</option><option value="52">每 52 格</option><option value="104">每 104 格</option></select></label>
+            <label class="chip"><input type="checkbox" id="oCoords" checked> 导出时带坐标</label>
+            <span class="sp"></span><button class="sm" id="dl"><svg class="i" viewBox="0 0 16 16"><path d="M8 2v8M5 7l3 3 3-3M3 13h10"/></svg>存成图片</button>
+          </div>
+        </div>
+        <div id="refRow" class="row" style="margin-top:12px" hidden><span class="lbl">原图</span><img id="refMini" alt="原图缩略图" style="height:44px;border-radius:10px;border:1.5px solid var(--bd);cursor:zoom-in"><span class="lbl" id="refName"></span><button class="sm gh" id="refDel">删除原图</button></div>
+        <div class="row" style="margin:16px 0 10px;align-items:flex-end">
+          <div><div class="m" style="font-size:32px;font-weight:800;line-height:1;color:var(--pinkT)" id="tot">0</div><div class="lbl m" id="totSub"></div></div>
+          <span class="sp"></span>
+          <label class="f" style="width:220px"><span class="lbl">图纸名字</span><input id="pname" placeholder="例如：小猫杯垫"></label>
+          <label class="f" style="width:84px"><span class="lbl">要做几份</span><input id="pqty" class="m" type="number" min="1" value="1"></label>
+        </div>
+        <div class="row" id="albPick" style="margin-bottom:8px"></div>
+        <div id="bghint"></div>
+        <div class="scroll"><table id="ctab"><thead><tr><th>色号</th><th class="n">颗数</th><th title="勾上就不算进用量，比如不用拼的底色">不拼</th><th>换个颜色</th></tr></thead><tbody></tbody></table></div>
+        <div class="row" style="margin-top:14px"><button class="sm" id="addColor"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>加个色号</button><span class="sp"></span><button class="gh" id="cancel">先不存</button><button class="cta" id="save">存进我的图纸</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card pane" id="cmp" hidden>
+    <h2>多比几个尺寸 <span class="m" id="cmpInfo"></span></h2>
+    <div class="row"><span class="lbl">宽度（颗，高度会按比例算好）</span><div id="cmpW"></div><input id="cmpAdd" class="m" type="number" min="4" max="400" placeholder="加一个宽度" style="width:96px" aria-label="加一个宽度"><button class="sm" id="cmpAddBtn">加上</button><span class="sp"></span><button class="cta" id="cmpGo">再生成一次</button><button class="gh" id="cmpClose">收起</button></div>
+    <div id="cmpGrid"></div>
+  </div>
+</section>
+
+<section id="t-library" hidden>
+  <div class="hd"><h2>我的图纸</h2><div class="seg" id="libView"><button data-v="all" aria-pressed="true">全部图纸</button><button data-v="done" aria-pressed="false">拼好记录</button></div><span class="sp"></span><input id="libFind" placeholder="找找图纸名字" style="width:180px" aria-label="找找图纸名字"></div>
+  <div id="libAll">
+    <div class="row" style="margin-bottom:14px"><div class="seg" id="libSt"><button data-s="" aria-pressed="true">全部</button><button data-s="plan" aria-pressed="false">待拼</button><button data-s="doing" aria-pressed="false">正在拼</button><button data-s="done" aria-pressed="false">拼好啦</button></div><span class="lbl">勾上「算进补货」的图纸，会算进库存页要补的豆子里。</span></div>
+    <div class="gal" id="plist"></div>
+    <div class="empty" id="pnone" hidden><span class="petbig" data-mood="sleep"></span><div>还没有图纸，豆豆先睡一会儿…</div><button class="cta" id="goAdd">做第一张图纸</button></div>
+    <div class="empty" id="pnone2" hidden><div>这里还空空的～</div></div>
+  </div>
+  <div id="libDone" hidden></div>
+</section>
+
+<section id="t-albums" hidden>
+  <div id="albList">
+    <div class="hd"><h2>相册</h2><span class="lbl">一张图纸可以放进好几个相册，每个相册里还能单独设要做几份。</span><span class="sp"></span><button class="cta" id="newAlb"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>新建相册</button></div>
+    <div class="gal" id="alist"></div>
+    <div class="empty" id="anone" hidden><span class="petbig" data-mood="sleep"></span><div>还没有相册～可以按主题收一收，比如「圣诞礼物」。</div><button class="cta" id="newAlb2">新建相册</button></div>
+  </div>
+  <div id="albDetail" hidden>
+    <div class="top"><button class="gh" id="albBack"><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>全部相册</button><input id="albName" aria-label="相册名称"><span class="sp"></span><button class="gh" id="albDel">删除相册</button></div>
+    <div class="ab">
+      <div class="card pane"><h2>图纸 <span class="m" id="memN"></span></h2><div class="row" id="memSelRow" style="margin:-4px 0 6px"><span class="lbl">勾上的图纸才算进右边的总数</span><span class="sp"></span><button class="sm gh" id="memAll">全选</button><button class="sm gh" id="memNone">全不选</button></div><div id="mems"></div><button class="sm" style="margin-top:12px" id="albAdd"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>放图纸进来</button></div>
+      <div class="card pane">
+        <h2>要用的豆子 <span class="m" id="bomSum"></span></h2>
+        <div class="row" style="margin-bottom:10px">
+          <div class="seg" id="beadSize" aria-label="豆子规格"><button data-s="2.6">2.6mm</button><button data-s="5">5mm</button></div>
+          <label class="row lbl">每千颗约 <input id="gPer" class="m" type="number" min="0" step="0.1" style="width:76px"> 克</label>
+          <select id="bomSort" style="width:auto" aria-label="排序方式"><option value="cnt">按用量排序</option><option value="pal">按色号排序</option></select>
+          <input id="bomFind" placeholder="找色号" style="width:100px" class="m" aria-label="找色号">
+          <span class="sp"></span><button class="sm gh" id="bomCopy">复制清单</button><button class="sm gh" id="bomCsv">导出 CSV</button>
+        </div>
+        <div class="lbl" id="bomProg" style="margin-bottom:6px"></div>
+        <div class="scroll"><table id="bom"><thead><tr><th style="width:60px">备好啦</th><th>色号</th><th class="n">颗数</th><th class="n">约重</th><th class="n">家里还有</th></tr></thead><tbody></tbody></table></div>
+        <p class="lbl">点一行能看到哪些图纸用了这个色；「备好啦」的勾会自动记住。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="t-stock" hidden>
+  <div class="hd"><h2>豆子库存</h2><div class="seg" id="stView"><button data-v="over" aria-pressed="true">库存总览</button><button data-v="in" aria-pressed="false">买豆记账</button><button data-v="log" aria-pressed="false">豆子变动</button></div><span class="sp"></span><button class="sm" id="initBtn">设置初始库存</button></div>
+
+  <div id="sv-over">
+    <div class="card pane">
+      <div class="row" style="margin-bottom:12px"><span class="lbl">按哪些图算补货</span><div class="seg" id="dsrc"><button data-d="all">所有还没拼好的</button><button data-d="albums">挑几个相册</button></div><div class="row" id="dalbs"></div></div>
+      <div class="fs" style="margin:0;max-width:640px">
+        <label class="f"><span class="lbl">一包有几颗</span><input id="pack" class="m" type="number" min="1"></label>
+        <label class="f"><span class="lbl">多算损耗（%）</span><input id="margin" class="m" type="number" min="0" max="100"></label>
+        <label class="f"><span class="lbl">每色留底（颗）</span><input id="keep" class="m" type="number" min="0"></label>
+      </div>
+    </div>
+    <div id="kpi"></div>
+    <div class="row" style="margin-bottom:10px">
+      <select id="filter" style="width:auto" aria-label="筛选"><option value="short">只看要补的</option><option value="used">只看会用到的</option><option value="all">全部 221 色</option></select>
+      <input id="find" placeholder="找色号，比如 H7" style="width:170px" class="m" aria-label="找色号"><span class="sp"></span><button class="sm" id="copylist">复制购物清单</button>
+    </div>
+    <div class="card scroll"><table id="stab"><thead><tr><th>色号</th><th class="n">家里还有</th><th class="n">要用掉</th><th class="n">拼完还剩</th><th class="n">建议买</th><th>可以替代</th></tr></thead><tbody></tbody></table></div>
+    <p class="lbl">「要用掉」已经多算了损耗；「建议买」按整包算，保证拼完每色还留着底；「可以替代」是颜色很接近、库存又够的色号。点色号能看详情，直接改「家里还有」的数字会记成一次「手动改数」。</p>
+  </div>
+
+  <div id="sv-in" hidden>
+    <div class="card pane" style="max-width:860px">
+      <h2>买豆记账</h2>
+      <div class="fs" style="margin-top:0">
+        <label class="f"><span class="lbl">哪天买的</span><input id="inDate" type="date"></label>
+        <label class="f"><span class="lbl">在哪家买的（可不填）</span><input id="inShop" list="shopList" placeholder="例如：小舞家"><datalist id="shopList"></datalist></label>
+        <label class="f" style="grid-column:span 2"><span class="lbl">备注（可不填）</span><input id="inNote" placeholder="例如：双十二囤货"></label>
+      </div>
+      <label class="f"><span class="lbl">把买到的色号和数量贴在这里（格式随意）</span><textarea id="inPaste" rows="4" class="m" placeholder="A1 1000、H7 2000"></textarea></label>
+      <div class="row" style="margin:10px 0"><button class="sm" id="inParse">读一下清单</button><button class="sm" id="inPick"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>一个个加色号</button><span class="lbl" id="inWarn"></span></div>
+      <div class="scroll"><table id="intab"><thead><tr><th>色号</th><th class="n">买了几颗</th><th class="n">记完后有</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="row" style="margin-top:14px"><span class="lbl m" id="inSum"></span><span class="sp"></span><button class="gh" id="inClear">清空</button><button class="cta" id="inGo">记一笔入库</button></div>
+    </div>
+  </div>
+
+  <div id="sv-log" hidden>
+    <div class="row" style="margin-bottom:12px"><select id="logType" style="width:auto" aria-label="记录类型"><option value="">全部记录</option><option value="in">买豆入库</option><option value="use">拼完扣豆</option><option value="adjust">手动改数</option><option value="init">初始库存</option></select><input id="logFind" placeholder="按色号找，比如 A1" class="m" style="width:180px" aria-label="按色号找"></div>
+    <div id="logList"></div>
+  </div>
+</section>
+</main>
+
+<div id="pin" hidden>
+  <div class="pinTop"><div class="wrap row">
+    <button class="gh" id="pinX"><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>退出拼豆模式</button>
+    <h2 id="pinName"></h2><span class="info m" id="pinProg" style="margin:0"></span><span class="sp"></span>
+    <label class="chip">豆板大小 <select id="pinBoard" class="mini"><option value="52">52×52</option><option value="104">104×104</option></select></label>
+  </div></div>
+  <div class="wrap pinBody">
+    <aside class="card pane">
+      <h3>选一块豆板</h3>
+      <div id="pinBoards" class="boards"></div><button class="cta" id="pinBoardDone" style="width:100%;margin-top:10px;justify-content:center"></button>
+      <div class="seg" id="pinMode" style="margin:14px 0 10px"><button data-pm="color" aria-pressed="true">按颜色拼</button><button data-pm="row" aria-pressed="false">按行拼</button></div>
+      <div id="pinSide"></div>
+    </aside>
+    <div class="card pane pinMain">
+      <div class="row" style="margin-bottom:10px"><b id="pinBoardName"></b><span class="lbl m" id="pinBoardInfo"></span><span class="sp"></span><button class="sm ic gh" id="pinZOut" title="缩小">−</button><button class="sm ic gh" id="pinZIn" title="放大">+</button><button class="sm gh" id="pinZFit">看全图</button></div>
+      <div class="stage" id="pinStage"><canvas id="pinCv"></canvas></div>
+      <p class="lbl" style="margin:8px 0 0">在图上点任意一颗豆子，就会高亮它的颜色；拼好一个颜色，点右边的圆勾就行。进度会自动保存～</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"><span class="tp"></span><span></span></div>
+<div class="ov" id="dlg" style="z-index:58" hidden><div class="dlg"><h3 id="dlgT"></h3><div id="dlgB" class="lbl" style="font-size:13px"></div><div class="row" style="justify-content:flex-end"><button class="gh" id="dlgN">取消</button><button class="cta" id="dlgY">确定</button></div></div></div>
+<div class="ov" id="doneDlg" hidden><div class="dlg">
+  <h3 id="doneT">拼好啦</h3>
+  <div class="fs" style="margin:0;grid-template-columns:1fr 1fr">
+    <label class="f"><span class="lbl">哪天拼好的</span><input id="doneDate" type="date"></label>
+    <label class="f"><span class="lbl">花了几小时（可不填）</span><input id="doneHrs" class="m" type="number" min="0" step="0.5"></label>
+  </div>
+  <label class="f"><span class="lbl">备注（可不填）</span><textarea id="doneNote" rows="2" placeholder="例如：送给室友的生日礼物"></textarea></label>
+  <label class="chip" id="doneDeductRow"><input type="checkbox" id="doneDeduct" checked> 从库存里扣掉这张图用的豆子（按份数算）</label>
+  <div class="row" style="justify-content:flex-end"><button class="gh" id="doneN">取消</button><button class="cta" id="doneY">拼好啦！</button></div>
+</div></div>
+<div class="ov" id="initDlg" hidden><div class="dlg">
+  <h3>设置初始库存</h3>
+  <label class="row"><input type="radio" name="initM" value="all" checked> 每个色号都设成 <input id="initAll" class="m" type="number" min="0" value="500" style="width:90px"> 颗</label>
+  <label class="row"><input type="radio" name="initM" value="list"> 按清单设（没写到的色号不动）</label>
+  <textarea id="initList" rows="4" class="m" placeholder="A1 500、H7 1000"></textarea>
+  <div class="lbl">会记在「豆子变动」里，随时能撤销。</div>
+  <div class="row" style="justify-content:flex-end"><button class="gh" id="initN">取消</button><button class="cta" id="initY">确定</button></div>
+</div></div>
+<div class="ov" id="colorDlg" hidden><div class="dlg" style="width:min(520px,100%)"><div id="colorBody"></div><div class="row" style="justify-content:flex-end"><button class="gh" id="colorX">关闭</button></div></div></div>
+<div class="ov" id="bk" hidden><div class="dlg">
+  <h3>备份数据</h3>
+  <div class="lbl" style="font-size:13px" id="bkInfo"></div>
+  <div class="row"><button class="cta" id="bkExp">导出备份</button><button id="bkImpBtn">用备份恢复</button><input type="file" id="bkImp" accept=".json,application/json" hidden></div>
+  <div class="lbl">备份里有所有图纸（含网格和原图）、相册、库存、豆子变动和设置。用备份恢复会替换掉现在的全部数据。</div>
+  <div class="row" style="justify-content:flex-end"><button class="gh" id="bkClose">关闭</button></div>
+</div></div>
+<div id="viewer" hidden><img id="vImg" alt="大图预览"><div class="vb"><button class="sm ic" id="vIn" title="放大">+</button><button class="sm ic" id="vOut" title="缩小">−</button><button class="sm" id="vFit">看全图</button><button class="sm del" id="vDel" hidden>删除原图</button><button class="sm" id="vX">关闭</button></div></div>
+
+<script>
+{
+/* ================= 色板与色差（小舞家 221 色，编号与 MARD 相同；色值取自小舞色卡照片，并以 H2 白色做了白平衡） ================= */
+const PAL=[["A1","FDE9C1"],["A2","E9E0B0"],["A3","E5CB68"],["A4","F4DB53"],["A5","F4D350"],["A6","FFBA53"],["A7","F9823A"],["A8","EAC054"],["A9","FDA660"],["A10","FDA049"],["A11","FED37D"],["A12","F8B198"],["A13","FFC150"],["A14","F97340"],["A15","EAE359"],["A16","E6E185"],["A17","E7BF55"],["A18","F1B373"],["A19","C75953"],["A20","E8BA4F"],["A21","FDD881"],["A22","F9E789"],["A23","F2CDB3"],["A24","F4EFAF"],["A25","F1BD70"],["A26","F6AF49"],["B1","E7EF66"],["B2","B0FD74"],["B3","9BE4A2"],["B4","79DC70"],["B5","94DE84"],["B6","8AE5D3"],["B7","64C6C5"],["B8","5AA570"],["B9","2E493C"],["B10","9ACFCE"],["B11","636E49"],["B12","488A71"],["B13","C7E77F"],["B14","DFFC70"],["B15","2A4935"],["B16","D8F9AD"],["B17","A6BA5C"],["B18","EDEB6A"],["B19","6ABEA4"],["B20","E0F9E4"],["B21","6DC3C1"],["B22","40797A"],["B23","242B1F"],["B24","D1E5A1"],["B25","4A685B"],["B26","7B6C37"],["B27","C5D0AA"],["B28","B0F3C3"],["B29","CCE45F"],["B30","DFF4B8"],["B31","BDDDAF"],["B32","A4AF6D"],["C1","DCEDE1"],["C2","B4E3F4"],["C3","C4F0FF"],["C4","AFEAFF"],["C5","5EACE7"],["C6","97C9FF"],["C7","74B2FF"],["C8","5184F6"],["C9","5777FF"],["C10","80DBF5"],["C11","6CCDDF"],["C12","283D65"],["C13","AFD3FF"],["C14","C9E3FF"],["C15","63C3DA"],["C16","324F8B"],["C17","82D3FA"],["C18","335070"],["C19","62ADCB"],["C20","67AEEF"],["C21","B9D1ED"],["C22","77ADBD"],["C23","B9D5FB"],["C24","83C0FF"],["C25","B1EDEE"],["C26","5297CD"],["C27","D6F0FF"],["C28","B2D3F7"],["C29","3B558A"],["D1","B2CBFF"],["D2","94ADF9"],["D3","2035A0"],["D4","2B3F8E"],["D5","984D9C"],["D6","B6A2F7"],["D7","6C4FAD"],["D8","F0E7FF"],["D9","DED4FF"],["D10","2B2854"],["D11","C3D6FF"],["D12","E1B3F5"],["D13","A6309A"],["D14","6C2BA1"],["D15","352C87"],["D16","D6E0FF"],["D17","B0CDFE"],["D18","AF8CDC"],["D19","DACCF0"],["D20","9655D1"],["D21","713196"],["D22","747DE5"],["D23","C5BEEB"],["D24","6C6EE0"],["D25","3637B0"],["D26","E1BCFF"],["E1","FFDED3"],["E2","FFD6F6"],["E3","FFAFCB"],["E4","EB78B4"],["E5","F96EB9"],["E6","F65694"],["E7","C13764"],["E8","FFC8DA"],["E9","FEA0EE"],["E10","E8498A"],["E11","F3CBC7"],["E12","FFC3F4"],["E13","BF4689"],["E14","FAC0AF"],["E15","FFE2E9"],["E16","E7D8D2"],["E17","E0C5DF"],["E18","E1B1C7"],["E19","DCB4D4"],["E20","D2B8C6"],["E21","A17F80"],["E22","A06B87"],["E23","846D80"],["E24","F9DEFF"],["F1","FFB595"],["F2","F6594E"],["F3","F86F5D"],["F4","F04D3F"],["F5","D64038"],["F6","AA5240"],["F7","7F2D37"],["F8","B23536"],["F9","CC5A76"],["F10","B36443"],["F11","45231F"],["F12","FA717A"],["F13","C4492F"],["F14","FEA9A6"],["F15","C0312D"],["F16","F0BAB6"],["F17","E18D6F"],["F18","C26A3F"],["F19","9F3836"],["F20","C48885"],["F21","F8ACBE"],["F22","FFBDCA"],["F23","F67C65"],["F24","FEA5B2"],["F25","F35953"],["G1","FCD7A2"],["G2","FDCA90"],["G3","FFD8AB"],["G4","C1977A"],["G5","FBAE5F"],["G6","ED984E"],["G7","9E6C47"],["G8","5D3F39"],["G9","E7BB79"],["G10","C48D51"],["G11","E9DFAE"],["G12","CDA678"],["G13","C38A64"],["G14","8E7161"],["G15","FDF8DE"],["G16","F4E3CD"],["G17","524747"],["G18","FFF4D5"],["G19","FFCF66"],["G20","B36944"],["G21","AA7C58"],["H1","FCFCFF"],["H2","F8F8F8"],["H3","A5AAB3"],["H4","80848B"],["H5","54545D"],["H6","3A393F"],["H7","212121"],["H8","FFF1F2"],["H9","ECECEC"],["H10","F2EDFB"],["H11","D7D3D4"],["H12","FEF9EC"],["H13","DCCFB7"],["H14","C7CAD0"],["H15","A9BAC7"],["H16","242323"],["H17","D5D6DA"],["H18","DADAD0"],["H19","D1CBBF"],["H20","93969F"],["H21","ECE3D9"],["H22","DEDCDE"],["H23","ACACA1"],["M1","E0ECE9"],["M2","A0BEAD"],["M3","7492A7"],["M4","E8DFD8"],["M5","E9E3C3"],["M6","D7CDB1"],["M7","D1BFBC"],["M8","C5ACB3"],["M9","D1BBA6"],["M10","D0BCCC"],["M11","C3A7D7"],["M12","6D5B63"],["M13","EBAE92"],["M14","E77D64"],["M15","9EA5B4"]];
+function lab(r,g,b){const f=v=>{v/=255;return v>.04045?((v+.055)/1.055)**2.4:v/12.92};const R=f(r),G=f(g),B=f(b);
+ let x=(R*.4124+G*.3576+B*.1805)/.95047,y=R*.2126+G*.7152+B*.0722,z=(R*.0193+G*.1192+B*.9505)/1.08883;
+ const k=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=k(x);y=k(y);z=k(z);return[116*y-16,500*(x-y),200*(y-z)]}
+function de(a,b){const[L1,a1,b1]=a,[L2,a2,b2]=b,rad=Math.PI/180;
+ const C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cm=(C1+C2)/2,G=.5*(1-Math.sqrt(Cm**7/(Cm**7+25**7)));
+ const A1=a1*(1+G),A2=a2*(1+G),c1=Math.hypot(A1,b1),c2=Math.hypot(A2,b2);
+ let h1=Math.atan2(b1,A1)/rad;if(h1<0)h1+=360;let h2=Math.atan2(b2,A2)/rad;if(h2<0)h2+=360;
+ const dL=L2-L1,dC=c2-c1;let dh=0;if(c1*c2){dh=h2-h1;if(dh>180)dh-=360;else if(dh<-180)dh+=360}
+ const dH=2*Math.sqrt(c1*c2)*Math.sin(dh*rad/2),Lm=(L1+L2)/2,cm=(c1+c2)/2;let hm=h1+h2;
+ if(c1*c2){if(Math.abs(h1-h2)>180)hm+=hm<360?360:-360;hm/=2}
+ const T=1-.17*Math.cos((hm-30)*rad)+.24*Math.cos(2*hm*rad)+.32*Math.cos((3*hm+6)*rad)-.2*Math.cos((4*hm-63)*rad);
+ const dt=30*Math.exp(-(((hm-275)/25)**2)),Rc=2*Math.sqrt(cm**7/(cm**7+25**7)),SL=1+.015*(Lm-50)**2/Math.sqrt(20+(Lm-50)**2),SC=1+.045*cm,SH=1+.015*cm*T,RT=-Math.sin(2*dt*rad)*Rc;
+ return Math.sqrt((dL/SL)**2+(dC/SC)**2+(dH/SH)**2+RT*(dC/SC)*(dH/SH))}
+const P=PAL.map(([c,h],i)=>{const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return{c,h:'#'+h,r,g,b,i,lab:lab(r,g,b)}});
+const IDX=Object.fromEntries(P.map(p=>[p.c,p.i]));
+const SER='ABCDEFGHM';
+const order=c=>SER.indexOf(c[0])*100+ +c.slice(1);
+const NEAR={};for(const a of P)NEAR[a.c]=a.c==='H1'?[]:P.filter(b=>b!==a&&b.c!=='H1'&&de(a.lab,b.lab)<3).map(b=>b.c);
+const AUTO=P.filter(p=>p.c!=='H1');            // H1 透明豆不参与自动匹配
+const LUT=new Int16Array(1<<18).fill(-1);       // 18 位 RGB 查找缓存
+function nearest(r,g,b){const k=(r>>2)<<12|(g>>2)<<6|(b>>2);let v=LUT[k];if(v>=0)return v;
+ const L=lab(r,g,b);let best=1e9;for(const p of AUTO){const d=de(L,p.lab);if(d<best){best=d;v=p.i}}LUT[k]=v;return v}
+function nearestFn(allowed){if(!allowed)return nearest;const list=[...allowed].map(i=>P[i]),cache=new Map();
+ return(r,g,b)=>{const k=(r>>2)<<12|(g>>2)<<6|(b>>2);let v=cache.get(k);if(v!==undefined)return v;const L=lab(r,g,b);let best=1e9;for(const p of list){const d=de(L,p.lab);if(d<best){best=d;v=p.i}}cache.set(k,v);return v}}
+
+/* ================= 工具 ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt=n=>Number(n).toLocaleString('zh-CN');
+const sw=c=>`<span class="sw" style="--c:${P[IDX[c]].h}"></span>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ICON={edit:'<path d="M10.5 2.5l3 3-8 8H2.5v-3z"/>',img:'<rect x="2.5" y="3" width="11" height="10" rx="2"/><circle cx="6" cy="6.5" r="1"/><path d="m3 12 3.5-3.5 2.5 2.5 2-2 2.5 2.5"/>',imgx:'<rect x="2.5" y="3" width="11" height="10" rx="2"/><path d="m6 6 4 4M10 6l-4 4"/>',alb:'<path d="M2.5 4.5h4l1.5 1.5h5.5v6.5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1z"/>',check:'<path d="m3 8.5 3 3 7-7"/>',undo:'<path d="M5 4 2.5 6.5 5 9M2.5 6.5H10a3.5 3.5 0 0 1 0 7H7"/>',del:'<path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.5 9h6l.5-9"/>',x:'<path d="m4 4 8 8M12 4l-8 8"/>',chev:'<path d="m6 4 4 4-4 4"/>',sun:'<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>',moon:'<path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/>',grid:'<rect x="2.5" y="2.5" width="11" height="11" rx="2"/><circle cx="5.8" cy="5.8" r=".9"/><circle cx="10.2" cy="5.8" r=".9"/><circle cx="5.8" cy="10.2" r=".9"/><circle cx="10.2" cy="10.2" r=".9"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 16 16">${ICON[n]}</svg>`;
+/* ================= 吉祥物豆豆（原创像素宠物） ================= */
+const PET_BASE=["................","................",".....oooooo.....","...oollllppoo...","..olwllddlpppo..","..olwlddddpppo..",".olllppddpppppo.",".oppppppppppppo.",".opppeeppeepppo.",".opppeeppeepppo.",".opbbppppppbbpo.",".oppppppppppppo.","..oppppppppppo..","...oooooooooo...","...oo......oo...","................"];
+const PCOL={o:'#5A3D48',p:'#FF9DB5',l:'#FFC6D3',w:'#FFFFFF',d:'#E27896',e:'#3B2830',b:'#FF6F91',m:'#3B2830',r:'#FF4F73',s:'#7CC4FF',c:'#B49CFF',y:'#FFE08A',h:'#FF5C86'};
+function petSVG(mood='normal',size=40){const g=PET_BASE.map(r=>r.split('')),set=(x,y,c)=>{g[y][x]=c};
+ const eyes=[[5,8],[6,8],[5,9],[6,9],[9,8],[10,8],[9,9],[10,9]],open=()=>{set(5,8,'w');set(9,8,'w')},closed=()=>{eyes.forEach(([x,y])=>set(x,y,y===9?'e':'p'))};
+ if(mood==='normal'){open();set(6,10,'m');set(9,10,'m');set(7,11,'m');set(8,11,'m')}
+ else if(mood==='blink'){closed();set(6,10,'m');set(9,10,'m');set(7,11,'m');set(8,11,'m')}
+ else if(mood==='happy'||mood==='love'){eyes.forEach(([x,y])=>set(x,y,'p'));[[4,9],[5,8],[6,8],[7,9],[8,9],[9,8],[10,8],[11,9]].forEach(([x,y])=>set(x,y,'e'));[6,7,8,9].forEach(x=>set(x,10,'m'));set(7,11,'r');set(8,11,'r');if(mood==='love'){set(2,10,'b');set(13,10,'b')}}
+ else if(mood==='worried'){set(4,7,'e');set(11,7,'e');set(6,11,'m');set(7,10,'m');set(8,10,'m');set(9,11,'m');set(14,3,'s');set(14,4,'s');set(15,4,'s');set(14,5,'s')}
+ else if(mood==='sleep'){closed();set(7,11,'m');set(8,11,'m')}
+ if(document.documentElement.dataset.mode==='dark'){for(let x=6;x<=11;x++)set(x,1,'c');for(let x=4;x<=12;x++)set(x,2,'c');for(let x=4;x<=12;x++)if(g[3][x]!=='.')set(x,3,x===4||x===12?'o':'c');set(12,0,'y');set(13,0,'y');set(13,1,'y');set(12,1,'c')}
+ let r='';g.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(c==='.'){x++;continue}let n=1;while(x+n<16&&row[x+n]===c)n++;r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${PCOL[c]}"/>`;x+=n}});
+ const z=mood==='sleep'?`<text x="12.5" y="4" font-size="4" font-family="Pixelify Sans,monospace" fill="#7A6A9E">z</text>`:'';
+ return`<svg viewBox="0 0 16 16" width="${size}" height="${size}" shape-rendering="crispEdges" aria-hidden="true">${r}${z}</svg>`}
+const Pet={base:'normal',cur:null,tab:'add',t:0,
+ set(m,ms){this.cur=m;clearTimeout(this.t);petRender(m==='happy'||m==='love');if(ms)this.t=setTimeout(()=>{this.cur=null;petRender()},ms)},
+ setBase(m){if(this.base!==m){this.base=m;if(!this.cur)petRender()}}};
+function petRender(jump){const el=$('#pet');if(!el)return;const m=Pet.cur||Pet.base;el.innerHTML=petSVG(m,40);
+ const box=$('#petBox');box.title={normal:'豆豆：今天也要拼豆哦',happy:'豆豆：做好啦！',love:'豆豆：保存成功，好开心',worried:'豆豆：有颜色不够用了…',sleep:'豆豆：Zzz…'}[m]||'豆豆';
+ if(jump){box.classList.remove('jump');void box.offsetWidth;box.classList.add('jump')}
+ $$('.petbig').forEach(e=>e.innerHTML=petSVG(e.dataset.mood||'normal',72))}
+function petHearts(sp){const h=$('#hearts'),n=sp?5:3;for(let i=0;i<n;i++){const s=document.createElement('i');if(sp&&i%2)s.className='spk';s.style.left=(8+i*(40/n))+'px';s.style.setProperty('--dx',((Math.random()-.5)*24)+'px');s.style.animationDelay=(i*.14)+'s';h.append(s);setTimeout(()=>s.remove(),1700)}}
+setInterval(()=>{if(!Pet.cur&&Pet.base==='normal'&&!document.hidden){$('#pet').innerHTML=petSVG('blink',40);setTimeout(()=>{if(!Pet.cur&&Pet.base==='normal')$('#pet').innerHTML=petSVG('normal',40)},160)}},4200);
+
+function toast(t,kind){const e=$('#toast');e.lastChild.textContent=t;e.firstChild.innerHTML=petSVG(kind==='bad'||kind==='warn'?'worried':kind==='ok'?'happy':'normal',26);if(kind==='bad')Pet.set('worried',2600);e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),kind==='bad'?4200:2400)}
+const fail=(what,e)=>{console.error(what,e);toast(`${what}：${e?.message||e||'未知错误'}`,'bad')};
+function ask(title,body='',yes='确定'){return new Promise(res=>{$('#dlgT').textContent=title;$('#dlgB').textContent=body;$('#dlgY').textContent=yes;$('#dlg').hidden=false;$('#dlgY').focus();
+ const done=v=>{$('#dlg').hidden=true;res(v)};$('#dlgY').onclick=()=>done(true);$('#dlgN').onclick=()=>done(false)})}
+function rle(g){const o=[];let p=g[0],n=0;for(const v of g){if(v===p)n++;else{o.push(p+'*'+n);p=v;n=1}}o.push(p+'*'+n);return o.join(',')}
+function unrle(s,len){const g=new Int16Array(len).fill(-1);let i=0;for(const t of String(s).split(',')){const[v,n]=t.split('*');for(let k=0;k<+n&&i<len;k++)g[i++]=+v}return g}
+function boardFit(w,h){if(w<=52&&h<=52)return'1 块 52×52 豆板';const a=Math.ceil(w/52),b=Math.ceil(h/52);
+ if(w<=104&&h<=104)return`1 块 104×104 豆板（或 ${a}×${b} 块 52×52 豆板）`;return`${Math.ceil(w/104)}×${Math.ceil(h/104)} 块 104 豆板，或 ${a}×${b} 块 52 豆板`}
+let dlCap=null;
+const isStandalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+async function saveFile(blob,name){
+ if(isStandalone()&&navigator.canShare){try{const f=new File([blob],name,{type:blob.type||'application/octet-stream'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e?.name==='AbortError'){toast('已取消');return}console.warn(e)}}
+ if(dlCap){try{await dlCap.save({filename:name,data:blob});return}catch(e){if(/cancel|declin|abort/i.test((e?.code||'')+(e?.message||''))){toast('下载已取消');return}console.warn(e)}}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(e){fail('下载失败',e)}}
+const safeName=s=>(String(s||'').replace(/[\\/:*?"<>|#&'%]/g,'').trim()||'拼豆图纸');
+async function prepImage(file){const max=3000;try{const bm=await createImageBitmap(file);if(file.size<=6e6&&bm.width<=max&&bm.height<=max){bm.close?.();return file}
+ const k=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);bm.close?.();
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.9))}catch(e){return file}}
+const blobToDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b)});
+const dataURLToBlob=async u=>(await fetch(u)).blob();
+
+/* ================= 存储：Claude 账号（db + assets）或本地 IndexedDB ================= */
+const S={projects:[],albums:[],log:[],inv:{stock:{},pack:1000,margin:10,keep:50},prefs:{beadSize:'2.6',gPer:{'2.6':10,'5':60},checklist:{},demand:'all',demandAlbums:[],codes:false,guides:true,seams:0,coords:true,cmpW:[26,39,52,78,104]}};
+P.forEach(p=>S.inv.stock[p.c]=500);
+function cleanProject(p){if(!p||typeof p.id!=='string')return null;const c={};for(const[k,n]of Object.entries(p.counts||{}))if(IDX[k]!==undefined&&+n>0)c[k]=Math.round(+n);
+ p.counts=c;p.qty=Math.max(1,+p.qty|0);p.name=String(p.name||'未命名图纸');p.status=['plan','doing','done'].includes(p.status)?p.status:'plan';p.inc=p.inc!==false;p.created=+p.created||0;
+ if(p.extra){const e={};for(const[k,n]of Object.entries(p.extra))if(IDX[k]!==undefined&&+n>0)e[k]=Math.round(+n);p.extra=e}
+ if(!Array.isArray(p.excl))p.excl=[];return p}
+function cleanAlbum(a){if(!a||typeof a.id!=='string')return null;a.name=String(a.name||'未命名相册');const it={};for(const[k,v]of Object.entries(a.items||{}))it[k]=Math.max(1,+v|0);a.items=it;a.created=+a.created||0;return a}
+const docOf=o=>{const d={};for(const[k,v]of Object.entries(o))if(!k.startsWith('_')&&v!==undefined)d[k]=v;return d};
+
+const Cloud={async init(d,u,a){this.db=d;this.as=a;this.uid=await u.id();if(!this.uid)throw new Error('无法识别用户');const b='data/users/'+this.uid;
+  this.pc=d.collection(b+'/lists/projects');this.ac=d.collection(b+'/lists/albums');this.inv=d.doc(b+'/inventory');this.pref=d.doc(b+'/prefs');this.lc=d.collection(b+'/lists/stocklog');
+  const[ps,as,iv,pf,lg]=await Promise.all([this.pc.get(),this.ac.get(),this.inv.get(),this.pref.get(),this.lc.get()]);
+  return{log:lg.docs.map(x=>({...x.data()})),projects:ps.docs.map(x=>({...x.data()})),albums:as.docs.map(x=>({...x.data()})),inv:iv.exists?{...iv.data()}:null,prefs:pf.exists?{...pf.data()}:null}},
+ async putProject(p){const d=docOf(p);
+  if(p._grid){const s=rle(p._grid);if(s.length>150000&&this.as){if(p._gridDirty||!p.gridAsset){const old=p.gridAsset;const r=await this.as.upload(new Blob([s],{type:'text/plain'}));p.gridAsset=r.id;d.gridAsset=r.id;if(old)this.as.delete(old).catch(()=>{})}delete d.grid}else{d.grid=s;if(p.gridAsset){this.as?.delete(p.gridAsset).catch(()=>{});delete p.gridAsset;delete d.gridAsset}}}
+  p._gridDirty=false;await this.pc.doc(p.id).set(d)},
+ async delProject(p){await this.pc.doc(p.id).delete();if(p.gridAsset)this.as?.delete(p.gridAsset).catch(()=>{})},
+ async loadGrid(p){if(p.grid)return unrle(p.grid,p.cols*p.rows);if(p.gridAsset){const t=await(await fetch('/_blob/'+p.gridAsset)).text();return unrle(t,p.cols*p.rows)}return null},
+ putAlbum(a){return this.ac.doc(a.id).set(docOf(a))},delAlbum(a){return this.ac.doc(a.id).delete()},
+ putInv(v){return this.inv.set(v)},putPrefs(v){return this.pref.set(v)},putLog(e){return this.lc.doc(e.id).set(docOf(e))},
+ async putBlob(b){if(!this.as)throw new Error('当前环境不能保存图片');const r=await this.as.upload(b);return{kind:'asset',id:r.id}},
+ async delBlob(ref){if(ref?.kind==='asset')await this.as?.delete(ref.id)},
+ async blobURL(ref){return ref?.kind==='asset'?'/_blob/'+ref.id:ref?.kind==='data'?ref.url:''},
+ async getBlob(ref){const u=await this.blobURL(ref);return u?(await fetch(u)).blob():null},
+ async clearAll(){for(const p of S.projects)await this.delProject(p);for(const a of S.albums)await this.delAlbum(a);for(const e of S.log)await this.lc.doc(e.id).delete()}};
+
+const Local={async init(){this.idb=await new Promise((res,rej)=>{const r=indexedDB.open('pindou-studio',2);r.onupgradeneeded=()=>{const d=r.result,mk=(n,o)=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,o)};mk('projects',{keyPath:'id'});mk('albums',{keyPath:'id'});mk('kv');mk('blobs');mk('log',{keyPath:'id'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('数据库被其他标签页占用'))});
+  const out={log:await this.all('log'),projects:await this.all('projects'),albums:await this.all('albums'),inv:await this.get('kv','inventory'),prefs:await this.get('kv','prefs')};
+  if(!out.projects.length&&!out.inv){try{const t=localStorage.getItem('pindou-v1');if(t){const o=JSON.parse(t);out.projects=o.projects||[];out.inv=o.inv||null;for(const p of out.projects)await this.put('projects',p);if(out.inv)await this.put('kv',out.inv,'inventory');toast('已把旧版本地数据迁移到 IndexedDB','ok')}}catch(e){console.warn(e)}}
+  this.urls={};return out},
+ req(store,mode,fn){return new Promise((res,rej)=>{const t=this.idb.transaction(store,mode),r=fn(t.objectStore(store));t.oncomplete=()=>res(r?.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('写入被中止（可能空间不足）'))})},
+ all(s){return this.req(s,'readonly',o=>o.getAll())},get(s,k){return this.req(s,'readonly',o=>o.get(k))},put(s,v,k){return this.req(s,'readwrite',o=>k===undefined?o.put(v):o.put(v,k))},del(s,k){return this.req(s,'readwrite',o=>o.delete(k))},
+ async putProject(p){const d=docOf(p);if(p._grid)d.grid=rle(p._grid);delete d.gridAsset;p._gridDirty=false;await this.put('projects',d)},
+ delProject(p){return this.del('projects',p.id)},
+ async loadGrid(p){return p.grid?unrle(p.grid,p.cols*p.rows):null},
+ putAlbum(a){return this.put('albums',docOf(a))},delAlbum(a){return this.del('albums',a.id)},
+ putInv(v){return this.put('kv',v,'inventory')},putPrefs(v){return this.put('kv',v,'prefs')},putLog(e){return this.put('log',docOf(e))},
+ async putBlob(b){const id='b'+uid();await this.put('blobs',b,id);return{kind:'idb',id}},
+ async delBlob(ref){if(ref?.kind==='idb'){await this.del('blobs',ref.id);if(this.urls[ref.id]){URL.revokeObjectURL(this.urls[ref.id]);delete this.urls[ref.id]}}},
+ async blobURL(ref){if(ref?.kind==='data')return ref.url;if(ref?.kind!=='idb')return'';if(this.urls[ref.id])return this.urls[ref.id];const b=await this.get('blobs',ref.id);if(!b)return'';return this.urls[ref.id]=URL.createObjectURL(b)},
+ async getBlob(ref){if(ref?.kind==='idb')return this.get('blobs',ref.id);if(ref?.kind==='data')return dataURLToBlob(ref.url);return null},
+ async clearAll(){for(const s of['projects','albums','blobs','log'])await this.req(s,'readwrite',o=>o.clear())}};
+
+const Mem={async init(){return{log:[],projects:[],albums:[],inv:null,prefs:null}},putLog(){},putProject(){},delProject(){},async loadGrid(p){return p.grid?unrle(p.grid,p.cols*p.rows):null},putAlbum(){},delAlbum(){},putInv(){},putPrefs(){},
+ async putBlob(b){return{kind:'data',url:await blobToDataURL(b)}},delBlob(){},async blobURL(r){return r?.url||''},async getBlob(r){return r?.url?dataURLToBlob(r.url):null},clearAll(){}};
+
+let ST=Mem,ready=false,R=null,editing=null,sample=null;
+function setSync(c,t){$('#sync').title=t;$('#sync').firstChild.style.background=c}
+async function boot(){
+ let data=null;
+ if(window.claude?.use){
+  try{const res=await Promise.race([Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]),new Promise(r=>setTimeout(()=>r(null),10000))]);
+   if(res&&res[0]&&res[1]){data=await Cloud.init(res[0],res[1],res[2]);ST=Cloud;setSync('var(--ok)',res[2]?'数据已同步到你的 Claude 账号':'已同步到你的 Claude 账号（当前不能保存原图）')}}
+  catch(e){console.warn(e);toast('账号存储没连上，先存在这个浏览器里：'+(e?.message||e),'warn')}
+  claude.use('downloads').then(d=>dlCap=d).catch(()=>{});
+  claude.use('sample').then(async s=>{try{if(s&&(await s.limits())?.images){sample=s;$('[data-m=ai]').hidden=false}}catch(e){}}).catch(()=>{});
+ }
+ if(!data){try{data=await Local.init();ST=Local;setSync('var(--warn)','数据存在这个浏览器里，换浏览器前记得导出备份')}catch(e){data=await Mem.init();ST=Mem;setSync('var(--bad)','无法使用本地存储，关闭页面后数据会丢失。请及时导出备份。');fail('本地存储不可用',e)}}
+ S.log=(data.log||[]).filter(e=>e&&e.id&&e.items).sort((a,b)=>b.t-a.t);S.projects=data.projects.map(cleanProject).filter(Boolean);S.albums=data.albums.map(cleanAlbum).filter(Boolean);
+ if(data.inv)S.inv={...S.inv,...data.inv,stock:{...S.inv.stock,...(data.inv.stock||{})}};
+ if(data.prefs)S.prefs={...S.prefs,...data.prefs,gPer:{...S.prefs.gPer,...(data.prefs.gPer||{})}};
+ if(!Array.isArray(S.prefs.cmpW)||!S.prefs.cmpW.length)S.prefs.cmpW=[26,39,52,78,104];
+ ready=true;applyPrefs();renderAll();
+}
+let invT,prefT;
+function saveInv(){clearTimeout(invT);invT=setTimeout(()=>Promise.resolve(ST.putInv(S.inv)).catch(e=>fail('库存没存上',e)),500)}
+function savePrefs(){clearTimeout(prefT);prefT=setTimeout(()=>Promise.resolve(ST.putPrefs(S.prefs)).catch(e=>fail('设置没存上',e)),500)}
+const saveProj=p=>Promise.resolve(ST.putProject(p)).catch(e=>fail('图纸没存上',e));
+const saveAlb=a=>Promise.resolve(ST.putAlbum(a)).catch(e=>fail('相册没存上',e));
+
+/* ================= 主题 ================= */
+function setMode(m){document.documentElement.dataset.mode=m;petRender();$('#modeBtn').innerHTML=ic(m==='dark'?'sun':'moon');try{localStorage.setItem('pindou-mode2',m)}catch(e){}if(R?.grid)drawOut();if(img)drawSrc()}
+$('#modeBtn').onclick=()=>setMode(document.documentElement.dataset.mode==='dark'?'light':'dark');
+
+/* ================= 弹出层与选色器 ================= */
+let popEl=null;
+function closePop(){if(popEl){popEl.remove();popEl=null;document.removeEventListener('pointerdown',popOut,true);document.removeEventListener('keydown',popKey,true)}}
+function popOut(e){if(popEl&&!popEl.contains(e.target))closePop()}
+function popKey(e){if(e.key==='Escape')closePop()}
+function openPop(anchor,el){closePop();popEl=el;el.classList.add('pop');document.body.append(el);
+ const r=anchor.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;let x=Math.min(r.left,innerWidth-w-8),y=r.bottom+6;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);
+ el.style.left=Math.max(8,x)+'px';el.style.top=y+'px';setTimeout(()=>{document.addEventListener('pointerdown',popOut,true);document.addEventListener('keydown',popKey,true)});return el}
+function openPicker(anchor,{allowH1=true,sel=null}={},cb){
+ const el=document.createElement('div');el.id='pk';el.setAttribute('role','dialog');el.setAttribute('aria-label','选择色号');
+ el.innerHTML=`<div class="ph"><input placeholder="找色号，比如 H7" class="m" aria-label="找色号"><div class="pt">${['全部',...SER].map((s,i)=>`<button data-g="${i?s:''}" aria-pressed="${i?'false':'true'}">${s}</button>`).join('')}</div></div><div class="pg"></div><div class="pf"><span class="lbl">把鼠标放到色块上，就能看到颜色</span></div>`;
+ const list=P.filter(p=>allowH1||p.c!=='H1');let g='',q='';
+ const foot=p=>{el.querySelector('.pf').innerHTML=`<span class="sw" style="--c:${p.h}"></span><b class="m">${p.c}</b><span class="m lbl">${p.h.toUpperCase()}</span>${p.c==='H1'?'<span class="lbl">透明豆</span>':''}`};
+ const draw=()=>{const Q=q.trim().toUpperCase();let h='',last='';for(const p of list){if(g&&p.c[0]!==g)continue;if(Q&&!p.c.includes(Q))continue;if(!g&&!Q&&p.c[0]!==last){last=p.c[0];h+=`<div class="lt">${last} 系列</div>`}
+   h+=`<button data-c="${p.c}" class="${p.c===sel?'sel':''}" title="${p.c} ${p.h}"><span class="sw" style="--c:${p.h}"></span><span class="m">${p.c}</span></button>`}
+  el.querySelector('.pg').innerHTML=h||'<div class="lbl" style="grid-column:1/-1;padding:12px">没找到这个色号</div>'};
+ draw();openPop(anchor,el);if(sel)foot(P[IDX[sel]]);const inp=el.querySelector('input');if(matchMedia('(pointer:fine)').matches)inp.focus();
+ inp.oninput=()=>{q=inp.value;draw()};inp.onkeydown=e=>{if(e.key==='Enter'){const b=el.querySelector('.pg button');if(b){closePop();cb(b.dataset.c)}}};
+ el.querySelector('.pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=b.dataset.g;el.querySelectorAll('.pt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+ el.querySelector('.pg').onpointerover=e=>{const b=e.target.closest('button[data-c]');if(b)foot(P[IDX[b.dataset.c]])};
+ el.querySelector('.pg').onclick=e=>{const b=e.target.closest('button[data-c]');if(b){closePop();cb(b.dataset.c)}}}
+
+/* ================= 大图查看器（缩放 / 平移 / 删除原图） ================= */
+const V={s:1,x:0,y:0,pts:new Map(),onDel:null};
+function showViewer(url,onDel){const im=$('#vImg');V.onDel=onDel||null;$('#vDel').hidden=!onDel;im.onload=()=>{$('#viewer').hidden=false;vFit()};im.onerror=()=>toast('图片加载失败','bad');im.src=url}
+async function openViewer(ref,onDel){const u=await ST.blobURL(ref).catch(()=>'');if(!u){toast('找不到原图了','bad');return}showViewer(u,onDel)}
+function vApply(){$('#vImg').style.transform=`translate(${V.x}px,${V.y}px) scale(${V.s})`}
+function vFit(){const im=$('#vImg'),w=im.naturalWidth,h=im.naturalHeight;V.s=Math.min(innerWidth*.92/w,innerHeight*.86/h,8);V.x=(innerWidth-w*V.s)/2;V.y=(innerHeight-h*V.s)/2+20;$('#vImg').style.imageRendering=V.s>2?'pixelated':'auto';vApply()}
+function vZoom(k,cx=innerWidth/2,cy=innerHeight/2){const s=Math.min(60,Math.max(.05,V.s*k));V.x=cx-(cx-V.x)*s/V.s;V.y=cy-(cy-V.y)*s/V.s;V.s=s;$('#vImg').style.imageRendering=V.s>2?'pixelated':'auto';vApply()}
+$('#viewer').onwheel=e=>{e.preventDefault();vZoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)};
+$('#viewer').onpointerdown=e=>{if(e.target.closest('.vb'))return;$('#viewer').setPointerCapture(e.pointerId);V.pts.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+$('#viewer').onpointermove=e=>{if(!V.pts.has(e.pointerId))return;const prev=V.pts.get(e.pointerId);
+ if(V.pts.size===2){const[a,b]=[...V.pts.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y);V.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});const[c,d]=[...V.pts.values()];const d1=Math.hypot(c.x-d.x,c.y-d.y);if(d0>0)vZoom(d1/d0,(c.x+d.x)/2,(c.y+d.y)/2)}
+ else{V.x+=e.clientX-prev.x;V.y+=e.clientY-prev.y;V.pts.set(e.pointerId,{x:e.clientX,y:e.clientY});vApply()}};
+$('#viewer').onpointerup=$('#viewer').onpointercancel=e=>V.pts.delete(e.pointerId);
+$('#vIn').onclick=()=>vZoom(1.3);$('#vOut').onclick=()=>vZoom(1/1.3);$('#vFit').onclick=vFit;$('#vX').onclick=()=>{$('#viewer').hidden=true};
+$('#vDel').onclick=async()=>{if(V.onDel&&await V.onDel())$('#viewer').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').hidden)$('#viewer').hidden=true});
+async function deleteRef(p){if(!p?.ref)return false;if(!await ask(`删掉「${p.name}」的原图？`,'只删原图，图纸和用量都还在。删了就找不回来啦。','删除原图'))return false;
+ try{await ST.delBlob(p.ref);delete p.ref;await ST.putProject(p);if(R&&editing===p.id){R.ref=null;drawRef()}toast('原图删掉啦','ok');if(!$('#t-library').hidden)renderLibrary();return true}catch(e){fail('删除原图失败',e);return false}}
+
+/* ================= 路由 ================= */
+const TABS=['add','library','albums','stock'];
+function route(){let t=(location.hash||'#add').slice(1);if(t==='projects')t='library';if(!TABS.includes(t))t='add';Pet.tab=t;
+ $$('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.t===t));TABS.forEach(x=>$('#t-'+x).hidden=x!==t);closePop();
+ if(!ready)return;if(t==='library')renderLibrary();if(t==='albums')renderAlbums();if(t==='stock')renderStock();if(t==='add'&&img)drawSrc()}
+addEventListener('hashchange',route);
+
+/* ================= 导入方式 ================= */
+$('[data-m=ai]').hidden=true;
+let kind='img';
+const MODE_TXT={img:['把喜欢的照片、插画、像素图变成拼豆图纸，尺寸和效果都能慢慢调。','照片、插画、像素图都可以，支持 PNG / JPG / WebP','在图上拖出想要的范围；拖边角能调大小，拖框里面能整体挪。'],
+ grid:['网上找到的现成图纸（带格子的那种），豆豆帮你一格一格认颜色、数豆子。','截图清楚、没有歪斜的图纸，认得最准','让选框刚好框住格子部分（别框到坐标数字），再填上列数和行数；格线对齐了就能识别啦。'],
+ text:['图纸自带色号清单的话，直接贴进来就能算好用量。'],ai:['图纸上印着色号表？上传给 Claude 读一读，原图也会一起存好。（它只读表格，不会去数格子）']};
+function setKind(m){kind=m;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));const img2=m==='img'||m==='grid';$('#m-img').hidden=!img2;$('#m-text').hidden=m!=='text';$('#m-ai').hidden=m!=='ai';
+ const t=MODE_TXT[m];$('#modeHint').textContent=t[0];if(img2){$('#dropSub').textContent=t[1];$('#cropGuide').textContent=t[2]}
+ $('#t-add').classList.toggle('gridMode',m==='grid');$('#colsL').textContent=m==='grid'?'列数（格）':'宽度（颗）';$('#rowsL').textContent=m==='grid'?'行数（格）':'高度（颗）';$('#go').textContent=m==='grid'?'识别图纸':'生成图纸';
+ if(m==='grid'){$('#lock').value='0';$('#cmp').hidden=true}if(img2&&img){applyAdj();drawSrc()}}
+$$('#modes button').forEach(b=>b.onclick=()=>setKind(b.dataset.m));
+
+/* ================= 图片队列（可移除） ================= */
+let queue=[],cur=-1,img=null,crop=null,scale=1;
+const src=$('#src'),sctx=src.getContext('2d');
+$('#drop').onclick=()=>$('#file').click();
+$('#drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}};
+$('#drop').ondragover=e=>{e.preventDefault();$('#drop').classList.add('on')};$('#drop').ondragleave=()=>$('#drop').classList.remove('on');
+$('#drop').ondrop=e=>{e.preventDefault();$('#drop').classList.remove('on');addFiles(e.dataTransfer.files)};
+$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+function addFiles(fs){const list=[...fs].filter(f=>f.type.startsWith('image/'));if(!list.length){toast('没找到能用的图片','warn');return}const st=queue.length;queue.push(...list.map(f=>({f,name:f.name.replace(/\.[^.]+$/,''),done:false})));drawQueue();if(cur<0||queue[cur]?.done||!img)openQ(st)}
+function drawQueue(){$('#queue').innerHTML=queue.length?queue.map((q,i)=>`<span class="q ${i===cur?'cur':''}"><button data-q="${i}" title="${esc(q.name)}">${q.done?`<span class="ok">✓ </span>`:''}${esc(q.name)}</button><button class="x" data-x="${i}" title="不要这张了" aria-label="移除 ${esc(q.name)}">×</button></span>`).join('')+(queue.length>1?`<button class="sm gh" id="qClear">清空列表</button>`:''):'';
+ $$('#queue [data-q]').forEach(b=>b.onclick=()=>openQ(+b.dataset.q));$$('#queue [data-x]').forEach(b=>b.onclick=()=>removeQ(+b.dataset.x));$('#qClear')&&($('#qClear').onclick=()=>{queue=[];cur=-1;closeImg();drawQueue()})}
+function removeQ(i){queue.splice(i,1);if(i===cur){cur=-1;if(queue.length){const nx=Math.min(i,queue.length-1);openQ(nx);return}closeImg()}else if(i<cur)cur--;drawQueue()}
+function closeImg(){img=null;$('#imgui').hidden=true;$('#cmp').hidden=true}
+function openQ(i){cur=i;editing=null;drawQueue();const q=queue[i],u=URL.createObjectURL(q.f),im=new Image();
+ im.onload=()=>{img=im;URL.revokeObjectURL(u);buildBase();$('#imgui').hidden=false;crop={x:0,y:0,w:im.naturalWidth,h:im.naturalHeight};
+  if(kind==='grid'){$('#lock').value='0'}else if(im.naturalWidth<=104&&im.naturalHeight<=104){$('#cols').value=im.naturalWidth;$('#rows').value=im.naturalHeight;$('#lock').value='0'}else{if(+$('#cols').value<26||+$('#cols').value===im.naturalWidth)$('#cols').value=52;$('#lock').value='1';syncRows()}
+  $('#pname').value=q.name;$('#cmp').hidden=true;drawSrc()};im.onerror=()=>{URL.revokeObjectURL(u);toast('这张图打不开：'+q.name,'bad')};im.src=u}
+
+/* ================= 图片预处理（亮度 / 对比度 / 饱和度） ================= */
+let base=null,work=null,wk=1;  // base: 原图缩放后的像素；work: 调整后的画布
+function buildBase(){const W=img.naturalWidth,H=img.naturalHeight;wk=Math.min(1,1800/Math.max(W,H));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*wk));c.height=Math.max(1,Math.round(H*wk));
+ const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=wk<1;x.drawImage(img,0,0,c.width,c.height);base=x.getImageData(0,0,c.width,c.height);work=c;applyAdj()}
+const adjv=()=>({b:+$('#aB').value/100,c:+$('#aC').value/100,s:+$('#aS').value/100});
+function stats(im){const d=im.data,h=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)],step=Math.max(1,Math.floor(d.length/4/400000))*4;let n=0;
+ for(let i=0;i<d.length;i+=step){if(d[i+3]<128)continue;h[0][d[i]]++;h[1][d[i+1]]++;h[2][d[i+2]]++;n++}
+ const pct=(hh,p)=>{const t=n*p;let a=0;for(let v=0;v<256;v++){a+=hh[v];if(a>=t)return v}return 255};
+ return{lo:h.map(x=>pct(x,.005)),hi:h.map(x=>pct(x,.995))}}
+function denoise(im,lv){const r=lv>=2?2:1,t=[0,40,60,80][lv]*3,passes=lv===3?2:1,W=im.width,H=im.height,a=im.data;   // 保边平滑：只平均颜色相近的邻居
+ for(let p=0;p<passes;p++){const s=new Uint8ClampedArray(a);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;if(s[o+3]<128)continue;const R0=s[o],G0=s[o+1],B0=s[o+2];let sr=0,sg=0,sb=0,n=0;
+   for(let yy=Math.max(0,y-r),ye=Math.min(H-1,y+r);yy<=ye;yy++)for(let xx=Math.max(0,x-r),xe=Math.min(W-1,x+r);xx<=xe;xx++){const q=(yy*W+xx)*4,dd=Math.abs(s[q]-R0)+Math.abs(s[q+1]-G0)+Math.abs(s[q+2]-B0);if(dd<=t){sr+=s[q];sg+=s[q+1];sb+=s[q+2];n++}}
+   a[o]=sr/n;a[o+1]=sg/n;a[o+2]=sb/n}}}
+function applyAdj(){if(!base)return;if(kind==='grid'){work.getContext('2d').putImageData(base,0,0);return}const{b,c,s}=adjv(),wb=$('#oWB').checked,lv=$('#oLv').checked,dn=+$('#oDn').value,x=work.getContext('2d');
+ if(!b&&!c&&!s&&!wb&&!lv&&!dn){x.putImageData(base,0,0);return}const out=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height),d=out.data,cf=1+c,bf=b*96;
+ const st=base._st||(base._st=stats(base));let G=[1,1,1],O=0;   // 自动白平衡 + 自动色阶：每通道线性映射
+ if(wb){const m=(st.hi[0]+st.hi[1]+st.hi[2])/3;G=st.hi.map(h=>Math.min(1.18,Math.max(.85,m/Math.max(1,h))))}
+ if(lv){const lo=Math.min(...st.lo.map((l,i)=>l*G[i])),hi=Math.max(...st.hi.map((h,i)=>h*G[i]));if(hi-lo>24){const k=Math.min(2.5,252/(hi-lo));G=G.map(g=>g*k);O=-lo*k+2}}
+ const lin=wb||lv;
+ for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],bl=d[i+2];if(lin){r=r*G[0]+O;g=g*G[1]+O;bl=bl*G[2]+O}r+=bf;g+=bf;bl+=bf;if(c){r=(r-128)*cf+128;g=(g-128)*cf+128;bl=(bl-128)*cf+128}if(s){const y=.299*r+.587*g+.114*bl;r=y+(r-y)*(1+s);g=y+(g-y)*(1+s);bl=y+(bl-y)*(1+s)}d[i]=r;d[i+1]=g;d[i+2]=bl}
+ if(dn)denoise(out,dn);x.putImageData(out,0,0)}
+const OPT={oWB:'wb',oLv:'lv',oDn:'dn',oMin:'min',oCl:'cl',dither:'dither'};
+function readOpt(){const o={};for(const[id,k]of Object.entries(OPT)){const e=$('#'+id);o[k]=e.type==='checkbox'?e.checked:(+e.value||0)}return o}
+function writeOpt(o){for(const[id,k]of Object.entries(OPT)){const e=$('#'+id);if(e.type==='checkbox')e.checked=!!o?.[k];else e.value=o?.[k]||0}sumAdj()}
+function sumAdj(){const{b,c,s}=adjv(),o=readOpt();$('#adjSum').textContent=(b||c||s||Object.values(o).some(Boolean))?'调过啦':''}
+let adjT;function onAdj(){$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);sumAdj();S.prefs.opt=readOpt();savePrefs();
+ clearTimeout(adjT);adjT=setTimeout(()=>{applyAdj();drawSrc()},150)}
+['aB','aC','aS'].forEach(id=>$('#'+id).oninput=onAdj);Object.keys(OPT).forEach(id=>$('#'+id).onchange=onAdj);$('#oMin').oninput=onAdj;
+$('#adjReset').onclick=()=>{['aB','aC','aS'].forEach(id=>$('#'+id).value=0);writeOpt({});onAdj()};
+$('#oneClick').onclick=()=>{if(!img){toast('先选一张图片吧','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52;
+ writeOpt({wb:true,lv:true,dn:2,min:Math.max(3,Math.round(cols*rows/800)),cl:2,dither:false});$('#how').value='smart';$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
+ busy($('#oneClick'),'优化中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('变干净啦！还可以在「画面调整」里接着微调','ok')})};
+
+/* ================= 框选（可拖边角、可整体移动） ================= */
+function syncRows(){if($('#lock').value==='1'&&crop)$('#rows').value=Math.max(1,Math.round(+$('#cols').value*crop.h/crop.w))}
+$('#cols').oninput=()=>{syncRows();drawSrc()};$('#rows').oninput=()=>{$('#lock').value='0';drawSrc()};$('#lock').onchange=()=>{syncRows();drawSrc()};
+$$('.presets button').forEach(b=>b.onclick=()=>{const[w,h]=b.dataset.p.split(',');$('#cols').value=w;$('#rows').value=h;$('#lock').value='0';drawSrc()});
+function drawSrc(){if(!img||!work)return;const maxW=Math.max(200,$('#imgui .stage').clientWidth-26),W=img.naturalWidth,H=img.naturalHeight;
+ scale=Math.min(maxW/W,560/H);if(scale>1)scale=Math.min(scale,40);
+ src.width=Math.max(1,Math.round(W*scale));src.height=Math.max(1,Math.round(H*scale));sctx.imageSmoothingEnabled=scale<1;sctx.drawImage(work,0,0,src.width,src.height);
+ const c=crop,x=c.x*scale,y=c.y*scale,w=c.w*scale,h=c.h*scale;
+ sctx.fillStyle='rgba(60,35,50,.5)';sctx.fillRect(0,0,src.width,y);sctx.fillRect(0,y+h,src.width,src.height-y-h);sctx.fillRect(0,y,x,h);sctx.fillRect(x+w,y,src.width-x-w,h);
+ const cols=+$('#cols').value||1,rows=+$('#rows').value||1;
+ if(w/cols>=3&&h/rows>=3){sctx.beginPath();for(let i=1;i<cols;i++){const X=Math.round(x+w*i/cols)+.5;sctx.moveTo(X,y);sctx.lineTo(X,y+h)}for(let j=1;j<rows;j++){const Y=Math.round(y+h*j/rows)+.5;sctx.moveTo(x,Y);sctx.lineTo(x+w,Y)}
+  sctx.strokeStyle='rgba(255,126,166,.55)';sctx.lineWidth=1;sctx.stroke()}
+ sctx.strokeStyle='#FF7EA6';sctx.lineWidth=2;sctx.strokeRect(x+1,y+1,w-2,h-2);
+ sctx.fillStyle='#ffffff';sctx.strokeStyle='#FF7EA6';sctx.lineWidth=2;
+ for(const[hx,hy]of[[x,y],[x+w/2,y],[x+w,y],[x,y+h/2],[x+w,y+h/2],[x,y+h],[x+w/2,y+h],[x+w,y+h]]){sctx.beginPath();sctx.arc(hx,hy,5.5,0,7);sctx.fill();sctx.stroke()}
+ $('#cropinfo').textContent=`选区 ${Math.round(c.w)}×${Math.round(c.h)} 像素 → ${cols}×${rows} 颗 · 需要 ${boardFit(cols,rows)}`}
+addEventListener('resize',()=>{if(img)drawSrc();if(R?.grid)drawOut()});
+let drag=null;
+const ptr=e=>{const r=src.getBoundingClientRect();return{x:Math.max(0,Math.min(img.naturalWidth,(e.clientX-r.left)*src.width/r.width/scale)),y:Math.max(0,Math.min(img.naturalHeight,(e.clientY-r.top)*src.height/r.height/scale)),k:src.width/r.width/scale}};
+function hit(p){const t=11*p.k,c=crop,L=Math.abs(p.x-c.x)<t,Rr=Math.abs(p.x-(c.x+c.w))<t,T=Math.abs(p.y-c.y)<t,B=Math.abs(p.y-(c.y+c.h))<t,inX=p.x>c.x-t&&p.x<c.x+c.w+t,inY=p.y>c.y-t&&p.y<c.y+c.h+t;
+ let h='';if(inY){if(L)h+='l';else if(Rr)h+='r'}if(inX){if(T)h+='t';else if(B)h+='b'}if(!h&&p.x>c.x&&p.x<c.x+c.w&&p.y>c.y&&p.y<c.y+c.h)h='move';return h}
+const CUR={l:'ew-resize',r:'ew-resize',t:'ns-resize',b:'ns-resize',lt:'nwse-resize',rb:'nwse-resize',rt:'nesw-resize',lb:'nesw-resize',move:'move'};
+src.onpointerdown=e=>{if(!img)return;src.setPointerCapture(e.pointerId);const p=ptr(e),full=crop.x<1&&crop.y<1&&crop.w>=img.naturalWidth-1&&crop.h>=img.naturalHeight-1,h=full&&hit(p)==='move'?'':hit(p);drag={h:h||'new',p,c:{...crop}};if(!h)crop={x:p.x,y:p.y,w:1,h:1}};
+src.onpointermove=e=>{if(!img)return;const p=ptr(e);if(!drag){src.style.cursor=CUR[hit(p)]||'crosshair';return}
+ const o=drag.c,dx=p.x-drag.p.x,dy=p.y-drag.p.y,W=img.naturalWidth,H=img.naturalHeight,h=drag.h;
+ if(h==='new'){crop={x:Math.min(drag.p.x,p.x),y:Math.min(drag.p.y,p.y),w:Math.max(1,Math.abs(p.x-drag.p.x)),h:Math.max(1,Math.abs(p.y-drag.p.y))}}
+ else if(h==='move'){crop={...o,x:Math.max(0,Math.min(W-o.w,o.x+dx)),y:Math.max(0,Math.min(H-o.h,o.y+dy))}}
+ else{let x1=o.x,y1=o.y,x2=o.x+o.w,y2=o.y+o.h;if(h.includes('l'))x1=Math.min(x2-1,Math.max(0,o.x+dx));if(h.includes('r'))x2=Math.max(x1+1,Math.min(W,o.x+o.w+dx));if(h.includes('t'))y1=Math.min(y2-1,Math.max(0,o.y+dy));if(h.includes('b'))y2=Math.max(y1+1,Math.min(H,o.y+o.h+dy));crop={x:x1,y:y1,w:x2-x1,h:y2-y1}}
+ syncRows();drawSrc()};
+src.onpointerup=()=>{if(drag?.h==='new'&&crop.w<4&&crop.h<4)crop={x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};drag=null;syncRows();drawSrc()};
+$('#full').onclick=()=>{if(!img)return;crop={x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};syncRows();drawSrc()};
+$('#pix').onclick=()=>{if(!img)return;const w=Math.round(crop.w),h=Math.round(crop.h);if(w>400||h>400){toast('超过 400 颗啦，框小一点或者手动填宽度吧','warn');return}$('#cols').value=w;$('#rows').value=h;$('#lock').value='0';drawSrc()};
+
+/* ================= 转换核心（主色 / 平均色 / 抖动） ================= */
+function sampleCrop(cols,rows){const c=crop,cx=c.x*wk,cy=c.y*wk,cw=c.w*wk,ch=c.h*wk,W=Math.max(cols,Math.round(cw)),H=Math.max(rows,Math.round(ch));
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=W<cw;x.drawImage(work,cx,cy,cw,ch,0,0,W,H);return{d:x.getImageData(0,0,W,H).data,W,H}}
+function compute(cols,rows,opt){const g=computeRaw(cols,rows,opt);if(!opt.dither){if(opt.min>0)minMerge(g,opt.min);if(opt.maxc>0)clusterColors(g,opt.maxc)}if(opt.cl)cleanup(g,cols,rows,opt.cl);return g}
+function computeRaw(cols,rows,opt){const{d,W,H}=sampleCrop(cols,rows),how=opt.dither?(opt.how==='smart'?'smart':'avg'):opt.how,grid=new Int16Array(cols*rows),votes=new Int32Array(221),ins=how==='avg'?0:.12,sm=[];
+ const avg=opt.dither?new Float32Array(cols*rows*3):null;
+ let near=nearest;
+ if(opt.dither&&opt.maxc>0){const pre=compute(cols,rows,{...opt,dither:false,how:'avg'});const set=new Set();for(const v of pre)if(v>=0)set.add(v);near=nearestFn(set)}
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+  const x0=i*W/cols,x1=(i+1)*W/cols,y0=j*H/rows,y1=(j+1)*H/rows,ax=x0+(x1-x0)*ins,bx=x1-(x1-x0)*ins,ay=y0+(y1-y0)*ins,by=y1-(y1-y0)*ins;
+  const n=Math.max(1,Math.min(8,Math.ceil(bx-ax))),m=Math.max(1,Math.min(8,Math.ceil(by-ay)));let tr=0,tot=0,sr=0,sg=0,sb=0;if(how==='mode')votes.fill(0);
+  for(let v=0;v<m;v++)for(let u=0;u<n;u++){const px=Math.min(W-1,Math.floor(ax+(bx-ax)*(u+.5)/n)),py=Math.min(H-1,Math.floor(ay+(by-ay)*(v+.5)/m)),o=(py*W+px)*4;
+   tot++;if(d[o+3]<128){tr++;continue}if(how==='avg'){sr+=d[o];sg+=d[o+1];sb+=d[o+2]}else if(how==='smart')sm.push(o);else votes[nearest(d[o],d[o+1],d[o+2])]++}
+  if(how==='smart'&&sm.length){const med=ch=>{const a=sm.map(o=>d[o+ch]).sort((x,y)=>x-y);return a[a.length>>1]},mr=med(0),mg=med(1),mb=med(2);let q=0;   // 智能：以中位色为中心，去掉离群像素再求平均
+   for(const o of sm){if(Math.abs(d[o]-mr)+Math.abs(d[o+1]-mg)+Math.abs(d[o+2]-mb)<=90){sr+=d[o];sg+=d[o+1];sb+=d[o+2];q++}}if(!q){sr=mr;sg=mg;sb=mb;q=1}sr*=(tot-tr)/q;sg*=(tot-tr)/q;sb*=(tot-tr)/q;sm.length=0}
+  const k=j*cols+i;let r=-1;
+  if(tr*2<tot){const q=tot-tr;if(avg){avg[k*3]=sr/q;avg[k*3+1]=sg/q;avg[k*3+2]=sb/q;r=0}else if(how==='avg'||how==='smart')r=nearest(Math.round(sr/q),Math.round(sg/q),Math.round(sb/q));else{let bv=0;for(let t=0;t<221;t++)if(votes[t]>bv){bv=votes[t];r=t}}}
+  grid[k]=r}
+ if(avg){const cl=v=>v<0?0:v>255?255:v;   // Floyd–Steinberg 误差扩散
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i;if(grid[k]<0)continue;const r=cl(avg[k*3]),g=cl(avg[k*3+1]),b=cl(avg[k*3+2]),v=near(Math.round(r),Math.round(g),Math.round(b)),p=P[v];grid[k]=v;
+   const er=r-p.r,eg=g-p.g,eb=b-p.b,push=(ii,jj,w)=>{if(ii<0||ii>=cols||jj>=rows)return;const q=jj*cols+ii;if(grid[q]<0)return;avg[q*3]+=er*w;avg[q*3+1]+=eg*w;avg[q*3+2]+=eb*w};
+   push(i+1,j,7/16);push(i-1,j+1,3/16);push(i,j+1,5/16);push(i+1,j+1,1/16)}}
+ return grid}
+const countOf=g=>{const c=new Map();for(const v of g)if(v>=0)c.set(v,(c.get(v)||0)+1);return c};
+// 按颜色聚类挑出最具代表性的 max 种颜色（加权 k-medoids，距离为 CIEDE2000）
+function clusterColors(grid,max){const cnt=countOf(grid);if(cnt.size<=max)return;const ids=[...cnt.keys()],w=ids.map(i=>cnt.get(i)),n=ids.length;
+ const D=ids.map(a=>ids.map(b=>de(P[a].lab,P[b].lab)**1.5));let sel=[],md=new Float64Array(n).fill(1e9);
+ while(sel.length<max){let best=-1,bg=-1;for(let j=0;j<n;j++){if(sel.includes(j))continue;let gain=0;for(let i=0;i<n;i++){const v=Math.min(md[i],D[i][j]);gain+=w[i]*((md[i]>=1e9?1e4:md[i])-v)}if(gain>bg){bg=gain;best=j}}sel.push(best);for(let i=0;i<n;i++)md[i]=Math.min(md[i],D[i][best])}
+ for(let it=0;it<6;it++){const groups=sel.map(()=>[]);for(let i=0;i<n;i++){let m=1e18,b=0;sel.forEach((j,s)=>{if(D[i][j]<m){m=D[i][j];b=s}});groups[b].push(i)}
+  let ch=false;sel=sel.map((j,s)=>{const g=groups[s];if(!g.length)return j;let bj=j,bc=1e18;for(const c of g){let cost=0;for(const i of g)cost+=w[i]*D[i][c];if(cost<bc){bc=cost;bj=c}}if(bj!==j)ch=true;return bj});if(!ch)break}
+ const map=new Map();for(let i=0;i<n;i++){let m=1e18,b=0;for(const j of sel)if(D[i][j]<m){m=D[i][j];b=j}map.set(ids[i],ids[b])}
+ for(let k=0;k<grid.length;k++)if(grid[k]>=0)grid[k]=map.get(grid[k])}
+// 少于 min 颗的零碎颜色并入最接近的常用色
+function minMerge(grid,min){const cnt=countOf(grid),keep=[...cnt].filter(([,n])=>n>=min).map(([k])=>k);if(!keep.length)return;const map=new Map();
+ for(const[k,n]of cnt){if(n>=min)continue;let b=keep[0],m=1e9;for(const q of keep){const d=de(P[k].lab,P[q].lab);if(d<m){m=d;b=q}}map.set(k,b)}
+ if(map.size)for(let i=0;i<grid.length;i++)if(map.has(grid[i]))grid[i]=map.get(grid[i])}
+// 清理孤立杂点：和周围邻居都不同色的豆子，改成邻居里最多的颜色；细线条会尽量保留
+function cleanup(grid,cols,rows,lv){if(!lv)return 0;const[s,dm,ps]=[[0,0,0],[0,6,1],[0,5,1],[1,5,2]][lv];let changed=0;
+ for(let p=0;p<ps;p++){const g=Int16Array.from(grid);
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=j*cols+i,v=g[k];if(v<0)continue;let same=0,tot=0;const c=new Map();
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const x=i+dx,y=j+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const u=g[y*cols+x];tot++;if(u===v)same++;else c.set(u,(c.get(u)||0)+1)}
+   if(tot<3||same>s)continue;let bu=null,bn=0;for(const[u,n]of c)if(n>bn){bn=n;bu=u}if(bn>=Math.ceil(dm*tot/8)&&grid[k]!==bu){grid[k]=bu;changed++}}}
+ return changed}
+const opts=()=>kind==='grid'?{how:'mode',maxc:0,dither:false,min:0,cl:0}:({how:$('#how').value,maxc:+$('#maxc').value|0,dither:$('#dither').checked,min:+$('#oMin').value|0,cl:+$('#oCl').value|0});
+function bgOf(grid,cols,rows){const edge={},bump=v=>{if(v>=0)edge[v]=(edge[v]||0)+1};for(let i=0;i<cols;i++){bump(grid[i]);bump(grid[(rows-1)*cols+i])}for(let j=0;j<rows;j++){bump(grid[j*cols]);bump(grid[j*cols+cols-1])}
+ const top=Object.entries(edge).sort((a,b)=>b[1]-a[1])[0];return top&&top[1]>2*(cols+rows)*.6?P[+top[0]].c:null}
+function loadResult(cols,rows,grid,name){R={cols,rows,grid,excl:new Set(),extra:{},refFile:$('#keepRef').checked?queue[cur]?.f:null,ref:null,hist:[],fut:[]};editing=null;R.bg=bgOf(grid,cols,rows);if(name)$('#pname').value=name;zoom=1;showResult();Pet.set('happy',1800)}
+$('#go').onclick=()=>{if(!img)return;const cols=Math.min(400,+$('#cols').value|0),rows=Math.min(400,+$('#rows').value|0);if(cols<1||rows<1){toast('先填一下宽和高','warn');return}
+ busy($('#go'),kind==='grid'?'识别中…':'生成中…',()=>loadResult(cols,rows,compute(cols,rows,opts()),queue[cur]?.name))};
+function busy(btn,txt,fn){const t=btn.innerHTML;btn.disabled=true;btn.textContent=txt;setTimeout(()=>{try{fn()}catch(e){fail('处理失败',e)}finally{btn.disabled=false;btn.innerHTML=t}},30)}
+
+/* ================= 多尺寸对比 ================= */
+let cmpRes=[];
+function drawCmpW(){$('#cmpW').innerHTML=S.prefs.cmpW.map((w,i)=>`<span class="chip m">${w}<button data-i="${i}" title="移除这个宽度" aria-label="移除宽度 ${w}">×</button></span>`).join('');
+ $$('#cmpW button').forEach(b=>b.onclick=()=>{S.prefs.cmpW.splice(+b.dataset.i,1);savePrefs();drawCmpW()})}
+$('#cmpAddBtn').onclick=()=>{const v=Math.round(+$('#cmpAdd').value);if(!(v>=4&&v<=400)){toast('宽度要在 4 到 400 之间哦','warn');return}if(!S.prefs.cmpW.includes(v)){S.prefs.cmpW.push(v);S.prefs.cmpW.sort((a,b)=>a-b);savePrefs()}$('#cmpAdd').value='';drawCmpW()};
+$('#cmpAdd').onkeydown=e=>{if(e.key==='Enter')$('#cmpAddBtn').click()};
+$('#cmpBtn').onclick=()=>{if(!img)return;$('#cmp').hidden=false;drawCmpW();runCmp();$('#cmp').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#cmpGo').onclick=()=>runCmp();$('#cmpClose').onclick=()=>{$('#cmp').hidden=true};
+function runCmp(){if(!img)return;const ws=S.prefs.cmpW.slice(0,8);if(!ws.length){toast('至少加一个宽度吧','warn');return}
+ busy($('#cmpGo'),'生成中…',()=>{const o=opts();cmpRes=ws.map(w=>{const h=Math.max(1,Math.round(w*crop.h/crop.w)),grid=compute(w,h,o),cnt=gridCounts(grid);return{w,h,grid,total:Object.values(cnt).reduce((a,b)=>a+b,0),colors:Object.keys(cnt).length,saved:false}});drawCmp()})}
+function drawCmp(){$('#cmpInfo').textContent=`${cmpRes.length} 个尺寸 · ${$('#dither').checked?'抖动':{mode:'主色',smart:'智能',avg:'平均色'}[$('#how').value]}${+$('#maxc').value?` · 最多 ${$('#maxc').value} 色`:''}`;
+ $('#cmpGrid').innerHTML=cmpRes.map((r,i)=>`<article class="card cc" data-i="${i}"><div class="mat" title="点一下放大看看"><canvas></canvas></div><div class="row"><h3 class="m">${r.w}×${r.h}</h3><span class="sp"></span>${r.saved?'<span class="saved">✓ 存好啦</span>':''}</div>
+  <div class="meta m">${fmt(r.total)} 颗 · ${r.colors} 色</div><div class="lbl">${boardFit(r.w,r.h)}</div><div class="row"><button class="cta sm" data-a="use">就用这个</button><button class="sm gh" data-a="big">放大看看</button></div></article>`).join('');
+ $$('#cmpGrid .cc').forEach(el=>{const r=cmpRes[+el.dataset.i],cv=el.querySelector('canvas'),cs=Math.max(1,Math.floor(Math.min(420/r.w,420/r.h)));cv.width=r.w*cs;cv.height=r.h*cs;
+  const x=cv.getContext('2d');for(let k=0;k<r.grid.length;k++){const v=r.grid[k];if(v<0)continue;x.fillStyle=P[v].h;x.fillRect((k%r.w)*cs,Math.floor(k/r.w)*cs,cs,cs)}
+  const big=()=>{const c=document.createElement('canvas'),s=Math.max(4,Math.floor(1600/Math.max(r.w,r.h)));c.width=r.w*s;c.height=r.h*s;paintGrid(c.getContext('2d'),{cols:r.w,rows:r.h,grid:r.grid},{cs:s,guides:true,exp:true});c.toBlob(b=>showViewer(URL.createObjectURL(b)))};
+  el.querySelector('.mat').onclick=big;el.querySelector('[data-a=big]').onclick=big;
+  el.querySelector('[data-a=use]').onclick=()=>{loadResult(r.w,r.h,Int16Array.from(r.grid),`${queue[cur]?.name||'图纸'} ${r.w}×${r.h}`);R.fromCmp=r;$('#res').scrollIntoView({behavior:'smooth',block:'start'})}})}
+
+/* ================= 绘制网格（预览与导出共用） ================= */
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function paintGrid(ctx,g,o){const{cols,rows,grid,excl}=g,{cs,ox=0,oy=0,codes,guides,seams,exp}=o;
+ const V=exp?{mat:'#ffffff',gl:'#e8e8e8',rim:'rgba(0,0,0,.18)',g5:'#b4b4b4',g10:'#4a4a4a',bd:'#4a4a4a'}:{mat:cssv('--mat'),gl:cssv('--gl'),rim:cssv('--rim'),g5:cssv('--g5'),g10:cssv('--g10'),bd:cssv('--bd2')};
+ ctx.fillStyle=V.mat;ctx.fillRect(ox,oy,cols*cs,rows*cs);
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=grid[j*cols+i],x=ox+i*cs,y=oy+j*cs;
+  if(v<0){if(cs>=8&&!exp){ctx.fillStyle=V.gl;ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.12,0,7);ctx.fill()}continue}
+  const p=P[v],ex=excl?.has(p.c);ctx.globalAlpha=ex?.15:1;ctx.fillStyle=p.h;
+  if(cs>=6){ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.46,0,7);ctx.fill();if(!codes&&cs>=10){ctx.fillStyle=V.mat;ctx.globalAlpha=ex?.15:.9;ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.13,0,7);ctx.fill()}
+   if(p.lab[0]>88||p.lab[0]<12){ctx.globalAlpha=ex?.15:1;ctx.strokeStyle=V.rim;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.46-.5,0,7);ctx.stroke()}}
+  else ctx.fillRect(x,y,cs,cs);
+  if(codes&&!ex&&cs>=14){ctx.globalAlpha=1;ctx.fillStyle=p.lab[0]>58?'#2a2026':'#fff';ctx.font=`800 ${Math.max(7,Math.floor(cs*.34))}px Nunito,system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.c,x+cs/2,y+cs/2+.5)}}
+ ctx.globalAlpha=1;
+ const line=(every,color,width)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();for(let i=every;i<cols;i+=every){const X=Math.round(ox+i*cs)+(width%2?.5:0);ctx.moveTo(X,oy);ctx.lineTo(X,oy+rows*cs)}for(let j=every;j<rows;j+=every){const Y=Math.round(oy+j*cs)+(width%2?.5:0);ctx.moveTo(ox,Y);ctx.lineTo(ox+cols*cs,Y)}ctx.stroke()};
+ if(cs>=8)line(1,V.gl,1);
+ if(guides&&cs>=4){line(5,V.g5,1);line(10,V.g10,cs>=12?2:1)}
+ if(seams)line(seams,'#EF5A73',cs>=12?3:2);
+ ctx.strokeStyle=V.bd;ctx.lineWidth=1;ctx.strokeRect(ox+.5,oy+.5,cols*cs-1,rows*cs-1)}
+
+/* ================= 结果面板 + 像素编辑器 ================= */
+const out=$('#out'),octx=out.getContext('2d');let zoom=1,cs0=8,tool='pan',curColor='H7';
+function showResult(){$('#resEmpty').hidden=true;$('#resui').hidden=false;R.hist=R.hist||[];R.fut=R.fut||[];drawOut();drawTable();drawAlbPick();drawRef();updHist();
+ $('#bghint').innerHTML=R.bg&&!R.excl.has(R.bg)?`<div class="note">图的四周几乎都是 ${sw(R.bg)} <b class="m">${R.bg}</b>，大概是背景～不用拼的话，在下面勾上「不拼」就好。</div>`:'';
+ if(innerWidth<1020)$('#res').scrollIntoView({behavior:'smooth',block:'start'})}
+function cellSize(){const maxW=Math.max(240,$('#outStage').clientWidth-26);cs0=Math.max(2,Math.min(maxW/R.cols,560/R.rows));let cs=cs0*zoom;if(S.prefs.codes&&zoom===1)cs=Math.max(cs,18);return Math.max(2,Math.min(64,Math.floor(cs)))}
+function drawOut(){const has=!!R?.grid;$('#edWrap').hidden=!has;$('#resDim').textContent=has?`${R.cols}×${R.rows} · ${boardFit(R.cols,R.rows)}`:'';if(!has)return;
+ const pf=S.prefs,cs=cellSize();R._cs=cs;const big=R.cols*cs*R.rows*cs,dpr=big>6e6?1:Math.min(2,devicePixelRatio||1);
+ out.width=R.cols*cs*dpr;out.height=R.rows*cs*dpr;out.style.width=R.cols*cs+'px';out.style.height=R.rows*cs+'px';
+ octx.setTransform(dpr,0,0,dpr,0,0);paintGrid(octx,R,{cs,codes:pf.codes,guides:pf.guides,seams:+pf.seams});$('#zoomL').textContent=Math.round(cs/cs0*100)+'%'}
+let rq=0;const redraw=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;drawOut()})};
+function applyPrefs(){const pf=S.prefs;if(pf.opt)writeOpt(pf.opt);$('#oCodes').checked=!!pf.codes;$('#oGuides').checked=!!pf.guides;$('#oSeams').value=String(pf.seams||0);$('#oCoords').checked=!!pf.coords;drawCmpW()}
+[['oCodes','codes'],['oGuides','guides'],['oCoords','coords']].forEach(([id,k])=>$('#'+id).onchange=e=>{S.prefs[k]=e.target.checked;savePrefs();if(R?.grid)drawOut()});
+$('#oSeams').onchange=e=>{S.prefs.seams=+e.target.value;savePrefs();if(R?.grid)drawOut()};
+// 工具
+function setTool(t){tool=t;out.dataset.tool=t;$$('#toolSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
+$$('#toolSeg button').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+function setColor(c){curColor=c;$('#curCol .sw').style.setProperty('--c',P[IDX[c]].h);$('#curCol .m').textContent=c}
+$('#curCol').onclick=e=>openPicker(e.currentTarget,{allowH1:true,sel:curColor},c=>{setColor(c);if(tool==='pan'||tool==='eraser'||tool==='pick')setTool('brush')});
+// 缩放
+function setZoom(z,cx,cy){const st=$('#outStage'),oldCs=R._cs||cellSize(),r=st.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;
+ const gx=(st.scrollLeft+cx-12)/oldCs,gy=(st.scrollTop+cy-12)/oldCs;zoom=Math.max(.5,Math.min(12,z));drawOut();const ncs=R._cs;st.scrollLeft=gx*ncs-cx+12;st.scrollTop=gy*ncs-cy+12}
+$('#zIn').onclick=()=>setZoom(zoom*1.4);$('#zOut').onclick=()=>setZoom(zoom/1.4);$('#zFit').onclick=()=>{zoom=1;drawOut()};
+$('#outStage').addEventListener('wheel',e=>{if(!R?.grid||!(e.ctrlKey||e.metaKey||tool!=='pan'))return;e.preventDefault();const r=$('#outStage').getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+// 历史
+function pushHist(){R.hist.push(Int16Array.from(R.grid));if(R.hist.length>80)R.hist.shift();R.fut=[];updHist()}
+function updHist(){$('#undo').disabled=!R?.hist?.length;$('#redo').disabled=!R?.fut?.length}
+function afterEdit(){R._dirty=true;drawTable();updHist()}
+function undo(){if(!R?.hist?.length)return;R.fut.push(R.grid);R.grid=R.hist.pop();drawOut();afterEdit()}
+function redo(){if(!R?.fut?.length)return;R.hist.push(R.grid);R.grid=R.fut.pop();drawOut();afterEdit()}
+$('#undo').onclick=undo;$('#redo').onclick=redo;
+$('#cleanBtn').onclick=()=>{if(!R?.grid)return;pushHist();const n=cleanup(R.grid,R.cols,R.rows,+$('#oCl').value||2);if(n){drawOut();afterEdit();toast(`清掉了 ${n} 颗杂点，不满意可以撤销`,'ok')}else{R.hist.pop();updHist();toast('很干净，没找到杂点')}};
+addEventListener('keydown',e=>{if($('#t-add').hidden||!R?.grid||e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}
+ else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill'}[k];if(m)setTool(m)}});
+// 指针
+const cellAt=e=>{const r=out.getBoundingClientRect(),cs=r.width/R.cols;return{i:Math.floor((e.clientX-r.left)/cs),j:Math.floor((e.clientY-r.top)/cs)}};
+let pd=null;
+function setCell(i,j,v){if(i<0||j<0||i>=R.cols||j>=R.rows)return false;const k=j*R.cols+i;if(R.grid[k]===v)return false;R.grid[k]=v;return true}
+function line(a,b,v){let ch=false,x0=a.i,y0=a.j;const x1=b.i,y1=b.j,dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let er=dx+dy;
+ for(;;){ch=setCell(x0,y0,v)||ch;if(x0===x1&&y0===y1)break;const e2=2*er;if(e2>=dy){er+=dy;x0+=sx}if(e2<=dx){er+=dx;y0+=sy}}return ch}
+function fill(i,j,v){if(i<0||j<0||i>=R.cols||j>=R.rows)return;const W=R.cols,g=R.grid,from=g[j*W+i];if(from===v)return;const st=[j*W+i];
+ while(st.length){const k=st.pop();if(g[k]!==from)continue;g[k]=v;const x=k%W,y=(k/W)|0;if(x>0)st.push(k-1);if(x<W-1)st.push(k+1);if(y>0)st.push(k-W);if(y<R.rows-1)st.push(k+W)}}
+out.onpointerdown=e=>{if(!R?.grid)return;out.setPointerCapture(e.pointerId);const c=cellAt(e),st=$('#outStage');
+ if(tool==='pan'||e.button===1){pd={pan:true,x:e.clientX,y:e.clientY,sl:st.scrollLeft,st:st.scrollTop};out.style.cursor='grabbing';return}
+ if(tool==='pick'){if(c.i>=0&&c.j>=0&&c.i<R.cols&&c.j<R.rows){const v=R.grid[c.j*R.cols+c.i];if(v>=0){setColor(P[v].c);setTool('brush');toast('吸到颜色 '+P[v].c)}}return}
+ if(tool==='fill'){if(c.i<0||c.j<0||c.i>=R.cols||c.j>=R.rows)return;pushHist();fill(c.i,c.j,IDX[curColor]);drawOut();afterEdit();return}
+ const v=tool==='eraser'?-1:IDX[curColor];pushHist();const ch=setCell(c.i,c.j,v);pd={paint:true,last:c,v,ch};if(ch)redraw()};
+out.onpointermove=e=>{if(!pd)return;if(pd.pan){const st=$('#outStage');st.scrollLeft=pd.sl-(e.clientX-pd.x);st.scrollTop=pd.st-(e.clientY-pd.y);return}
+ const c=cellAt(e);if(c.i===pd.last.i&&c.j===pd.last.j)return;if(line(pd.last,c,pd.v)){pd.ch=true;redraw()}pd.last=c};
+out.onpointerup=out.onpointercancel=()=>{if(pd?.paint){if(pd.ch)afterEdit();else{R.hist.pop();updHist()}}pd=null;out.style.cursor=''};
+
+/* ================= 用量表 ================= */
+function gridCounts(g){const o={};for(const v of g)if(v>=0){const c=P[v].c;o[c]=(o[c]||0)+1}return o}
+function rawCounts(){const o=R.grid?gridCounts(R.grid):{...(R.counts||{})};for(const[c,n]of Object.entries(R.extra||{}))o[c]=(o[c]||0)+n;return o}
+function finalCounts(){const o={};for(const[c,n]of Object.entries(rawCounts()))if(!R.excl.has(c)&&n>0)o[c]=n;return o}
+function drawTable(){const raw=rawCounts(),ent=Object.entries(raw).sort((a,b)=>b[1]-a[1]),fromGrid=R.grid?gridCounts(R.grid):{};
+ $('#ctab tbody').innerHTML=ent.map(([c,n])=>{const ex=R.extra?.[c]||0,gc=R.grid?(fromGrid[c]||0):null;
+  const cnt=R.grid?`<span class="m">${fmt(n)}</span>${ex?`<div class="lbl m">图里 ${fmt(gc)} + 手动加 <input type="number" min="0" value="${ex}" data-e class="m" style="width:66px;height:26px;padding:0 6px"></div>`:''}`:`<input type="number" min="0" value="${n}" data-n class="m" style="width:90px;height:30px;text-align:end">`;
+  return`<tr data-c="${c}"><td><div class="row" style="gap:8px">${sw(c)}<b class="m">${c}</b>${c==='H1'?'<span class="lbl">透明</span>':''}</div></td><td class="n">${cnt}</td><td><input type="checkbox" data-x ${R.excl.has(c)?'checked':''} aria-label="不拼 ${c}"></td><td><button class="sm gh" data-r>换成…</button></td></tr>`}).join('')||`<tr><td colspan="4" class="lbl">还没有颜色</td></tr>`;
+ $$('#ctab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;
+  tr.querySelector('[data-x]').onchange=e=>{e.target.checked?R.excl.add(c):R.excl.delete(c);if(R.grid)drawOut();sumUp();if(c===R.bg)$('#bghint').innerHTML=''};
+  const ni=tr.querySelector('[data-n]');if(ni)ni.oninput=()=>{R.counts[c]=Math.max(0,+ni.value|0);sumUp()};
+  const ei=tr.querySelector('[data-e]');if(ei)ei.onchange=()=>{const v=Math.max(0,+ei.value|0);if(v)R.extra[c]=v;else delete R.extra[c];drawTable()};
+  tr.querySelector('[data-r]').onclick=e=>openPicker(e.currentTarget,{allowH1:true,sel:c},to=>replaceColor(c,to))});
+ sumUp()}
+function replaceColor(c,to){if(to===c)return;
+ if(R.grid){const a=IDX[c],b=IDX[to];if(R.grid.includes(a)){pushHist();for(let i=0;i<R.grid.length;i++)if(R.grid[i]===a)R.grid[i]=b;R._dirty=true}}
+ if(R.counts&&R.counts[c]){R.counts[to]=(R.counts[to]||0)+R.counts[c];delete R.counts[c]}
+ if(R.extra?.[c]){R.extra[to]=(R.extra[to]||0)+R.extra[c];delete R.extra[c]}
+ if(R.excl.has(c)){R.excl.delete(c);R.excl.add(to)}if(R.bg===c)R.bg=to;if(R.grid)drawOut();drawTable();updHist();toast(`${c} 都换成 ${to} 啦`,'ok')}
+function sumUp(){const f=finalCounts(),t=Object.values(f).reduce((a,b)=>a+b,0);$('#tot').textContent=fmt(t);$('#totSub').textContent=`颗 · ${Object.keys(f).length} 色${R.grid?` · ${R.cols}×${R.rows}`:''}`}
+$('#addColor').onclick=e=>{if(!R)return;openPicker(e.currentTarget,{allowH1:true},c=>{
+ if(R.grid){R.extra[c]=(R.extra[c]||0)+10;toast(`加上 ${c} 啦，先记 10 颗，可以在表里改`,'ok')}else R.counts[c]=(R.counts[c]||0)+10;drawTable();
+ const inp=$(`#ctab tr[data-c="${c}"] input[data-e],#ctab tr[data-c="${c}"] input[data-n]`);inp?.focus();inp?.select()})};
+$('#cancel').onclick=()=>{R=null;editing=null;$('#resui').hidden=true;$('#resEmpty').hidden=false;$('#resDim').textContent=''};
+let pickAlbs=new Set();
+function drawAlbPick(){const p=editing&&S.projects.find(x=>x.id===editing);pickAlbs=new Set(S.albums.filter(a=>p&&a.items[p.id]).map(a=>a.id));
+ $('#albPick').innerHTML=S.albums.length?`<span class="lbl">加入相册</span>`+S.albums.map(a=>`<label class="chip"><input type="checkbox" data-a="${esc(a.id)}" ${pickAlbs.has(a.id)?'checked':''}>${esc(a.name)}</label>`).join(''):'';
+ $$('#albPick input').forEach(i=>i.onchange=()=>{i.checked?pickAlbs.add(i.dataset.a):pickAlbs.delete(i.dataset.a)})}
+async function drawRef(){const has=R&&(R.refFile||R.ref);$('#refRow').hidden=!has;if(!has)return;
+ if(R.refFile){const u=URL.createObjectURL(R.refFile);$('#refMini').src=u;$('#refName').textContent=R.refFile.name+' · 存图纸时会一起存';$('#refMini').onclick=()=>showViewer(u);$('#refDel').textContent='不存原图';$('#refDel').onclick=()=>{R.refFile=null;drawRef()}}
+ else{$('#refMini').src=await ST.blobURL(R.ref).catch(()=>'');$('#refName').textContent='已存好的原图';const p=S.projects.find(x=>x.id===editing);$('#refMini').onclick=()=>openViewer(R.ref,p?()=>deleteRef(p):null);$('#refDel').textContent='删除原图';$('#refDel').onclick=()=>p&&deleteRef(p)}}
+
+/* ================= 文本与 AI 导入 ================= */
+function parseCounts(t){const o={},bad=new Set();const re=/(^|[^A-Za-z])([A-Za-z])\s*-?\s*(\d{1,3})(?!\d)[^A-Za-z0-9\n]{0,6}?(\d{1,6})/g;let m;
+ while((m=re.exec(t))){const c=m[2].toUpperCase()+(+m[3]);if(IDX[c]===undefined){bad.add(m[2].toUpperCase()+m[3]);continue}o[c]=(o[c]||0)+ +m[4];re.lastIndex=m.index+m[0].length}return{o,bad:[...bad]}}
+$('#parse').onclick=()=>{const{o,bad}=parseCounts($('#paste').value);
+ $('#parseWarn').innerHTML=bad.length?`<div class="note bad">这几个色号不在 221 色里，先跳过啦，看看是不是打错了：<span class="m">${bad.map(esc).join('、')}</span></div>`:'';
+ if(!Object.keys(o).length){toast('没读到色号和数量，检查一下格式？','warn');return}
+ const rf=$('#textRef').files[0]||null;R={grid:null,excl:new Set(),extra:{},counts:o,refFile:rf,ref:null};editing=null;$('#pname').value=rf?rf.name.replace(/\.[^.]+$/,''):'';showResult()};
+$('#aifile').onchange=()=>{$('#aigo').disabled=!$('#aifile').files[0]};
+$('#aigo').onclick=async()=>{const f=$('#aifile').files[0];if(!f||!sample)return;$('#aigo').disabled=true;$('#aist').textContent='豆豆正在读…';
+ try{const v=await sample.json('这是一张拼豆图纸，色号体系与 MARD 相同。请只读取图上印出来的"色号-数量"用量表，不要自己去数格子。色号格式是一个字母（A-H 或 M）加数字，例如 A1、H7、M12。只输出一个 JSON 对象，键是色号，值是整数颗数，例如 {"A1":120,"H7":300}。如果图上没有用量表，输出 {}。',{images:[f],modelTier:'default'});
+  const o={},bad=[];for(const[k,n]of Object.entries(v||{})){const c=String(k).toUpperCase().replace(/\s/g,'');if(IDX[c]===undefined){bad.push(c);continue}if(+n>0)o[c]=Math.round(+n)}
+  if(!Object.keys(o).length){$('#aist').textContent='图里没找到色号表，试试「导入现成图纸」吧。'}
+  else{$('#aist').textContent=`读到 ${Object.keys(o).length} 个色号啦，右边核对一下哦。`+(bad.length?` 还有几个没认出来：${bad.join('、')}`:'');R={grid:null,excl:new Set(),extra:{},counts:o,refFile:f,ref:null};editing=null;$('#pname').value=f.name.replace(/\.[^.]+$/,'');showResult()}}
+ catch(e){$('#aist').textContent=e?.code==='not_granted'?'还没有授权哦。':e?.code==='rate_limited'?'读得太频繁啦，歇一会儿再试。':'没读出来：'+(e?.message||e)}
+ finally{$('#aigo').disabled=false}};
+
+/* ================= 保存 ================= */
+function thumbOf(g,excl){const t=document.createElement('canvas'),cs=Math.max(1,Math.floor(Math.min(200/g.cols,200/g.rows)));t.width=g.cols*cs;t.height=g.rows*cs;const x=t.getContext('2d');
+ for(let i=0;i<g.grid.length;i++){const v=g.grid[i];if(v<0||excl?.has(P[v].c))continue;x.fillStyle=P[v].h;x.fillRect((i%g.cols)*cs,Math.floor(i/g.cols)*cs,cs,cs)}return t.toDataURL('image/png')}
+$('#save').onclick=async()=>{if(!R)return;const counts=finalCounts();if(!Object.keys(counts).length){toast('还没有要算的颜色呢','warn');return}
+ $('#save').disabled=true;
+ try{const old=editing&&S.projects.find(p=>p.id===editing);
+  const p=old||{id:'p'+uid(),created:Date.now(),status:'plan',inc:true,deducted:false};
+  p.name=$('#pname').value.trim()||'未命名图纸';p.qty=Math.max(1,+$('#pqty').value|0);p.counts=counts;p.excl=[...R.excl];p.extra={...R.extra};
+  if(R.grid){p.cols=R.cols;p.rows=R.rows;p._grid=Int16Array.from(R.grid);p._gridDirty=true;p.thumb=thumbOf(R,R.excl);delete p.grid}else if(!old){delete p.cols;delete p.rows}
+  if(R.refFile){try{const b=await prepImage(R.refFile);const ref=await ST.putBlob(b);if(old?.ref)ST.delBlob(old.ref).catch(()=>{});p.ref=ref}catch(e){fail('原图没存上',e)}}
+  await ST.putProject(p);if(!old)S.projects.push(p);
+  for(const a of S.albums){const has=!!a.items[p.id],want=pickAlbs.has(a.id);if(has!==want){if(want)a.items[p.id]=1;else delete a.items[p.id];saveAlb(a)}}
+  toast(old?'图纸改好啦':'存好啦！在「我的图纸」里','ok');{const[cx,cy]=at($('#save'));confetti(cx,cy)}renderCounts();Pet.set('love',2200);petHearts();
+  if(R.fromCmp){R.fromCmp.saved=true;drawCmp();editing=null;R=null;$('#resui').hidden=true;$('#resEmpty').hidden=false;$('#resDim').textContent='';$('#pqty').value=1;$('#cmp').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(cur>=0&&queue[cur]&&!old){queue[cur].done=true;const nx=queue.findIndex(q=>!q.done);drawQueue();if(nx>=0)openQ(nx)}
+  editing=null;R=null;$('#resui').hidden=true;$('#resEmpty').hidden=false;$('#resDim').textContent='';$('#pqty').value=1;$('#textRef').value='';$('#parseWarn').innerHTML=''}
+ catch(e){fail('保存失败',e)}finally{$('#save').disabled=false}};
+
+/* ================= 导出 PNG（白底 + 参考线 + 坐标 + 接缝） ================= */
+$('#dl').onclick=()=>{if(!R?.grid)return;exportPNG(R,$('#pname').value||'拼豆图纸')};
+function exportPNG(g,name){const pf=S.prefs,big=Math.max(g.cols,g.rows),cs=big>150?16:big>80?20:24,pad=24,cw=pf.coords?Math.max(22,cs):0,head=64;
+ const f={};for(const v of g.grid)if(v>=0&&!g.excl?.has(P[v].c)){const c=P[v].c;f[c]=(f[c]||0)+1}for(const[c,n]of Object.entries(g.extra||{}))if(!g.excl?.has(c))f[c]=(f[c]||0)+n;
+ const ent=Object.entries(f).sort((a,b)=>order(a[0])-order(b[0])),gw=g.cols*cs,W=Math.max(gw+cw*2,520)+pad*2,per=Math.max(1,Math.floor((W-pad*2)/120)),lh=Math.ceil(ent.length/per)*28+24;
+ const H=pad+head+cw+g.rows*cs+cw+lh+pad,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+ const total=Object.values(f).reduce((a,b)=>a+b,0);x.fillStyle='#2a2026';x.textBaseline='alphabetic';x.textAlign='left';
+ x.font='800 20px Nunito,"PingFang SC","Noto Sans SC",sans-serif';x.fillText(name,pad,pad+22);
+ x.fillStyle='#6b5a65';x.font='700 13px Nunito,"PingFang SC",sans-serif';x.fillText(`${g.cols}×${g.rows} 颗 · 共 ${fmt(total)} 颗 · ${ent.length} 色 · 需要 ${boardFit(g.cols,g.rows)}`,pad,pad+46);
+ const ox=pad+cw,oy=pad+head+cw;paintGrid(x,g,{cs,ox,oy,codes:cs>=16,guides:pf.guides,seams:+pf.seams,exp:true});
+ if(pf.coords){x.fillStyle='#6b5a65';x.font=`700 ${Math.min(11,cs*.5)}px Nunito,sans-serif`;x.textAlign='center';x.textBaseline='middle';
+  const step=cs>=16?1:5;for(let i=0;i<g.cols;i++){const n=i+1;if(step>1&&n%5&&n!==1)continue;const X=ox+i*cs+cs/2;x.fillText(n,X,oy-cw/2);x.fillText(n,X,oy+g.rows*cs+cw/2)}
+  for(let j=0;j<g.rows;j++){const n=j+1;if(step>1&&n%5&&n!==1)continue;const Y=oy+j*cs+cs/2;x.fillText(n,ox-cw/2,Y);x.fillText(n,ox+gw+cw/2,Y)}}
+ const ly=oy+g.rows*cs+cw+20;x.textAlign='left';x.textBaseline='middle';
+ ent.forEach(([k,n],i)=>{const cx=pad+(i%per)*120,cy=ly+Math.floor(i/per)*28+8,p=P[IDX[k]];x.fillStyle=p.h;x.beginPath();x.arc(cx+9,cy,9,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.18)';x.lineWidth=1;x.stroke();x.fillStyle='#ffffff';x.beginPath();x.arc(cx+9,cy,2.6,0,7);x.fill();
+  x.fillStyle='#2a2026';x.font='800 12px Nunito,sans-serif';x.fillText(k,cx+24,cy);x.fillStyle='#6b5a65';x.font='700 12px Nunito,sans-serif';x.fillText('× '+fmt(n),cx+24+x.measureText(k).width+6,cy)});
+ c.toBlob(b=>{if(!b){toast('生成图片失败','bad');return}saveFile(b,safeName(name)+'.png')},'image/png')}
+
+/* ================= 我的图纸（状态与完成记录） ================= */
+const sumOf=c=>Object.values(c).reduce((a,b)=>a+b,0);
+const okThumb=t=>/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(t||'');
+const todayStr=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const cnDate=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return`${y}年${m}月${d}日`};
+const pinPct=p=>{const t=p.pin?.total||0;return t?Math.round((p.pin.done||0)/t*100):0};
+function renderCounts(){$('#nLib').textContent=S.projects.length||'';$('#nAlb').textContent=S.albums.length||''}
+let libView='all',libSt='';
+$$('#libView button').forEach(b=>b.onclick=()=>{libView=b.dataset.v;$$('#libView button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLibrary()});
+$$('#libSt button').forEach(b=>b.onclick=()=>{libSt=b.dataset.s;$$('#libSt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderLibrary()});
+function stText(p){if(p.status==='done')return['var(--mintS)','var(--ok)',p.doneDate?`拼好啦 · ${cnDate(p.doneDate).replace(/^\d+年/,'')}`:'拼好啦'];
+ if(p.status==='doing')return['var(--lavS)','var(--lav)',`正在拼 · ${pinPct(p)}%`];return['var(--el)','var(--t2)','待拼']}
+function thumbHTML(p){return okThumb(p.thumb)?`<img src="${p.thumb}" alt="">`:p.ref?`<img data-ref="${esc(p.id)}" alt="原图" style="image-rendering:auto">`:`<span class="lbl">还没有预览图</span>`}
+function fillRefs(root){root.querySelectorAll('img[data-ref]').forEach(async im=>{const p=S.projects.find(x=>x.id===im.dataset.ref);if(p?.ref)im.src=await ST.blobURL(p.ref).catch(()=>'')})}
+function renderLibrary(){renderCounts();Pet.setBase(S.projects.length?'normal':'sleep');$('#libAll').hidden=libView!=='all';$('#libDone').hidden=libView!=='done';
+ const q=$('#libFind').value.trim();if(libView==='done')return renderDone(q);
+ const L=[...S.projects].filter(p=>(!q||p.name.includes(q))&&(!libSt||p.status===libSt)).sort((a,b)=>b.created-a.created);
+ $('#pnone').hidden=!!S.projects.length;$('#pnone2').hidden=!S.projects.length||!!L.length;
+ $('#plist').innerHTML=L.map(p=>{const t=sumOf(p.counts),al=S.albums.filter(a=>a.items[p.id]).length,st=stText(p);
+  return`<article class="card pc" data-id="${esc(p.id)}">
+   <div class="mat">${thumbHTML(p)}${p.ref&&okThumb(p.thumb)?`<button class="refb" data-a="ref" title="查看原图"><img data-ref="${esc(p.id)}" alt="原图"></button>`:''}</div>
+   <div><h3 title="${esc(p.name)}">${esc(p.name)}</h3><div class="meta m">${fmt(t*p.qty)} 颗 · ${Object.keys(p.counts).length} 色${p.cols?` · ${p.cols}×${p.rows}`:''}${p.qty>1?` · 做 ${p.qty} 份`:''}</div></div>
+   <div class="row" style="gap:6px"><span class="stt" style="background:${st[0]};color:${st[1]}"><span class="dot" style="background:${st[1]}"></span>${st[2]}</span>${al?`<span class="lbl">${al} 个相册</span>`:''}<span class="sp"></span>${p.status!=='done'?`<label class="lbl" title="算进补货" style="display:inline-flex;gap:4px;align-items:center;white-space:nowrap"><input type="checkbox" data-a="inc" ${p.inc?'checked':''}>算进补货</label>`:''}</div>
+   <div class="acts"><button class="sm gh ic" data-a="edit" title="看看 / 修改">${ic('edit')}</button>${p.cols?`<button class="sm gh ic" data-a="pin" title="开始拼豆">${ic('grid')}</button>`:''}${p.ref?`<button class="sm gh ic" data-a="ref" title="查看原图">${ic('img')}</button><button class="sm gh ic" data-a="refdel" title="只删原图">${ic('imgx')}</button>`:''}<button class="sm gh ic" data-a="alb" title="放进相册">${ic('alb')}</button>
+    ${p.status!=='done'?`<button class="sm gh ic" data-a="done" title="拼好啦，记一下">${ic('check')}</button>`:`<button class="sm gh ic" data-a="undo" title="其实还没拼完">${ic('undo')}</button>`}
+    <span class="sp"></span><button class="sm gh ic" data-a="del" title="删除图纸">${ic('del')}</button></div></article>`}).join('');
+ fillRefs($('#plist'));
+ $$('#plist .pc').forEach(el=>{const p=S.projects.find(x=>x.id===el.dataset.id);
+  el.querySelectorAll('[data-a]').forEach(b=>{const a=b.dataset.a;
+   if(a==='inc'){b.onchange=()=>{p.inc=b.checked;saveProj(p);renderLibrary()};return}
+   b.onclick=async e=>{e.stopPropagation();
+    if(a==='ref')openViewer(p.ref,()=>deleteRef(p));
+    if(a==='refdel')deleteRef(p);
+    if(a==='alb')albumPop(b,p);
+    if(a==='edit')editProject(p);
+    if(a==='pin')openPin(p);
+    if(a==='done')markDone(p);
+    if(a==='undo')undoDone(p);
+    if(a==='del'&&await ask(`删除「${p.name}」？`,'图纸和原图都会删掉，也会从相册里拿出来。删了就找不回来啦。','删除')){try{await ST.delProject(p);if(p.ref)ST.delBlob(p.ref).catch(()=>{});S.projects=S.projects.filter(x=>x!==p);for(const al of S.albums)if(al.items[p.id]){delete al.items[p.id];saveAlb(al)}renderLibrary();toast('图纸删掉啦')}catch(err){fail('删除失败',err)}}}})})}
+function renderDone(q){const L=S.projects.filter(p=>p.status==='done'&&(!q||p.name.includes(q))).sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||'')||b.created-a.created);
+ if(!L.length){$('#libDone').innerHTML=`<div class="empty"><span class="petbig" data-mood="normal"></span><div>还没有拼好的作品～拼完后在图纸卡片上点「✓」，就会记到这里。</div></div>`;petRender();return}
+ let h='',last=null;for(const p of L){const mk=p.doneDate?p.doneDate.slice(0,7):'';if(mk!==last){last=mk;h+=`<div class="month">${mk?`${+mk.slice(0,4)}年${+mk.slice(5)}月`:'没记日期'}</div>`}
+  h+=`<article class="card drow" data-id="${esc(p.id)}"><div class="t">${thumbHTML(p)}</div><div><h3>${esc(p.name)}</h3><div class="meta m">${p.cols?`${p.cols}×${p.rows} · `:''}${fmt(sumOf(p.counts)*p.qty)} 颗${p.qty>1?` · 做 ${p.qty} 份`:''}${p.doneHrs?` · 花了 ${p.doneHrs} 小时`:''}${p.deducted?' · 已扣豆':''}</div>${p.doneNote?`<div class="note">${esc(p.doneNote)}</div>`:''}</div>
+   <div class="row" style="justify-content:flex-end;gap:4px">${p.doneDate?`<span class="date">${cnDate(p.doneDate)}</span>`:''}<button class="sm gh" data-a="rec">改一改</button><button class="sm gh" data-a="undo">其实还没拼完</button></div></article>`}
+ $('#libDone').innerHTML=h;fillRefs($('#libDone'));
+ $$('#libDone .drow').forEach(el=>{const p=S.projects.find(x=>x.id===el.dataset.id);el.querySelector('[data-a=rec]').onclick=()=>markDone(p,true);el.querySelector('[data-a=undo]').onclick=()=>undoDone(p)})}
+$('#libFind').oninput=renderLibrary;$('#goAdd').onclick=()=>{location.hash='#add'};
+function doneDialog(p,edit){return new Promise(res=>{$('#doneT').textContent=edit?`改一改：${p.name}`:`拼好啦：${p.name}`;$('#doneDate').value=p.doneDate||todayStr();$('#doneHrs').value=p.doneHrs||'';$('#doneNote').value=p.doneNote||'';
+ $('#doneDeductRow').hidden=!!edit;$('#doneDeduct').checked=true;$('#doneY').textContent=edit?'存好':'拼好啦！';$('#doneDlg').hidden=false;
+ const close=v=>{$('#doneDlg').hidden=true;res(v)};$('#doneN').onclick=()=>close(null);
+ $('#doneY').onclick=()=>close({date:$('#doneDate').value||todayStr(),hrs:Math.max(0,+$('#doneHrs').value||0)||null,note:$('#doneNote').value.trim(),deduct:!edit&&$('#doneDeduct').checked})})}
+async function markDone(p,edit){const r=await doneDialog(p,edit);if(!r)return;p.doneDate=r.date;p.doneHrs=r.hrs;p.doneNote=r.note;
+ if(!edit){p.status='done';if(r.deduct){const items={};for(const[c,n]of Object.entries(p.counts))items[c]=-n*p.qty;const e=addLog('use',items,{note:`拼完「${p.name}」`,ref:p.id});p.useLog=e.id;p.deducted=true}
+  Pet.set('love',2200);petHearts(true);confetti();toast(r.deduct?'恭喜拼好啦！用掉的豆子已经从库存扣掉':'恭喜拼好啦！','ok')}else toast('记录改好啦','ok');
+ saveProj(p);renderLibrary()}
+async function undoDone(p){const n=sumOf(p.counts)*p.qty;if(!await ask(`「${p.name}」其实还没拼完？`,p.deducted?`会改回「${pinPct(p)?'正在拼':'待拼'}」，扣掉的 ${fmt(n)} 颗豆子也会加回库存。`:`会改回「${pinPct(p)?'正在拼':'待拼'}」。`,'改回来'))return;
+ if(p.deducted){const e=S.log.find(x=>x.id===p.useLog);if(e&&!e.undone)undoLog(e,true);else{const items={};for(const[c,v]of Object.entries(p.counts))items[c]=v*p.qty;addLog('adjust',items,{note:`「${p.name}」改回没拼完，豆子加回来`})}p.deducted=false;delete p.useLog}
+ p.status=pinPct(p)?'doing':'plan';delete p.doneDate;delete p.doneHrs;delete p.doneNote;saveProj(p);renderLibrary();toast('好的，改回来啦')}
+async function editProject(p){try{const grid=p._grid||await ST.loadGrid(p);if(grid)p._grid=grid;
+ R={grid:grid?Int16Array.from(grid):null,cols:p.cols,rows:p.rows,excl:new Set(p.excl||[]),extra:{...(p.extra||{})},counts:grid?null:{...p.counts},ref:p.ref||null,refFile:null,hist:[],fut:[]};
+ if(!grid&&p.extra)for(const[c,n]of Object.entries(p.extra))R.counts[c]=Math.max(0,(R.counts[c]||0)-n);
+ editing=p.id;zoom=1;$('#pname').value=p.name;$('#pqty').value=p.qty;location.hash='#add';setTimeout(()=>{showResult();drawAlbPick()},40)}catch(e){fail('打开图纸失败',e)}}
+function albumPop(anchor,p){const el=document.createElement('div');el.style.width='300px';
+ const draw=()=>{el.innerHTML=`<div class="li">${S.albums.map(a=>`<label><input type="checkbox" data-a="${esc(a.id)}" ${a.items[p.id]?'checked':''}><span class="sp">${esc(a.name)}</span>${a.items[p.id]?`<span class="lbl">做几份</span><input type="number" min="1" value="${a.items[p.id]}" data-m="${esc(a.id)}" class="m" style="width:60px;height:28px" aria-label="要做几份">`:''}</label>`).join('')||'<div class="lbl" style="padding:8px">还没有相册</div>'}</div><div class="row" style="padding:10px;border-top:1.5px solid var(--bd)"><input placeholder="新相册叫什么" style="flex:1" aria-label="新相册叫什么"><button class="sm">新建</button></div>`;
+  el.querySelectorAll('input[data-a]').forEach(i=>i.onchange=()=>{const a=S.albums.find(x=>x.id===i.dataset.a);if(i.checked)a.items[p.id]=1;else delete a.items[p.id];saveAlb(a);draw();renderCounts()});
+  el.querySelectorAll('input[data-m]').forEach(i=>{i.onclick=e=>e.preventDefault();i.onchange=()=>{const a=S.albums.find(x=>x.id===i.dataset.m);a.items[p.id]=Math.max(1,+i.value|0);saveAlb(a)}});
+  const ni=el.querySelector('.row input');el.querySelector('.row button').onclick=()=>{const n=ni.value.trim();if(!n)return;const a={id:'a'+uid(),name:n,created:Date.now(),items:{[p.id]:1}};S.albums.push(a);saveAlb(a);draw();renderCounts()}};
+ draw();openPop(anchor,el)}
+
+/* ================= 相册 ================= */
+let curAlb=null;const openRows=new Set();
+const albOff=a=>new Set((S.prefs.albSel||{})[a.id]||[]);
+function albumCounts(a,sel){const tot={},by={},off=sel?albOff(a):null;for(const[pid,mult]of Object.entries(a.items)){const p=S.projects.find(x=>x.id===pid);if(!p||off?.has(pid))continue;for(const[c,n]of Object.entries(p.counts)){const v=n*mult;tot[c]=(tot[c]||0)+v;(by[c]=by[c]||[]).push({p,v,mult})}}return{tot,by}}
+function renderAlbums(){renderCounts();Pet.setBase('normal');if(curAlb&&!S.albums.find(a=>a.id===curAlb))curAlb=null;$('#albList').hidden=!!curAlb;$('#albDetail').hidden=!curAlb;if(curAlb)return renderAlbum();
+ $('#anone').hidden=!!S.albums.length;
+ $('#alist').innerHTML=[...S.albums].sort((a,b)=>b.created-a.created).map(a=>{const ps=Object.keys(a.items).map(id=>S.projects.find(p=>p.id===id)).filter(Boolean),t=sumOf(albumCounts(a).tot);
+  return`<article class="card pc" data-id="${esc(a.id)}" style="cursor:pointer" tabindex="0"><div class="mat collage">${[0,1,2,3].map(i=>{const p=ps[i];return`<div>${p&&okThumb(p.thumb)?`<img src="${p.thumb}" alt="">`:p?.ref?`<img data-ref="${esc(p.id)}" alt="" style="image-rendering:auto">`:''}</div>`}).join('')}</div>
+   <div><h3>${esc(a.name)}</h3><div class="meta m">${ps.length} 张 · ${fmt(t)} 颗</div></div></article>`}).join('');
+ $$('#alist .pc').forEach(el=>{el.onclick=el.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;curAlb=el.dataset.id;renderAlbums();scrollTo(0,0)};
+  el.querySelectorAll('img[data-ref]').forEach(async im=>{const p=S.projects.find(x=>x.id===im.dataset.ref);im.src=await ST.blobURL(p.ref).catch(()=>'')})})}
+function newAlbum(){const a={id:'a'+uid(),name:'新相册',created:Date.now(),items:{}};S.albums.push(a);saveAlb(a);curAlb=a.id;renderAlbums();setTimeout(()=>{$('#albName').focus();$('#albName').select()},30)}
+$('#newAlb').onclick=newAlbum;$('#newAlb2').onclick=newAlbum;$('#albBack').onclick=()=>{curAlb=null;renderAlbums()};
+$('#albName').onchange=()=>{const a=S.albums.find(x=>x.id===curAlb);a.name=$('#albName').value.trim()||'未命名相册';saveAlb(a);toast('相册改好名字啦','ok')};
+$('#albDel').onclick=async()=>{const a=S.albums.find(x=>x.id===curAlb);if(!await ask(`删除相册「${a.name}」？`,'只删相册，里面的图纸还会留在「我的图纸」里。','删除'))return;
+ try{await ST.delAlbum(a);S.albums=S.albums.filter(x=>x!==a);delete S.prefs.checklist[a.id];S.prefs.demandAlbums=S.prefs.demandAlbums.filter(x=>x!==a.id);savePrefs();curAlb=null;renderAlbums()}catch(e){fail('删除失败',e)}};
+$('#albAdd').onclick=e=>{const a=S.albums.find(x=>x.id===curAlb),el=document.createElement('div');el.style.width='310px';
+ el.innerHTML=`<div class="li">${S.projects.length?[...S.projects].sort((x,y)=>y.created-x.created).map(p=>`<label><input type="checkbox" data-p="${esc(p.id)}" ${a.items[p.id]?'checked':''}><span class="sp">${esc(p.name)}</span><span class="lbl m">${fmt(sumOf(p.counts))}</span></label>`).join(''):'<div class="lbl" style="padding:8px">还没有图纸</div>'}</div>`;
+ el.querySelectorAll('input').forEach(i=>i.onchange=()=>{if(i.checked)a.items[i.dataset.p]=1;else delete a.items[i.dataset.p];saveAlb(a);renderAlbum()});openPop(e.currentTarget,el)};
+function renderAlbum(){const a=S.albums.find(x=>x.id===curAlb);if(document.activeElement!==$('#albName'))$('#albName').value=a.name;
+ const ps=Object.keys(a.items).map(id=>S.projects.find(p=>p.id===id)).filter(Boolean);const off=albOff(a);$('#memN').textContent=ps.length?`已选 ${ps.filter(p=>!off.has(p.id)).length} / ${ps.length} 张`:'';$('#memSelRow').hidden=!ps.length;
+ $('#mems').innerHTML=ps.map(p=>`<div class="mem" data-id="${esc(p.id)}"><input type="checkbox" data-sel ${off.has(p.id)?'':'checked'} aria-label="把「${esc(p.name)}」算进总数"><div class="t">${okThumb(p.thumb)?`<img src="${p.thumb}" alt="">`:p.ref?`<img data-ref="${esc(p.id)}" alt="" style="image-rendering:auto">`:''}</div><div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</div><div class="lbl m">${fmt(sumOf(p.counts))} 颗/份${p.status==='done'?' · 拼好啦':p.status==='doing'?' · 正在拼':''}</div></div><label class="row lbl" style="gap:4px">×<input type="number" min="1" value="${a.items[p.id]}" class="m" style="width:52px" aria-label="要做几份"></label><button class="sm gh ic" title="从相册拿出来">${ic('x')}</button></div>`).join('')||'<div class="lbl" style="padding:12px 0">相册里还没有图纸</div>';
+ $$('#mems img[data-ref]').forEach(async im=>{const p=S.projects.find(x=>x.id===im.dataset.ref);im.src=await ST.blobURL(p.ref).catch(()=>'')});
+ $$('#mems .mem').forEach(el=>{const id=el.dataset.id;el.querySelector('[data-sel]').onchange=e=>setAlbSel(a,[id],e.target.checked);el.querySelector('input[type=number]').onchange=e=>{a.items[id]=Math.max(1,+e.target.value|0);saveAlb(a);renderBom()};el.querySelector('button').onclick=()=>{delete a.items[id];saveAlb(a);renderAlbum()}});
+ renderBom()}
+function setAlbSel(a,ids,on){const m=S.prefs.albSel=S.prefs.albSel||{},o=new Set(m[a.id]||[]);ids.forEach(id=>on?o.delete(id):o.add(id));m[a.id]=[...o];savePrefs();renderAlbum()}
+$('#memAll').onclick=()=>{const a=S.albums.find(x=>x.id===curAlb);setAlbSel(a,Object.keys(a.items),true)};$('#memNone').onclick=()=>{const a=S.albums.find(x=>x.id===curAlb);setAlbSel(a,Object.keys(a.items),false)};
+const fmtW=g=>g>=1000?(g/1000).toFixed(2)+' kg':(g<10?g.toFixed(1):Math.round(g))+' g';
+function renderBom(){const a=S.albums.find(x=>x.id===curAlb);if(!a)return;const pf=S.prefs,{tot,by}=albumCounts(a,true),chk=pf.checklist[a.id]||{},gp=+pf.gPer[pf.beadSize]||0;
+ $$('#beadSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===pf.beadSize));if(document.activeElement!==$('#gPer'))$('#gPer').value=gp;
+ const q=$('#bomFind').value.trim().toUpperCase();let L=Object.entries(tot).filter(([c])=>!q||c.includes(q));L.sort($('#bomSort').value==='pal'?(x,y)=>order(x[0])-order(y[0]):(x,y)=>y[1]-x[1]);
+ const T=sumOf(tot),nC=Object.keys(tot).length,done=Object.keys(tot).filter(c=>chk[c]).length;
+ {const all=Object.keys(a.items).filter(id=>S.projects.some(p=>p.id===id)).length,off=albOff(a),on=Object.keys(a.items).filter(id=>!off.has(id)&&S.projects.some(p=>p.id===id)).length;$('#bomSum').textContent=nC?`${on<all?`已选 ${on} / ${all} 张 · `:''}${fmt(T)} 颗 · ${nC} 色 · 约 ${fmtW(T*gp/1000)}`:''}$('#bomProg').innerHTML=nC?`<span class="m">备好啦 ${done} / ${nC}</span><div class="bar3" style="max-width:260px"><i style="width:${done/nC*100}%;--c:var(--mint)"></i></div>`:'';
+ $('#bom tbody').innerHTML=L.map(([c,n])=>{const st=S.inv.stock[c]??500,o=openRows.has(c);
+  return`<tr class="cl ${chk[c]?'done':''} ${o?'open':''}" data-c="${c}"><td><input type="checkbox" ${chk[c]?'checked':''} aria-label="${c} 备好啦"></td><td><div class="row" style="gap:8px"><svg class="i chev" viewBox="0 0 16 16">${ICON.chev}</svg>${sw(c)}<b class="m">${c}</b></div></td><td class="n m">${fmt(n)}</td><td class="n m">${fmtW(n*gp/1000)}</td><td class="n m ${st<n?'short':''}">${fmt(st)}</td></tr>`+
+  (o?by[c].sort((x,y)=>y.v-x.v).map(r=>`<tr class="tr"><td colspan="2">${esc(r.p.name)}${r.mult>1?` <span class="m">×${r.mult}</span>`:''}</td><td class="n m">${fmt(r.v)}</td><td class="n m">${fmtW(r.v*gp/1000)}</td><td></td></tr>`).join(''):'')}).join('')||`<tr><td colspan="5" class="lbl">${nC?'没找到这个色号':Object.keys(a.items).length?'左边还没勾选图纸哦，勾上就会算进来':'这个相册还空着，点「放图纸进来」吧'}</td></tr>`;
+ $$('#bom tr.cl').forEach(tr=>{const c=tr.dataset.c;tr.onclick=e=>{if(e.target.matches('input'))return;openRows.has(c)?openRows.delete(c):openRows.add(c);renderBom()};
+  tr.querySelector('input').onchange=e=>{const m=S.prefs.checklist[a.id]=S.prefs.checklist[a.id]||{};if(e.target.checked)m[c]=true;else delete m[c];savePrefs();renderBom()}})}
+$$('#beadSize button').forEach(b=>b.onclick=()=>{S.prefs.beadSize=b.dataset.s;savePrefs();renderBom()});
+$('#gPer').oninput=()=>{S.prefs.gPer[S.prefs.beadSize]=Math.max(0,+$('#gPer').value||0);savePrefs();renderBom()};
+$('#bomSort').onchange=renderBom;$('#bomFind').oninput=renderBom;
+function bomRows(){const a=S.albums.find(x=>x.id===curAlb),{tot}=albumCounts(a,true),gp=+S.prefs.gPer[S.prefs.beadSize]||0;return{a,gp,rows:Object.entries(tot).sort((x,y)=>order(x[0])-order(y[0]))}}
+$('#bomCopy').onclick=async()=>{const{a,gp,rows}=bomRows();if(!rows.length){toast('清单还是空的','warn');return}
+ const t=`${a.name} · 要用的豆子（${S.prefs.beadSize}mm）\n`+rows.map(([c,n])=>`${c}\t${n} 颗\t约 ${fmtW(n*gp/1000)}`).join('\n')+`\n合计 ${sumOf(Object.fromEntries(rows))} 颗`;
+ try{await navigator.clipboard.writeText(t);toast('复制好啦，共 '+rows.length+' 个色号','ok')}catch(e){fail('复制没成功，浏览器拦住了剪贴板',e)}};
+$('#bomCsv').onclick=()=>{const{a,gp,rows}=bomRows();if(!rows.length){toast('清单还是空的','warn');return}const chk=S.prefs.checklist[a.id]||{};
+ const q=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
+ const csv='﻿'+['色号,HEX,颗数,约重（克）,家里还有,备好啦',...rows.map(([c,n])=>[c,P[IDX[c]].h.toUpperCase(),n,(n*gp/1000).toFixed(1),S.inv.stock[c]??500,chk[c]?'是':'否'].map(q).join(','))].join('\r\n');
+ saveFile(new Blob([csv],{type:'text/csv;charset=utf-8'}),safeName(a.name)+' 要用的豆子.csv')};
+
+/* ================= 库存（总览 / 入库登记 / 库存流水） ================= */
+const LOGT={in:'买豆入库',use:'拼完扣豆',adjust:'手动改数',init:'初始库存'};
+function addLog(type,items,meta={}){const applied={};for(const[c,d]of Object.entries(items)){if(IDX[c]===undefined||!d)continue;const o=S.inv.stock[c]??500,n=Math.max(0,o+d);if(n!==o){S.inv.stock[c]=n;applied[c]=n-o}}
+ const e={id:'l'+uid(),t:Date.now(),date:meta.date||todayStr(),type,items:applied,note:meta.note||'',shop:meta.shop||'',ref:meta.ref||'',undone:false};
+ S.log.unshift(e);saveInv();Promise.resolve(ST.putLog(e)).catch(err=>fail('豆子变动没存上',err));return e}
+function undoLog(e,silent){if(e.undone)return;for(const[c,d]of Object.entries(e.items))S.inv.stock[c]=Math.max(0,(S.inv.stock[c]??500)-d);e.undone=true;e.undoneAt=Date.now();saveInv();
+ Promise.resolve(ST.putLog(e)).catch(err=>fail('豆子变动没存上',err));if(e.type==='use'&&e.ref){const p=S.projects.find(x=>x.id===e.ref);if(p&&p.useLog===e.id){p.deducted=false;delete p.useLog;saveProj(p)}}if(!silent)toast('撤销好啦','ok')}
+let stView='over';
+$$('#stView button').forEach(b=>b.onclick=()=>{stView=b.dataset.v;renderStock()});
+['pack','margin','keep'].forEach(k=>{$('#'+k).oninput=()=>{S.inv[k]=Math.max(k==='pack'?1:0,+$('#'+k).value||0);saveInv();renderOver()}});
+$('#filter').onchange=renderOver;$('#find').oninput=renderOver;
+$$('#dsrc button').forEach(b=>b.onclick=()=>{S.prefs.demand=b.dataset.d;savePrefs();renderOver()});
+const active=p=>p.status!=='done';
+function demand(){const need={},by={},pf=S.prefs,add=(p,mult)=>{for(const[c,n]of Object.entries(p.counts)){need[c]=(need[c]||0)+n*mult;(by[c]=by[c]||[]).push({p,v:n*mult})}};
+ if(pf.demand==='albums'){for(const a of S.albums.filter(x=>pf.demandAlbums.includes(x.id)))for(const[pid,mult]of Object.entries(a.items)){const p=S.projects.find(x=>x.id===pid);if(p&&active(p))add(p,mult)}}
+ else S.projects.filter(p=>p.inc&&active(p)).forEach(p=>add(p,p.qty));demand.by=by;return need}
+function plan(){const need=demand(),m=1+S.inv.margin/100;
+ const rows=P.map(p=>{const st=S.inv.stock[p.c]??500,nd=Math.ceil((need[p.c]||0)*m),left=st-nd,gap=nd>0?Math.max(0,S.inv.keep-left):0;return{c:p.c,st,nd,left,packs:gap?Math.ceil(gap/S.inv.pack):0}});
+ const by=Object.fromEntries(rows.map(r=>[r.c,r]));rows.forEach(r=>r.subs=r.packs?NEAR[r.c].filter(s=>!by[s].packs&&by[s].left>S.inv.keep+50).slice(0,3):[]);return rows}
+function renderStock(){$$('#stView button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===stView));['over','in','log'].forEach(v=>$('#sv-'+v).hidden=v!==stView);
+ if(stView==='over')renderOver();if(stView==='in')renderIn();if(stView==='log')renderLog()}
+function renderOver(){const pf=S.prefs;$('#pack').value=S.inv.pack;$('#margin').value=S.inv.margin;$('#keep').value=S.inv.keep;
+ $$('#dsrc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===pf.demand));
+ $('#dalbs').innerHTML=pf.demand==='albums'?(S.albums.length?S.albums.map(a=>`<label class="chip"><input type="checkbox" data-a="${esc(a.id)}" ${pf.demandAlbums.includes(a.id)?'checked':''}>${esc(a.name)}</label>`).join(''):'<span class="lbl">还没有相册</span>'):'';
+ $$('#dalbs input').forEach(i=>i.onchange=()=>{const id=i.dataset.a;pf.demandAlbums=i.checked?[...new Set([...pf.demandAlbums,id])]:pf.demandAlbums.filter(x=>x!==id);savePrefs();renderOver()});
+ const rows=plan(),short=rows.filter(r=>r.packs);Pet.setBase(short.length?'worried':'normal');
+ const n0=pf.demand==='albums'?pf.demandAlbums.length:S.projects.filter(p=>p.inc&&active(p)).length,l0=pf.demand==='albums'?'个相册算进补货':'张还没拼好的图算进补货';
+ $('#kpi').innerHTML=[[n0,l0],[rows.filter(r=>r.nd).length,'个色号会用到'],[short.length,'个颜色需要补',short.length?'var(--bad)':''],[short.reduce((a,r)=>a+r.packs,0),`包建议买（每包 ${fmt(S.inv.pack)} 颗）`]].map(([v,l,c])=>`<div class="card"><b class="m" style="${c?`color:${c}`:''}">${v}</b><span class="lbl">${l}</span></div>`).join('');
+ const f=$('#filter').value,q=$('#find').value.trim().toUpperCase();
+ const L=rows.filter(r=>(f==='all'||(f==='used'?r.nd>0:r.packs>0))&&(!q||r.c.includes(q))).sort(f==='all'?(a,b)=>order(a.c)-order(b.c):(a,b)=>a.left-b.left);
+ $('#stab tbody').innerHTML=L.length?L.map(r=>{const pct=Math.min(100,r.st?r.nd/r.st*100:100);return`<tr data-c="${r.c}"><td><button class="gh sm" data-cd="${r.c}" title="查看 ${r.c} 详情">${sw(r.c)}<b class="m">${r.c}</b></button></td><td class="n"><input type="number" min="0" value="${r.st}" class="m" style="text-align:end" aria-label="${r.c} 家里还有"></td><td class="n m">${fmt(r.nd)}<div class="bar3 ${r.left<0?'x':''}" style="margin-inline-start:auto;max-width:120px"><i style="width:${pct}%"></i></div></td><td class="n m ${r.nd&&r.left<S.inv.keep?'short':'fine'}">${fmt(r.left)}</td><td class="n m">${r.packs?`<span class="short">${r.packs} 包</span>`:'<span class="mut">—</span>'}</td><td>${r.subs.map(s=>`<span class="row" style="display:inline-flex;gap:4px;margin-inline-end:8px">${sw(s)}<span class="m">${s}</span></span>`).join('')}</td></tr>`}).join(''):`<tr><td colspan="6" class="lbl">${f==='short'?'豆子都够用，暂时不用补 ✿':'没找到这个色号'}</td></tr>`;
+ $$('#stab tbody input').forEach(i=>i.onchange=()=>{const c=i.closest('tr').dataset.c,o=S.inv.stock[c]??500,n=Math.max(0,+i.value|0);if(n!==o){addLog('adjust',{[c]:n-o},{note:'在库存页手动改数'});toast(`${c} 改成 ${fmt(n)} 颗啦，已记在「豆子变动」里`,'ok')}renderOver()});
+ $$('#stab [data-cd]').forEach(b=>b.onclick=()=>colorDetail(b.dataset.cd))}
+$('#copylist').onclick=async()=>{const s=plan().filter(r=>r.packs).sort((a,b)=>order(a.c)-order(b.c));if(!s.length){toast('豆子都够用，暂时不用补');return}
+ const t='要买的豆子（小舞 221 色）\n'+s.map(r=>`${r.c}\t${r.packs} 包（${r.packs*S.inv.pack} 颗）`).join('\n');try{await navigator.clipboard.writeText(t);toast(`购物清单复制好啦，共 ${s.length} 个色号`,'ok')}catch(e){fail('复制没成功，浏览器拦住了剪贴板',e)}};
+// 单色详情
+function colorDetail(c){const p=P[IDX[c]],st=S.inv.stock[c]??500,need=demand()[c]||0,logs=S.log.filter(e=>e.items[c]),users=(demand.by[c]||[]).sort((a,b)=>b.v-a.v),all=S.projects.filter(x=>x.counts[c]);
+ $('#colorBody').innerHTML=`<div class="cd-head"><span class="sw" style="--c:${p.h}"></span><div><h3 class="m" style="font-size:22px">${c}</h3><div class="lbl m">${p.h.toUpperCase()}${c==='H1'?' · 透明豆':''}</div></div></div>
+  <div class="cd-kv"><div><span class="lbl">家里还有</span><b>${fmt(st)}</b></div><div><span class="lbl">要用掉</span><b>${fmt(need)}</b></div><div><span class="lbl">相近的颜色</span><b style="font-size:13px;font-family:var(--font)">${NEAR[c].slice(0,4).join('、')||'无'}</b></div></div>
+  <div class="lbl" style="margin-bottom:6px">库存变化</div><div class="cd-list">${logs.length?logs.map(e=>`<div><span class="m">${e.date}</span><span class="tag ${e.type}">${LOGT[e.type]}</span><span class="sp">${esc(e.note||e.shop||'')}</span><b class="m ${e.items[c]>0?'pos':'neg'}" style="${e.undone?'text-decoration:line-through;opacity:.5':''}">${e.items[c]>0?'+':''}${fmt(e.items[c])}</b></div>`).join(''):'<div class="lbl">还没有记录</div>'}</div>
+  <div class="lbl" style="margin:12px 0 6px">用到这个颜色的图纸</div><div class="cd-list">${all.length?all.map(x=>`<div><span class="sp">${esc(x.name)}</span><span class="lbl">${x.status==='done'?'拼好啦':x.status==='doing'?'正在拼':'待拼'}</span><b class="m">${fmt(x.counts[c]*x.qty)}</b></div>`).join(''):'<div class="lbl">还没有图纸用到它</div>'}</div>`;
+ $('#colorDlg').hidden=false}
+$('#colorX').onclick=()=>$('#colorDlg').hidden=true;
+// 入库登记
+let inItems={};
+function renderIn(){if(!$('#inDate').value)$('#inDate').value=todayStr();
+ const shops=[...new Set(S.log.filter(e=>e.shop).map(e=>e.shop))];$('#shopList').innerHTML=shops.map(s=>`<option value="${esc(s)}">`).join('');
+ const ent=Object.entries(inItems).sort((a,b)=>order(a[0])-order(b[0]));
+ $('#intab tbody').innerHTML=ent.length?ent.map(([c,n])=>`<tr data-c="${c}"><td><div class="row" style="gap:8px">${sw(c)}<b class="m">${c}</b></div></td><td class="n"><input type="number" min="1" value="${n}" class="m" style="width:100px;text-align:end" aria-label="${c} 买了几颗"></td><td class="n m">${fmt((S.inv.stock[c]??500)+n)}</td><td class="n"><button class="sm gh ic" title="移除">${ic('x')}</button></td></tr>`).join(''):`<tr><td colspan="4" class="lbl">贴好清单后点「读一下清单」，或者「一个个加色号」</td></tr>`;
+ $$('#intab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;tr.querySelector('input').onchange=e=>{inItems[c]=Math.max(1,+e.target.value|0);renderIn()};tr.querySelector('button').onclick=()=>{delete inItems[c];renderIn()}});
+ $('#inSum').textContent=ent.length?`共 ${ent.length} 个色号，${fmt(sumOf(inItems))} 颗`:''}
+$('#inParse').onclick=()=>{const{o,bad}=parseCounts($('#inPaste').value);for(const[c,n]of Object.entries(o))inItems[c]=(inItems[c]||0)+n;
+ $('#inWarn').textContent=bad.length?`这些色号不在色板里，先跳过啦：${bad.join('、')}`:'';if(!Object.keys(o).length)toast('没读到色号和数量，检查一下格式？','warn');else $('#inPaste').value='';renderIn()};
+$('#inPick').onclick=e=>openPicker(e.currentTarget,{allowH1:true},c=>{inItems[c]=inItems[c]||1000;renderIn();const i=$(`#intab tr[data-c="${c}"] input`);i?.focus();i?.select()});
+$('#inClear').onclick=()=>{inItems={};$('#inPaste').value='';$('#inWarn').textContent='';renderIn()};
+$('#inGo').onclick=()=>{if(!Object.keys(inItems).length){toast('先加几个买到的色号吧','warn');return}const n=sumOf(inItems),k=Object.keys(inItems).length;
+ addLog('in',{...inItems},{date:$('#inDate').value||todayStr(),shop:$('#inShop').value.trim(),note:$('#inNote').value.trim()});inItems={};$('#inNote').value='';renderIn();Pet.set('happy',1600);toast(`记好啦！买了 ${k} 个色号，共 ${fmt(n)} 颗`,'ok')};
+// 库存流水
+$('#logType').onchange=renderLog;$('#logFind').oninput=renderLog;
+function renderLog(){const t=$('#logType').value,q=$('#logFind').value.trim().toUpperCase();
+ const L=S.log.filter(e=>(!t||e.type===t)&&(!q||Object.keys(e.items).some(c=>c.includes(q)))).sort((a,b)=>b.date.localeCompare(a.date)||b.t-a.t);
+ $('#logList').innerHTML=L.length?L.map(e=>{const ent=Object.entries(e.items).sort((a,b)=>order(a[0])-order(b[0])),tot=sumOf(e.items),show=ent.slice(0,18);
+  return`<div class="card lg ${e.undone?'undone':''}" data-id="${esc(e.id)}"><div><span class="tag ${e.type}">${LOGT[e.type]||e.type}</span><div class="lbl m" style="margin-top:6px">${e.date}</div></div>
+   <div><div>${[e.shop&&`买自 ${esc(e.shop)}`,e.note&&esc(e.note)].filter(Boolean).join(' · ')||'<span class="lbl">没写备注</span>'}<span class="lbl m"> · ${ent.length} 个色号，合计 <b class="${tot>=0?'pos':'neg'}">${tot>0?'+':''}${fmt(tot)}</b> 颗</span>${e.undone?'<span class="lbl"> · 已撤销</span>':''}</div>
+   <div class="sum m">${show.map(([c,d])=>`<span>${sw(c)}${c} <b class="${d>0?'pos':'neg'}">${d>0?'+':''}${fmt(d)}</b></span>`).join('')}${ent.length>18?`<span class="lbl">等 ${ent.length} 色</span>`:''}</div></div>
+   <div>${e.undone?'':`<button class="sm gh" data-u>撤销</button>`}</div></div>`}).join(''):`<div class="empty"><div>还没有变动记录～买豆、拼完扣豆、手动改数都会记在这里。</div></div>`;
+ $$('#logList [data-u]').forEach(b=>b.onclick=async()=>{const e=S.log.find(x=>x.id===b.closest('.lg').dataset.id);if(await ask(`撤销这条「${LOGT[e.type]}」？`,`这 ${Object.keys(e.items).length} 个色号的数量会变回记录之前的样子。`,'撤销')){undoLog(e);renderLog()}})}
+// 初始库存
+$('#initBtn').onclick=()=>{$('#initDlg').hidden=false};$('#initN').onclick=()=>$('#initDlg').hidden=true;
+$('#initList').onfocus=()=>{$$('[name=initM]')[1].checked=true};
+$('#initY').onclick=async()=>{const mode=$$('[name=initM]').find(r=>r.checked).value,items={};
+ if(mode==='all'){const v=Math.max(0,+$('#initAll').value|0);for(const p of P)items[p.c]=v-(S.inv.stock[p.c]??500)}
+ else{const{o,bad}=parseCounts($('#initList').value);if(!Object.keys(o).length){toast('没读到色号和数量，检查一下格式？','warn');return}for(const[c,v]of Object.entries(o))items[c]=v-(S.inv.stock[c]??500);if(bad.length)toast(`这些色号不在色板里，先跳过啦：${bad.join('、')}`,'warn')}
+ $('#initDlg').hidden=true;const e=addLog('init',items,{note:mode==='all'?`每个色号都设成 ${fmt(+$('#initAll').value|0)} 颗`:'按清单设'});toast(`初始库存设好啦（改了 ${Object.keys(e.items).length} 个色号）`,'ok');renderStock()};
+
+/* ================= 拼豆模式 ================= */
+const PN={p:null,g:null,b:52,bi:0,mode:'color',sel:null,row:0,placed:null,zoom:1,t:0};
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const b64d=(s,n)=>{const u=new Uint8Array(Math.ceil(n/8));try{const t=atob(s);for(let i=0;i<Math.min(t.length,u.length);i++)u[i]=t.charCodeAt(i)}catch(e){}return u};
+const isP=k=>(PN.placed[k>>3]>>(k&7))&1,setP=(k,v)=>{if(v)PN.placed[k>>3]|=1<<(k&7);else PN.placed[k>>3]&=~(1<<(k&7))};
+const need=k=>{const v=PN.g[k];return v>=0&&!PN.ex.has(v)};
+async function openPin(p){try{const g=p._grid||await ST.loadGrid(p);if(!g){toast('这张图纸只有用量、没有格子，没法开拼哦','warn');return}p._grid=g;
+ PN.p=p;PN.g=g;PN.ex=new Set((p.excl||[]).map(c=>IDX[c]));const st=p.pin||{};PN.b=+st.b||(p.cols<=52&&p.rows<=52?52:p.cols<=104&&p.rows<=104?104:52);
+ PN.placed=st.placed?b64d(st.placed,g.length):new Uint8Array(Math.ceil(g.length/8));PN.bi=Math.min(+st.bi||0,boards().length-1);PN.doneSet=new Set(boards().map((B,i)=>{const s=boardStat(B);return s.t&&s.d===s.t?i+'@'+PN.b:null}).filter(Boolean));PN.mode=st.mode||'color';PN.sel=null;PN.row=0;PN.zoom=1;
+ $('#pinName').textContent=p.name;$('#pinBoard').value=String(PN.b);$('#pin').hidden=false;document.body.style.overflow='hidden';Pet.set('happy',1500);pinAll()}catch(e){fail('打开拼豆模式失败',e)}}
+function boards(){const p=PN.p,b=PN.b,nx=Math.ceil(p.cols/b),ny=Math.ceil(p.rows/b),L=[];for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)L.push({x0:x*b,y0:y*b,w:Math.min(b,p.cols-x*b),h:Math.min(b,p.rows-y*b),bx:x,by:y,nx,ny});return L}
+function boardStat(B){let t=0,d=0;const W=PN.p.cols;for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(need(k)){t++;if(isP(k))d++}}return{t,d}}
+function bName(B){return B.nx*B.ny===1?'整张图':`第 ${B.by+1} 行第 ${B.bx+1} 块`}
+function pinSave(){const p=PN.p;let t=0,d=0;for(let k=0;k<PN.g.length;k++)if(need(k)){t++;if(isP(k))d++}
+ p.pin={b:PN.b,bi:PN.bi,mode:PN.mode,placed:b64e(PN.placed),total:t,done:d};if(p.status==='plan'&&d>0)p.status='doing';
+ clearTimeout(PN.t);PN.t=setTimeout(()=>saveProj(p),700);$('#pinProg').textContent=`已经拼了 ${fmt(d)} / ${fmt(t)} 颗 · ${t?Math.round(d/t*100):0}%`;return{t,d}}
+function pinAll(){const L=boards();if(PN.bi>=L.length)PN.bi=0;
+ $('#pinBoards').style.gridTemplateColumns=`repeat(${Math.min(L[0].nx,4)},minmax(0,1fr))`;
+ $('#pinBoards').innerHTML=L.map((B,i)=>{const s=boardStat(B),pc=s.t?Math.round(s.d/s.t*100):100;return`<button data-i="${i}" aria-pressed="${i===PN.bi}" title="${bName(B)}"><span>${B.nx*B.ny===1?'整张':`${B.by+1}-${B.bx+1}`}</span><span class="m lbl">${pc}%</span><span class="bar3"><i style="width:${pc}%"></i></span></button>`}).join('');
+ $$('#pinBoards button').forEach(b=>b.onclick=()=>{PN.bi=+b.dataset.i;PN.sel=null;PN.row=0;pinAll()});
+ $$('#pinMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===PN.mode));pinSave();pinSide();pinDraw();
+ {const s=boardStat(L[PN.bi]),ok=s.t&&s.d===s.t,bt=$('#pinBoardDone');bt.textContent=ok?'这块板已经拼好啦 ✓（点这里撤销）':(L.length>1?'这块板拼好啦！':'整张拼好啦！');bt.className=ok?'':'cta';bt.style.cssText='width:100%;margin-top:10px;justify-content:center'}}
+function pinSide(){const B=boards()[PN.bi],W=PN.p.cols,st=boardStat(B);
+ $('#pinBoardName').textContent=bName(B);$('#pinBoardInfo').textContent=` · ${B.w}×${B.h} · 第 ${B.x0+1}–${B.x0+B.w} 列，第 ${B.y0+1}–${B.y0+B.h} 行 · 放了 ${st.d} / ${st.t}`;
+ if(PN.mode==='color'){const m=new Map();for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(!need(k))continue;const v=PN.g[k],o=m.get(v)||{t:0,d:0};o.t++;if(isP(k))o.d++;m.set(v,o)}
+  const L=[...m].sort((a,b)=>(a[1].d===a[1].t)-(b[1].d===b[1].t)||b[1].t-a[1].t);
+  const fin=L.filter(([,o])=>o.d===o.t).length;
+  $('#pinSide').innerHTML=`<p class="lbl" style="margin:0 0 8px">点色号看它在哪儿；拼好一个颜色，就点右边的圆勾 ✓</p><div class="lbl m" style="margin-bottom:6px">这块板拼好了 ${fin} / ${L.length} 个颜色</div><div class="pcl">${L.map(([v,o])=>{const ok=o.d===o.t;return`<div class="pcrow ${ok?'fin':''}"><button class="pcsel" data-v="${v}" aria-pressed="${PN.sel===v}" title="在图上高亮 ${P[v].c}">${sw(P[v].c)}<b class="m">${P[v].c}</b><span class="m cnt">${o.t} 颗${o.d&&!ok?` · 已拼 ${o.d}`:''}</span></button><button class="pchk" data-chk="${v}" aria-pressed="${ok}" title="${ok?'取消「拼好了」':'这个颜色拼好了'}" aria-label="${P[v].c} ${ok?'取消拼好':'拼好了'}">✓</button></div>`}).join('')}</div>${PN.sel!=null?`<div class="row" style="margin-top:10px"><button class="sm gh" id="pinClrSel">取消高亮，显示全部</button></div>`:''}`;
+  $$('.pcsel').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;PN.sel=PN.sel===v?null:v;pinSide();pinDraw()});
+  $$('.pchk').forEach(b=>b.onclick=()=>{const v=+b.dataset.chk,on=b.getAttribute('aria-pressed')!=='true';for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(PN.g[k]===v&&need(k))setP(k,on)}if(on&&PN.sel===v)PN.sel=null;if(on){const r=b.getBoundingClientRect();confettiMini(r.left+r.width/2,r.top+r.height/2)}afterPin()});
+  $('#pinClrSel')&&($('#pinClrSel').onclick=()=>{PN.sel=null;pinSide();pinDraw()})}
+ else{const r=Math.min(PN.row,B.h-1),runs=[];let cur=null;for(let i=0;i<B.w;i++){const k=(B.y0+r)*W+B.x0+i,v=need(k)?PN.g[k]:-1;if(cur&&cur.v===v)cur.n++;else runs.push(cur={v,n:1})}
+  let rd=0,rt=0;for(let i=0;i<B.w;i++){const k=(B.y0+r)*W+B.x0+i;if(need(k)){rt++;if(isP(k))rd++}}
+  $('#pinSide').innerHTML=`<div class="row" style="flex-wrap:nowrap"><button class="sm ic" id="pinUp" title="上一行（↑）" ${r===0?'disabled':''}>↑</button><b class="m" style="flex:1;text-align:center">第 ${r+1} 行</b><button class="sm ic" id="pinDn" title="下一行（↓）" ${r>=B.h-1?'disabled':''}>↓</button></div><div class="lbl" style="text-align:center;margin-top:4px">本板共 ${B.h} 行 · 对应整张图纸第 ${B.y0+r+1} 行</div>
+   <p class="lbl" style="margin:10px 0 0">从左往右依次是：</p><div class="rowseq">${runs.map(x=>x.v<0?`<span class="lbl">空 ×${x.n}</span>`:`<span>${sw(P[x.v].c)}<b class="m">${P[x.v].c}</b> ×${x.n}</span>`).join('')}</div>
+   <div class="row"><span class="lbl m">这行放了 ${rd} / ${rt}</span><span class="sp"></span><button class="sm" id="pinRowDone">这行放好了</button></div>`;
+  $('#pinUp').onclick=()=>{PN.row=Math.max(0,r-1);pinSide();pinDraw()};$('#pinDn').onclick=()=>{PN.row=Math.min(B.h-1,r+1);pinSide();pinDraw()};
+  $('#pinRowDone').onclick=()=>{for(let i=0;i<B.w;i++){const k=(B.y0+r)*W+B.x0+i;if(need(k))setP(k,1)}if(r<B.h-1)PN.row=r+1;afterPin()}}}
+const pinCv=$('#pinCv'),pctx=pinCv.getContext('2d');let pinCs=20,pinM=22;
+function pinDraw(){const B=boards()[PN.bi],W=PN.p.cols,maxW=Math.max(260,$('#pinStage').clientWidth-30),maxH=Math.max(300,innerHeight-260);
+ pinCs=Math.max(8,Math.min(48,Math.floor(Math.min((maxW-pinM)/B.w,(maxH-pinM)/B.h)*PN.zoom)));const w=pinM+B.w*pinCs,h=pinM+B.h*pinCs,dpr=w*h>5e6?1:Math.min(2,devicePixelRatio||1);
+ pinCv.width=w*dpr;pinCv.height=h*dpr;pinCv.style.width=w+'px';pinCv.style.height=h+'px';const x=pctx;x.setTransform(dpr,0,0,dpr,0,0);
+ x.fillStyle=cssv('--mat');x.fillRect(0,0,w,h);x.fillStyle=cssv('--t2');x.font=`700 ${Math.min(11,pinCs*.5)}px "Pixelify Sans",sans-serif`;x.textAlign='center';x.textBaseline='middle';
+ for(let i=0;i<B.w;i++){const n=B.x0+i+1;if(pinCs>=16||n%5===0||i===0)x.fillText(n,pinM+i*pinCs+pinCs/2,pinM/2)}
+ for(let j=0;j<B.h;j++){const n=B.y0+j+1;if(pinCs>=16||n%5===0||j===0)x.fillText(n,pinM/2,pinM+j*pinCs+pinCs/2)}
+ const rowMode=PN.mode==='row',r=Math.min(PN.row,B.h-1);
+ if(rowMode){x.fillStyle=cssv('--pinkS');x.fillRect(pinM,pinM+r*pinCs,B.w*pinCs,pinCs)}
+ for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i,v=PN.g[k],cx=pinM+i*pinCs+pinCs/2,cy=pinM+j*pinCs+pinCs/2;
+  if(v<0){x.fillStyle=cssv('--gl');x.beginPath();x.arc(cx,cy,pinCs*.1,0,7);x.fill();continue}
+  const focus=rowMode?j===r:(PN.sel==null||PN.sel===v),pl=isP(k),ex=PN.ex.has(v);
+  x.globalAlpha=ex?.12:!focus?.16:pl?.4:1;x.fillStyle=P[v].h;x.beginPath();x.arc(cx,cy,pinCs*.45,0,7);x.fill();
+  if(P[v].lab[0]>88||P[v].lab[0]<12){x.strokeStyle=cssv('--rim');x.lineWidth=1;x.stroke()}
+  if(focus&&!pl&&!ex&&pinCs>=18){x.globalAlpha=1;x.fillStyle=P[v].lab[0]>58?'#2a2026':'#fff';x.font=`700 ${Math.floor(pinCs*.32)}px "Pixelify Sans",sans-serif`;x.fillText(P[v].c,cx,cy+.5)}
+  if(pl&&focus){x.globalAlpha=1;x.strokeStyle=P[v].lab[0]>58?'#2a2026':'#ffffff';x.lineWidth=Math.max(1.5,pinCs*.09);x.beginPath();x.moveTo(cx-pinCs*.18,cy);x.lineTo(cx-pinCs*.04,cy+pinCs*.14);x.lineTo(cx+pinCs*.2,cy-pinCs*.14);x.stroke()}}
+ x.globalAlpha=1;const line=(ev,c,wd)=>{x.strokeStyle=c;x.lineWidth=wd;x.beginPath();for(let i=1;i<B.w;i++)if((B.x0+i)%ev===0){const X=Math.round(pinM+i*pinCs)+.5;x.moveTo(X,pinM);x.lineTo(X,pinM+B.h*pinCs)}for(let j=1;j<B.h;j++)if((B.y0+j)%ev===0){const Y=Math.round(pinM+j*pinCs)+.5;x.moveTo(pinM,Y);x.lineTo(pinM+B.w*pinCs,Y)}x.stroke()};
+ line(5,cssv('--g5'),1);line(10,cssv('--g10'),pinCs>=14?2:1);x.strokeStyle=cssv('--bd2');x.lineWidth=1.5;x.strokeRect(pinM+.5,pinM+.5,B.w*pinCs-1,B.h*pinCs-1)}
+function checkBoard(){const B=boards()[PN.bi],s=boardStat(B),k=PN.bi+'@'+PN.b;if(s.t&&s.d===s.t&&!PN.doneSet.has(k)){PN.doneSet.add(k);return true}if(s.d<s.t)PN.doneSet.delete(k);return false}
+function afterPin(){const nb=checkBoard();const{t,d}=pinSave();pinAll();const all=t&&d===t&&PN.p.status!=='done';if(nb||all){confetti();if(!all){Pet.set('love',1800);petHearts(true);toast(boards().length>1?'这块豆板拼完啦，真棒！':'整张拼完啦！','ok')}}if(all){Pet.set('love',2500);petHearts(true);setTimeout(async()=>{const pp=PN.p;if(await ask('全部拼完啦！','太厉害啦！要把它记成「拼好啦」吗？可以顺便记下日期、用时，再从库存扣掉用掉的豆子。','记一下！')){closePin();markDone(pp)}},250)}}
+pinCv.onclick=e=>{const r=pinCv.getBoundingClientRect(),B=boards()[PN.bi],i=Math.floor((e.clientX-r.left-pinM)/pinCs),j=Math.floor((e.clientY-r.top-pinM)/pinCs);if(i<0||j<0||i>=B.w||j>=B.h)return;
+ const k=(B.y0+j)*PN.p.cols+B.x0+i;if(!need(k))return;const v=PN.g[k];
+ if(PN.mode==='color'){PN.sel=PN.sel===v?null:v;pinSide();pinDraw();const el=$(`.pcsel[data-v="${v}"]`);el?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ PN.row=j;pinSide();pinDraw()};
+$$('#pinMode button').forEach(b=>b.onclick=()=>{PN.mode=b.dataset.pm;pinAll()});
+$('#pinBoardDone').onclick=async()=>{const B=boards()[PN.bi],s=boardStat(B),ok=s.t&&s.d===s.t,W=PN.p.cols;if(ok&&!await ask('撤销这块板的进度？','这块板上的颜色会全部变回没拼。','撤销'))return;for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(need(k))setP(k,!ok)}afterPin()};
+$('#pinBoard').onchange=()=>{PN.b=+$('#pinBoard').value;PN.bi=0;PN.row=0;PN.sel=null;pinAll()};
+$('#pinZIn').onclick=()=>{PN.zoom=Math.min(4,PN.zoom*1.3);pinDraw()};$('#pinZOut').onclick=()=>{PN.zoom=Math.max(.4,PN.zoom/1.3);pinDraw()};$('#pinZFit').onclick=()=>{PN.zoom=1;pinDraw()};
+function closePin(){if(!PN.p)return;clearTimeout(PN.t);saveProj(PN.p);$('#pin').hidden=true;document.body.style.overflow='';PN.p=null;if(!$('#t-library').hidden)renderLibrary()}
+$('#pinX').onclick=closePin;
+addEventListener('keydown',e=>{if($('#pin').hidden||e.target.matches('input,textarea,select'))return;if(e.key==='Escape'&&$('#dlg').hidden)closePin();
+ if(PN.mode==='row'){if(e.key==='ArrowDown'){e.preventDefault();PN.row=Math.min(boards()[PN.bi].h-1,PN.row+1);pinSide();pinDraw()}if(e.key==='ArrowUp'){e.preventDefault();PN.row=Math.max(0,PN.row-1);pinSide();pinDraw()}}});
+addEventListener('resize',()=>{if(!$('#pin').hidden)pinDraw()});
+
+/* ================= 备份与恢复（.json 文件） ================= */
+$('#bkBtn').onclick=()=>{$('#bkInfo').textContent=ST===Cloud?'数据存在你的 Claude 账号里，换设备也在。':ST===Local?'数据存在这个浏览器里。换浏览器或清理网站数据前，记得先导出备份哦。':'现在没办法长期保存，关掉页面数据就没了，快导出备份吧！';$('#bk').hidden=false};
+$('#bkClose').onclick=()=>$('#bk').hidden=true;
+$('#bkExp').onclick=async()=>{$('#bkExp').disabled=true;try{const projects=[];
+  for(const p of S.projects){const d=docOf(p);delete d.gridAsset;const g=p._grid||await ST.loadGrid(p).catch(()=>null);if(g)d.grid=rle(g);if(p.ref){const b=await ST.getBlob(p.ref).catch(()=>null);d.ref=b?{kind:'data',url:await blobToDataURL(b)}:null}projects.push(d)}
+  const o={app:'拼拼豆豆子',version:4,exported:new Date().toISOString(),projects,albums:S.albums.map(docOf),inventory:S.inv,prefs:S.prefs,log:S.log.map(docOf)};
+  const d=new Date(),ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  await saveFile(new Blob([JSON.stringify(o)],{type:'application/json'}),`拼拼豆豆子备份-${ds}.json`)}catch(e){fail('导出失败',e)}finally{$('#bkExp').disabled=false}};
+$('#bkImpBtn').onclick=()=>$('#bkImp').click();
+$('#bkImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;
+ try{o=JSON.parse(await f.text())}catch(err){fail('备份文件无法解析',err);return}
+ const projs=o.projects,albs=o.albums||[],inv=o.inventory||o.inv;if(!Array.isArray(projs)||!inv){toast('这好像不是拼拼豆豆子的备份文件','bad');return}
+ if(!await ask('用这份备份恢复？',`这份备份里有 ${projs.length} 张图纸、${albs.length} 个相册和 ${(o.log||[]).length} 条库存记录。现在的数据会被全部替换掉哦。`,'恢复吧'))return;
+ $('#bk').hidden=true;toast('正在恢复，稍等一下…');
+ try{for(const p of S.projects)if(p.ref)await ST.delBlob(p.ref).catch(()=>{});await ST.clearAll();
+  S.projects=[];for(const raw of projs){const p=cleanProject({...raw});if(!p)continue;if(p.grid&&p.cols&&p.rows){p._grid=unrle(p.grid,p.cols*p.rows);p._gridDirty=true;delete p.grid}delete p.gridAsset;
+   if(p.ref?.kind==='data'&&p.ref.url){try{p.ref=await ST.putBlob(await dataURLToBlob(p.ref.url))}catch(err){p.ref=null;console.warn(err)}}else delete p.ref;
+   await ST.putProject(p);S.projects.push(p)}
+  S.albums=albs.map(a=>cleanAlbum({...a})).filter(Boolean);for(const a of S.albums)await ST.putAlbum(a);
+  S.inv={...S.inv,...inv,stock:{...S.inv.stock,...(inv.stock||{})}};await ST.putInv(S.inv);
+  S.log=(o.log||[]).filter(e=>e&&e.id&&e.items);for(const e of S.log)await ST.putLog(e);
+  if(o.prefs){S.prefs={...S.prefs,...o.prefs,gPer:{...S.prefs.gPer,...(o.prefs.gPer||{})}};await ST.putPrefs(S.prefs)}
+  applyPrefs();renderAll();toast(`恢复好啦，共 ${S.projects.length} 张图纸`,'ok')}catch(err){fail('恢复过程中出错',err)}};
+
+/* ================= 小互动：摸摸豆豆、拼豆彩纸 ================= */
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SAY=['今天想拼什么呀？','记得多喝水，也让眼睛休息一下哦','摸摸头，干劲满满！','缺的豆子豆豆帮你记着呢','慢慢拼，不着急～','拼久了要伸伸懒腰哦','今天也是闪闪发光的一天 ✨','豆豆最喜欢看你拼豆啦','烫豆的时候小心手手哦','拼好的作品都在「拼好记录」里～'];
+let sayI=Math.floor(Math.random()*SAY.length),sayT=0;
+function petSay(t){const b=$('#petSay');b.textContent=t;b.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>b.classList.remove('on'),2600)}
+function petPat(){let line=SAY[sayI++%SAY.length];
+ if(ready&&Math.random()<.35){const n=plan().filter(r=>r.packs).length;if(n)line=`有 ${n} 个颜色快不够啦，去「豆子库存」看看吧`;else if(S.projects.some(p=>p.status==='doing'))line='还有图纸拼到一半哦，加油加油！'}
+ Pet.set('love',1800);petHearts(true);petSay(line)}
+$('#petBox').onclick=petPat;$('#petBox').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();petPat()}};
+const BEADS=['#FF8FAB','#FFD166','#5ECDA8','#8EC9FF','#A894FF','#FFB38A','#FF6F91','#B8E986'];
+function confettiMini(x,y){confetti(x,y,12,.45)}
+function confetti(x,y,cnt,k=1){if(calm())return;let box=$('#confetti');if(!box){box=document.createElement('div');box.id='confetti';box.setAttribute('aria-hidden','true');document.body.append(box)}
+ x=x??innerWidth/2;y=y??innerHeight*.4;const n=cnt||(innerWidth<500?22:34);
+ for(let i=0;i<n;i++){const b=document.createElement('i'),s=8+Math.random()*9,a=Math.random()*Math.PI*2,v=(90+Math.random()*190)*k,dx=Math.cos(a)*v,dy=Math.sin(a)*v-120*k;
+  b.style.cssText=`left:${x-s/2}px;top:${y-s/2}px;--s:${s}px;--c:${BEADS[i%BEADS.length]}`;box.append(b);
+  const an=b.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${dx*.7}px,${dy*.7}px) scale(1)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy+230*k}px) rotate(${(Math.random()-.5)*540}deg) scale(.9)`,opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'});
+  an.onfinish=()=>b.remove()}}
+const at=el=>{const r=el?.getBoundingClientRect?.();return r&&r.width?[r.left+r.width/2,r.top+r.height/2]:[undefined,undefined]};
+
+function renderAll(){renderCounts();route()}
+setMode(document.documentElement.dataset.mode||'light');petRender();setColor('H7');setKind('img');route();boot();
+}
+</script>
+<script>
+/* PWA：离线缓存 + 持久化存储 + iOS 安装提示 */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e)))}
+try{navigator.storage?.persist?.()}catch(e){}
+(()=>{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ let seen=false;try{seen=localStorage.getItem('pindou-a2hs')==='1'}catch(e){}
+ if(!ios||sa||seen)return;
+ const d=document.createElement('div');d.id='a2hs';d.setAttribute('role','note');
+ d.innerHTML='<b>把豆豆放到主屏幕吧～</b><span>在 Safari 里点底部的「分享」按钮，再选「添加到主屏幕」，以后就能像 App 一样打开，没网也能用。</span><button type="button" aria-label="知道啦">知道啦</button>';
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:var(--card,#fff);color:var(--t1,#5a3a44);box-shadow:0 6px 24px rgba(200,90,130,.25);border:2px solid var(--pinkS,#ffd3df);font:600 13px/1.5 var(--font,system-ui)';
+ const b=d.querySelector('button');b.style.cssText='justify-self:end;margin-top:4px';b.onclick=()=>{d.remove();try{localStorage.setItem('pindou-a2hs','1')}catch(e){}};
+ setTimeout(()=>document.body.append(d),1500)})();
+</script>
+</body>
+</html>
