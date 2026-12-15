@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/home.png" width="720" alt="照片转图纸界面">
+  <img src="docs/preview-v15.png" width="720" alt="照片转图纸界面">
 </p>
 
 ---
