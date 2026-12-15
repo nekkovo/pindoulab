@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://nekkovo.github.io/pindou/"><b>👉 直接打开（可安装到 iPhone / iPad）</b></a>
+  <a href="https://nekkovo.github.io/pindoulab/"><b>👉 直接打开（可安装到 iPhone / iPad）</b></a>
   &nbsp;·&nbsp;
   <a href="web/pindou.html">单文件网页版</a>
 </p>
@@ -64,7 +64,7 @@
 
 <img src="docs/phone.png" width="220" align="right" alt="手机界面">
 
-1. 用 **Safari** 打开 <https://nekkovo.github.io/pindou/>
+1. 用 **Safari** 打开 <https://nekkovo.github.io/pindoulab/>
 2. 点底部的「分享」按钮
 3. 选「添加到主屏幕」
 
