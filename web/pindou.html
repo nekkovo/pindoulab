@@ -317,12 +317,18 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
           <p class="lbl" id="cropGuide" style="margin:10px 0 8px"></p>
           <div class="stage"><canvas id="src"></canvas></div>
           <details class="adj ph" id="adj"><summary>画面调整 <span class="lbl" id="adjSum"></span></summary>
-            <div class="row" style="margin:2px 0 12px"><button class="cta sm" id="oneClick">✿ 一键优化</button><span class="lbl">自动调色、去杂点、合并零星颜色，一键变干净</span></div>
+            <div class="row" style="margin:2px 0 12px"><button class="cta sm" id="oneClick">✿ 一键优化</button><button class="cta sm" id="oneToon">✎ 动漫 / 卡通</button><span class="lbl">照片用「一键优化」；有黑描边的动漫、插画用「动漫 / 卡通」</span></div>
+            <div class="row" style="margin:-4px 0 10px"><label class="chip"><input type="checkbox" id="showOrig"> 先看看原图</label><span class="lbl">上面显示的是调整后的样子，勾上可以对比原图</span></div>
             <div class="lbl">调颜色</div>
             <div class="row" style="margin:6px 0 4px"><label class="chip"><input type="checkbox" id="oWB"> 自动白平衡</label><label class="chip"><input type="checkbox" id="oLv"> 自动色阶</label><label class="chip">降噪 <select id="oDn" class="mini"><option value="0">关</option><option value="1">轻一点</option><option value="2">适中</option><option value="3">用力</option></select></label></div>
             <div class="sl"><span class="lbl">亮度</span><input type="range" id="aB" min="-100" max="100" value="0" aria-label="亮度"><output class="m" for="aB">0</output></div>
             <div class="sl"><span class="lbl">对比度</span><input type="range" id="aC" min="-100" max="100" value="0" aria-label="对比度"><output class="m" for="aC">0</output></div>
             <div class="sl"><span class="lbl">饱和度</span><input type="range" id="aS" min="-100" max="100" value="0" aria-label="饱和度"><output class="m" for="aS">0</output></div>
+            <div class="sl"><span class="lbl">暗部</span><input type="range" id="aD" min="-100" max="100" value="0" aria-label="暗部提亮或压暗"><output class="m" for="aD">0</output></div>
+            <div class="lbl" style="margin-top:10px">线条和清晰度</div>
+            <div class="sl"><span class="lbl">锐化</span><input type="range" id="aSh" min="0" max="100" value="0" aria-label="锐化"><output class="m" for="aSh">0</output></div>
+            <div class="row" style="margin:6px 0 4px"><label class="chip" title="缩小前先找出深色线条，细线就不会被底色盖掉">保留描边 <select id="oOl" class="mini"><option value="0">关</option><option value="1">轻一点</option><option value="2">适中</option><option value="3">用力</option></select></label><label class="chip" title="原图线条很细、图纸又很小时，先把线条加粗再转">线条加粗 <select id="oTk" class="mini"><option value="0">不加粗</option><option value="1">一点点</option><option value="2">粗一些</option><option value="3">很粗</option></select></label><label class="chip" title="把颜色抹成一整块，去掉渐变和压缩杂点，但不糊线条">色块抹平 <select id="oFl" class="mini"><option value="0">关</option><option value="1">轻一点</option><option value="2">适中</option><option value="3">用力</option></select></label></div>
+            <div class="row" style="margin:6px 0 4px"><label class="chip" title="描边缩小后常混出好几种深色，统一成一种更干净">描边颜色 <select id="oLc" class="mini" data-str><option value="">保持原样</option><option value="auto">统一成最常用的那种</option><option value="pick">统一成指定色号</option></select></label><label class="chip" id="oLcpW" hidden>色号 <input id="oLcp" class="m mini" data-str value="H7" style="width:58px" aria-label="描边用的色号"></label><span class="lbl" id="olHint"></span></div>
             <div class="lbl" style="margin-top:10px">精简颜色</div>
             <div class="row" style="margin:6px 0 4px"><label class="chip">少于 <input id="oMin" class="m mini" type="number" min="0" max="9999" value="0" style="width:58px"> 颗的颜色并进相近色</label><label class="chip"><input type="checkbox" id="dither"> 抖动（渐变多的照片更自然）</label></div>
             <div class="lbl" style="margin-top:10px">清清杂点</div>
@@ -775,7 +781,8 @@ function openQ(i){cur=i;editing=null;drawQueue();const q=queue[i],u=URL.createOb
 let base=null,work=null,wk=1;  // base: 原图缩放后的像素；work: 调整后的画布
 function buildBase(){const W=img.naturalWidth,H=img.naturalHeight;wk=Math.min(1,1800/Math.max(W,H));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(W*wk));c.height=Math.max(1,Math.round(H*wk));
  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=wk<1;x.drawImage(img,0,0,c.width,c.height);base=x.getImageData(0,0,c.width,c.height);work=c;applyAdj()}
-const adjv=()=>({b:+$('#aB').value/100,c:+$('#aC').value/100,s:+$('#aS').value/100});
+const adjv=()=>({b:+$('#aB').value/100,c:+$('#aC').value/100,s:+$('#aS').value/100,dk:+$('#aD').value/100,sh:+$('#aSh').value/100});
+const SLD=['aB','aC','aS','aD','aSh'];
 function stats(im){const d=im.data,h=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)],step=Math.max(1,Math.floor(d.length/4/400000))*4;let n=0;
  for(let i=0;i<d.length;i+=step){if(d[i+3]<128)continue;h[0][d[i]]++;h[1][d[i+1]]++;h[2][d[i+2]]++;n++}
  const pct=(hh,p)=>{const t=n*p;let a=0;for(let v=0;v<256;v++){a+=hh[v];if(a>=t)return v}return 255};
@@ -785,25 +792,49 @@ function denoise(im,lv){const r=lv>=2?2:1,t=[0,40,60,80][lv]*3,passes=lv===3?2:1
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;if(s[o+3]<128)continue;const R0=s[o],G0=s[o+1],B0=s[o+2];let sr=0,sg=0,sb=0,n=0;
    for(let yy=Math.max(0,y-r),ye=Math.min(H-1,y+r);yy<=ye;yy++)for(let xx=Math.max(0,x-r),xe=Math.min(W-1,x+r);xx<=xe;xx++){const q=(yy*W+xx)*4,dd=Math.abs(s[q]-R0)+Math.abs(s[q+1]-G0)+Math.abs(s[q+2]-B0);if(dd<=t){sr+=s[q];sg+=s[q+1];sb+=s[q+2];n++}}
    a[o]=sr/n;a[o+1]=sg/n;a[o+2]=sb/n}}}
-function applyAdj(){if(!base)return;if(kind==='grid'){work.getContext('2d').putImageData(base,0,0);return}const{b,c,s}=adjv(),wb=$('#oWB').checked,lv=$('#oLv').checked,dn=+$('#oDn').value,x=work.getContext('2d');
- if(!b&&!c&&!s&&!wb&&!lv&&!dn){x.putImageData(base,0,0);return}const out=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height),d=out.data,cf=1+c,bf=b*96;
+function applyAdj(){if(!base)return;if(kind==='grid'){work.getContext('2d').putImageData(base,0,0);return}const{b,c,s,dk,sh}=adjv(),wb=$('#oWB').checked,lv=$('#oLv').checked,dn=+$('#oDn').value,fl=+$('#oFl').value,x=work.getContext('2d');
+ if(!b&&!c&&!s&&!dk&&!sh&&!wb&&!lv&&!dn&&!fl){x.putImageData(base,0,0);return}const out=new ImageData(new Uint8ClampedArray(base.data),base.width,base.height),d=out.data,cf=1+c,bf=b*96;
  const st=base._st||(base._st=stats(base));let G=[1,1,1],O=0;   // 自动白平衡 + 自动色阶：每通道线性映射
  if(wb){const m=(st.hi[0]+st.hi[1]+st.hi[2])/3;G=st.hi.map(h=>Math.min(1.18,Math.max(.85,m/Math.max(1,h))))}
  if(lv){const lo=Math.min(...st.lo.map((l,i)=>l*G[i])),hi=Math.max(...st.hi.map((h,i)=>h*G[i]));if(hi-lo>24){const k=Math.min(2.5,252/(hi-lo));G=G.map(g=>g*k);O=-lo*k+2}}
  const lin=wb||lv;
- for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],bl=d[i+2];if(lin){r=r*G[0]+O;g=g*G[1]+O;bl=bl*G[2]+O}r+=bf;g+=bf;bl+=bf;if(c){r=(r-128)*cf+128;g=(g-128)*cf+128;bl=(bl-128)*cf+128}if(s){const y=.299*r+.587*g+.114*bl;r=y+(r-y)*(1+s);g=y+(g-y)*(1+s);bl=y+(bl-y)*(1+s)}d[i]=r;d[i+1]=g;d[i+2]=bl}
- if(dn)denoise(out,dn);x.putImageData(out,0,0)}
-const OPT={oWB:'wb',oLv:'lv',oDn:'dn',oMin:'min',oCl:'cl',dither:'dither'};
-function readOpt(){const o={};for(const[id,k]of Object.entries(OPT)){const e=$('#'+id);o[k]=e.type==='checkbox'?e.checked:(+e.value||0)}return o}
-function writeOpt(o){for(const[id,k]of Object.entries(OPT)){const e=$('#'+id);if(e.type==='checkbox')e.checked=!!o?.[k];else e.value=o?.[k]||0}sumAdj()}
-function sumAdj(){const{b,c,s}=adjv(),o=readOpt();$('#adjSum').textContent=(b||c||s||Object.values(o).some(Boolean))?'调过啦':''}
+ for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],bl=d[i+2];if(lin){r=r*G[0]+O;g=g*G[1]+O;bl=bl*G[2]+O}r+=bf;g+=bf;bl+=bf;if(c){r=(r-128)*cf+128;g=(g-128)*cf+128;bl=(bl-128)*cf+128}if(s){const y=.299*r+.587*g+.114*bl;r=y+(r-y)*(1+s);g=y+(g-y)*(1+s);bl=y+(bl-y)*(1+s)}
+  if(dk){const y=Math.max(0,Math.min(255,.299*r+.587*g+.114*bl))/255,w=(1-y)*(1-y)*dk*110;r+=w;g+=w;bl+=w}   // 暗部：只动暗的地方
+  d[i]=r;d[i+1]=g;d[i+2]=bl}
+ if(dn)denoise(out,dn);
+ if(fl)flatten(out,fl);
+ if(sh)sharpen(out,sh);
+ x.putImageData(out,0,0)}
+// 色块抹平：大半径的保边平滑，跑几遍，颜色变成一整块，深色线条和色块边界不动
+function flatten(im,lv){const W=im.width,H=im.height,a=im.data,r=2,t=[0,95,130,165][lv],passes=[0,1,2,3][lv];
+ for(let p=0;p<passes;p++){const s=new Uint8ClampedArray(a);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=(y*W+x)*4;if(s[o+3]<128)continue;const R0=s[o],G0=s[o+1],B0=s[o+2];let sr=0,sg=0,sb=0,n=0;
+   for(let yy=Math.max(0,y-r),ye=Math.min(H-1,y+r);yy<=ye;yy++)for(let xx=Math.max(0,x-r),xe=Math.min(W-1,x+r);xx<=xe;xx++){const q=(yy*W+xx)*4;if(Math.abs(s[q]-R0)+Math.abs(s[q+1]-G0)+Math.abs(s[q+2]-B0)<=t){sr+=s[q];sg+=s[q+1];sb+=s[q+2];n++}}
+   a[o]=sr/n;a[o+1]=sg/n;a[o+2]=sb/n}}}
+// 锐化：反锐化遮罩（原图 + 强度 ×（原图 − 模糊图））
+function sharpen(im,amt){const W=im.width,H=im.height,a=im.data,s=new Uint8ClampedArray(a),k=amt*1.8;
+ for(let y=0;y<H;y++){const y0=Math.max(0,y-1),y1=Math.min(H-1,y+1);for(let x=0;x<W;x++){const o=(y*W+x)*4;if(s[o+3]<128)continue;const x0=Math.max(0,x-1),x1=Math.min(W-1,x+1);
+  for(let ch=0;ch<3;ch++){const bl=(s[(y0*W+x0)*4+ch]+2*s[(y0*W+x)*4+ch]+s[(y0*W+x1)*4+ch]+2*s[(y*W+x0)*4+ch]+4*s[o+ch]+2*s[(y*W+x1)*4+ch]+s[(y1*W+x0)*4+ch]+2*s[(y1*W+x)*4+ch]+s[(y1*W+x1)*4+ch])/16;a[o+ch]=s[o+ch]+(s[o+ch]-bl)*k}}}}
+const OPT={oWB:'wb',oLv:'lv',oDn:'dn',oMin:'min',oCl:'cl',dither:'dither',oOl:'ol',oTk:'tk',oFl:'fl',oLc:'lc',oLcp:'lcp'};
+const OPT_DEF={lcp:'H7'};
+function readOpt(){const o={};for(const[id,k]of Object.entries(OPT)){const e=$('#'+id);o[k]=e.type==='checkbox'?e.checked:'str'in e.dataset?e.value.trim().toUpperCase():(+e.value||0)}return o}
+function writeOpt(o){for(const[id,k]of Object.entries(OPT)){const e=$('#'+id),v=o?.[k]??OPT_DEF[k];if(e.type==='checkbox')e.checked=!!v;else e.value=v??('str'in e.dataset?'':0)}lineUI();sumAdj()}
+function lineUI(){$('#oLcpW').hidden=$('#oLc').value!=='pick';const c=$('#oLcp').value.trim().toUpperCase(),bad=$('#oLc').value==='pick'&&!P.some(x=>x.c===c);$('#oLcp').style.borderColor=bad?'var(--bad,#E5484D)':'';
+ $('#olHint').textContent=bad?'没有这个色号哦':(+$('#oTk').value&&!+$('#oOl').value)?'线条加粗会顺便打开「保留描边」':''}
+function sumAdj(){const v=adjv(),o=readOpt();$('#adjSum').textContent=(Object.values(v).some(Boolean)||Object.entries(o).some(([k,x])=>k!=='lcp'&&x))?'调过啦':''}
 let adjT;function onAdj(){$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);sumAdj();S.prefs.opt=readOpt();savePrefs();
  clearTimeout(adjT);adjT=setTimeout(()=>{applyAdj();drawSrc()},150)}
-['aB','aC','aS'].forEach(id=>$('#'+id).oninput=onAdj);Object.keys(OPT).forEach(id=>$('#'+id).onchange=onAdj);$('#oMin').oninput=onAdj;
-$('#adjReset').onclick=()=>{['aB','aC','aS'].forEach(id=>$('#'+id).value=0);writeOpt({});onAdj()};
+SLD.forEach(id=>$('#'+id).oninput=onAdj);Object.keys(OPT).forEach(id=>$('#'+id).onchange=()=>{lineUI();onAdj()});$('#oMin').oninput=onAdj;
+$('#showOrig').onchange=()=>drawSrc();
+$('#adjReset').onclick=()=>{SLD.forEach(id=>$('#'+id).value=0);writeOpt({});onAdj()};
 $('#oneClick').onclick=()=>{if(!img){toast('先选一张图片吧','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52;
- writeOpt({wb:true,lv:true,dn:2,min:Math.max(3,Math.round(cols*rows/800)),cl:2,dither:false});$('#how').value='smart';$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
+ writeOpt({wb:true,lv:true,dn:2,min:Math.max(3,Math.round(cols*rows/800)),cl:2,dither:false,lc:'',lcp:$('#oLcp').value||'H7'});$('#how').value='smart';$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
  busy($('#oneClick'),'优化中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('变干净啦！还可以在「画面调整」里接着微调','ok')})};
+
+$('#oneToon').onclick=()=>{if(!img){toast('先选一张图片吧','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52,cell=crop.w/cols;
+ writeOpt({wb:false,lv:true,dn:1,fl:2,ol:2,tk:0,lc:'auto',lcp:$('#oLcp').value||'H7',min:Math.max(3,Math.round(cols*rows/400)),cl:1,dither:false});$('#aSh').value=35;$('#aS').value=Math.max(+$('#aS').value,10);$('#how').value='mode';
+ $$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
+ busy($('#oneToon'),'处理中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('描边保住啦！线太粗或太细，可以在「线条和清晰度」里再调','ok')})};
 
 /* ================= 框选（可拖边角、可整体移动） ================= */
 function syncRows(){if($('#lock').value==='1'&&crop)$('#rows').value=Math.max(1,Math.round(+$('#cols').value*crop.h/crop.w))}
@@ -811,7 +842,7 @@ $('#cols').oninput=()=>{syncRows();drawSrc()};$('#rows').oninput=()=>{$('#lock')
 $$('.presets button').forEach(b=>b.onclick=()=>{const[w,h]=b.dataset.p.split(',');$('#cols').value=w;$('#rows').value=h;$('#lock').value='0';drawSrc()});
 function drawSrc(){if(!img||!work)return;const maxW=Math.max(200,$('#imgui .stage').clientWidth-26),W=img.naturalWidth,H=img.naturalHeight;
  scale=Math.min(maxW/W,560/H);if(scale>1)scale=Math.min(scale,40);
- src.width=Math.max(1,Math.round(W*scale));src.height=Math.max(1,Math.round(H*scale));sctx.imageSmoothingEnabled=scale<1;sctx.drawImage(work,0,0,src.width,src.height);
+ src.width=Math.max(1,Math.round(W*scale));src.height=Math.max(1,Math.round(H*scale));sctx.imageSmoothingEnabled=scale<1;sctx.drawImage($('#showOrig').checked?img:work,0,0,src.width,src.height);
  const c=crop,x=c.x*scale,y=c.y*scale,w=c.w*scale,h=c.h*scale;
  sctx.fillStyle='rgba(60,35,50,.5)';sctx.fillRect(0,0,src.width,y);sctx.fillRect(0,y+h,src.width,src.height-y-h);sctx.fillRect(0,y,x,h);sctx.fillRect(x+w,y,src.width-x-w,h);
  const cols=+$('#cols').value||1,rows=+$('#rows').value||1;
@@ -841,7 +872,36 @@ $('#pix').onclick=()=>{if(!img)return;const w=Math.round(crop.w),h=Math.round(cr
 /* ================= 转换核心（主色 / 平均色 / 抖动） ================= */
 function sampleCrop(cols,rows){const c=crop,cx=c.x*wk,cy=c.y*wk,cw=c.w*wk,ch=c.h*wk,W=Math.max(cols,Math.round(cw)),H=Math.max(rows,Math.round(ch));
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=W<cw;x.drawImage(work,cx,cy,cw,ch,0,0,W,H);return{d:x.getImageData(0,0,W,H).data,W,H}}
-function compute(cols,rows,opt){const g=computeRaw(cols,rows,opt);if(!opt.dither){if(opt.min>0)minMerge(g,opt.min);if(opt.maxc>0)clusterColors(g,opt.maxc)}if(opt.cl)cleanup(g,cols,rows,opt.cl);return g}
+function compute(cols,rows,opt){const g=computeRaw(cols,rows,opt),ln=(opt.ol||opt.tk)?lineCells(cols,rows,opt):null;
+ if(ln)for(const[k,v]of ln)if(g[k]>=0)g[k]=v;
+ if(!opt.dither){if(opt.min>0)minMerge(g,opt.min,ln);if(opt.maxc>0)clusterColors(g,opt.maxc)}if(opt.cl)cleanup(g,cols,rows,opt.cl);
+ if(ln){let lc=null;if(opt.maxc>0&&!opt.dither){const set=new Set();for(const v of g)if(v>=0)set.add(v);const nf=nearestFn(set);lc=v=>nf(P[v].r,P[v].g,P[v].b)}
+  for(const[k,v]of ln)if(g[k]>=0)g[k]=lc?lc(v):v}
+ return g}
+// 找描边：在缩小前的图上，比周围明显更暗、本身也够暗的像素算「线条」；一格里线条占得够多，这一格就用线条的颜色
+function lineCells(cols,rows,opt){const{d,W,H}=sampleCrop(cols,rows),N=W*H,L=new Float32Array(N),cw=W/cols,chh=H/rows,cell=Math.min(cw,chh);
+ for(let i=0;i<N;i++){const o=i*4;L[i]=d[o+3]<128?255:.299*d[o]+.587*d[o+1]+.114*d[o+2]}
+ // 积分图求局部平均亮度
+ const I=new Float64Array((W+1)*(H+1));for(let y=0;y<H;y++){let row=0;for(let x=0;x<W;x++){row+=L[y*W+x];I[(y+1)*(W+1)+x+1]=I[y*(W+1)+x+1]+row}}
+ const rr=Math.max(2,Math.round(cell*.9)),m=new Uint8Array(N);
+ for(let y=0;y<H;y++){const y0=Math.max(0,y-rr),y1=Math.min(H,y+rr+1);for(let x=0;x<W;x++){const x0=Math.max(0,x-rr),x1=Math.min(W,x+rr+1),mean=(I[y1*(W+1)+x1]-I[y0*(W+1)+x1]-I[y1*(W+1)+x0]+I[y0*(W+1)+x0])/((y1-y0)*(x1-x0)),l=L[y*W+x];
+  if(l<125&&l<mean-30)m[y*W+x]=1}}
+ // 线条加粗：按格子大小膨胀线条
+ const tk=opt.tk|0;if(tk){const r=Math.max(1,Math.round(cell*[0,.12,.22,.34][tk]));const t=new Uint8Array(N);
+  for(let y=0;y<H;y++){let run=-1e9;for(let x=0;x<W;x++){if(m[y*W+x])run=x;t[y*W+x]=x-run<=r?1:0}run=1e9;for(let x=W-1;x>=0;x--){if(m[y*W+x])run=x;if(run-x<=r)t[y*W+x]=1}}
+  for(let x=0;x<W;x++){let run=-1e9;for(let y=0;y<H;y++){if(t[y*W+x])run=y;m[y*W+x]=y-run<=r?1:0}run=1e9;for(let y=H-1;y>=0;y--){if(t[y*W+x])run=y;if(run-y<=r)m[y*W+x]=1}}
+}
+ const ol=opt.ol||2,thr=[0,.18,.12,.07][ol],sure=[0,.5,.4,.28][ol],out=new Map(),pick=opt.lc==='pick'?P.findIndex(x=>x.c===opt.lcp):-1,raw=[],F=new Float32Array(cols*rows),box=(i,j)=>[Math.floor(i*cw),Math.max(Math.floor(i*cw)+1,Math.floor((i+1)*cw)),Math.floor(j*chh),Math.max(Math.floor(j*chh)+1,Math.floor((j+1)*chh))];
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const[xa,xb,ya,yb]=box(i,j);let n=0;for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++)if(m[y*W+x])n++;F[j*cols+i]=n/((xb-xa)*(yb-ya))}
+ const f=(i,j)=>i<0||j<0||i>=cols||j>=rows?0:F[j*cols+i];
+ for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const fv=F[j*cols+i];if(fv<thr)continue;
+  // 一条线跨在两格之间时只留线条占得多的那一格，线条保持一颗豆宽，小细节（眼白等）不会被描边糊掉
+  if(fv<sure&&!((fv>=f(i-1,j)&&fv>=f(i+1,j))||(fv>=f(i,j-1)&&fv>=f(i,j+1))))continue;
+  const[xa,xb,ya,yb]=box(i,j);let sr=0,sg=0,sb=0,dn=0;
+  for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++){const q=y*W+x;if(m[q]&&L[q]<140){const o=q*4;sr+=d[o];sg+=d[o+1];sb+=d[o+2];dn++}}
+  {let v;if(dn)v=nearest(Math.round(sr/dn),Math.round(sg/dn),Math.round(sb/dn));else{let lo=1e9,o=0;for(let y=ya;y<yb;y++)for(let x=xa;x<xb;x++)if(L[y*W+x]<lo){lo=L[y*W+x];o=(y*W+x)*4}v=nearest(d[o],d[o+1],d[o+2])}raw.push([j*cols+i,v])}}
+ let uni=-1;if(opt.lc==='auto'&&raw.length){const c=new Map();for(const[,v]of raw)c.set(v,(c.get(v)||0)+1);uni=[...c].sort((a,b)=>b[1]-a[1])[0][0]}else if(pick>=0)uni=pick;
+ for(const[k,v]of raw)out.set(k,uni>=0?uni:v);return out}
 function computeRaw(cols,rows,opt){const{d,W,H}=sampleCrop(cols,rows),how=opt.dither?(opt.how==='smart'?'smart':'avg'):opt.how,grid=new Int16Array(cols*rows),votes=new Int32Array(221),ins=how==='avg'?0:.12,sm=[];
  const avg=opt.dither?new Float32Array(cols*rows*3):null;
  let near=nearest;
@@ -881,7 +941,7 @@ function cleanup(grid,cols,rows,lv){if(!lv)return 0;const[s,dm,ps]=[[0,0,0],[0,6
    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const x=i+dx,y=j+dy;if(x<0||y<0||x>=cols||y>=rows)continue;const u=g[y*cols+x];tot++;if(u===v)same++;else c.set(u,(c.get(u)||0)+1)}
    if(tot<3||same>s)continue;let bu=null,bn=0;for(const[u,n]of c)if(n>bn){bn=n;bu=u}if(bn>=Math.ceil(dm*tot/8)&&grid[k]!==bu){grid[k]=bu;changed++}}}
  return changed}
-const opts=()=>kind==='grid'?{how:'mode',maxc:0,dither:false,min:0,cl:0}:({how:$('#how').value,maxc:+$('#maxc').value|0,dither:$('#dither').checked,min:+$('#oMin').value|0,cl:+$('#oCl').value|0});
+const opts=()=>kind==='grid'?{how:'mode',maxc:0,dither:false,min:0,cl:0}:({how:$('#how').value,maxc:+$('#maxc').value|0,dither:$('#dither').checked,min:+$('#oMin').value|0,cl:+$('#oCl').value|0,ol:+$('#oOl').value|0,tk:+$('#oTk').value|0,lc:$('#oLc').value,lcp:$('#oLcp').value.trim().toUpperCase()});
 function bgOf(grid,cols,rows){const edge={},bump=v=>{if(v>=0)edge[v]=(edge[v]||0)+1};for(let i=0;i<cols;i++){bump(grid[i]);bump(grid[(rows-1)*cols+i])}for(let j=0;j<rows;j++){bump(grid[j*cols]);bump(grid[j*cols+cols-1])}
  const top=Object.entries(edge).sort((a,b)=>b[1]-a[1])[0];return top&&top[1]>2*(cols+rows)*.6?P[+top[0]].c:null}
 function loadResult(cols,rows,grid,name){R={cols,rows,grid,excl:new Set(),extra:{},refFile:$('#keepRef').checked?queue[cur]?.f:null,ref:null,hist:[],fut:[]};editing=null;R.bg=bgOf(grid,cols,rows);if(name)$('#pname').value=name;zoom=1;showResult();Pet.set('happy',1800)}
