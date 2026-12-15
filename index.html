@@ -182,13 +182,14 @@ details.adj summary::before{content:"";width:7px;height:7px;border-right:2px sol
 #curCol{height:30px;padding:0 10px 0 6px;font-size:13px}
 #outStage{display:block;position:relative;max-height:620px;overflow:auto;text-align:center}
 #out{display:inline-block;vertical-align:top;touch-action:none}
-#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}
+#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}
 #zoomL{min-width:46px;text-align:center;font-size:12px;color:var(--t2)}
 #tot{font-family:var(--px);font-weight:700}
 #cmp{margin-top:20px}
 #cmpW{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #cmpW .chip button{width:18px;height:18px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--t3);justify-content:center}
 #cmpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+#packGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}#packGrid .mat{cursor:default}#packGrid .cc:hover{transform:none}
 .cc{display:grid;gap:8px;padding:12px;transition:border-color var(--e),transform 300ms var(--spring)}.cc:hover{border-color:var(--pink);transform:translateY(-3px) rotate(-.4deg)}
 .cc .mat{aspect-ratio:1;padding:10px;cursor:zoom-in}
 .cc canvas{max-width:100%;max-height:100%;image-rendering:pixelated;filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
@@ -386,6 +387,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
               <button data-tool="eraser" aria-pressed="false" title="橡皮：清空格子（E）">橡皮</button>
               <button data-tool="pick" aria-pressed="false" title="吸管：吸取格子颜色（I）">吸管</button>
               <button data-tool="fill" aria-pressed="false" title="填充：替换相连的同色区域（G）">填充</button>
+              <button data-tool="wand" aria-pressed="false" title="魔棒：点击清除相连的相近颜色（W）">魔棒</button>
             </div>
             <button class="sm" id="cleanBtn" title="清理孤立杂点，可撤销">清理杂点</button>
             <button class="sm" id="curCol" title="当前画笔颜色，点击换色"><span class="sw"></span><span class="m"></span></button>
@@ -393,6 +395,17 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
             <span class="row" style="gap:2px"><button class="sm ic gh" id="undo" title="撤销（Ctrl+Z）"><svg class="i" viewBox="0 0 16 16"><path d="M5 4 2.5 6.5 5 9M2.5 6.5H10a3.5 3.5 0 0 1 0 7H7"/></svg></button>
             <button class="sm ic gh" id="redo" title="重做（Ctrl+Y）"><svg class="i" viewBox="0 0 16 16"><path d="M11 4l2.5 2.5L11 9M13.5 6.5H6a3.5 3.5 0 0 0 0 7h3"/></svg></button>
             <button class="sm ic gh" id="zOut" title="缩小">−</button><span id="zoomL" class="m">100%</span><button class="sm ic gh" id="zIn" title="放大">+</button><button class="sm gh" id="zFit">适应窗口</button></span>
+          </div>
+          <div class="row" id="tools2" style="margin:0 0 10px;gap:6px">
+            <button class="sm" id="bgBtn" title="从四周清除与边缘相连的背景，可撤销">去背景</button>
+            <label class="chip" title="颜色差异在容差内的相连格子会被一起清除">容差 <select id="bgTol" class="mini"><option value="5">低</option><option value="10" selected>中</option><option value="17">高</option></select></label>
+            <span class="sp"></span>
+            <span class="row" style="gap:2px" role="group" aria-label="翻转与旋转">
+              <button class="sm ic gh" id="flipH" title="水平翻转" aria-label="水平翻转"><svg class="i" viewBox="0 0 16 16"><path d="M8 2v12M6 4 2 8l4 4V4ZM10 4l4 4-4 4V4Z"/></svg></button>
+              <button class="sm ic gh" id="flipV" title="垂直翻转" aria-label="垂直翻转"><svg class="i" viewBox="0 0 16 16"><path d="M2 8h12M4 6l4-4 4 4H4ZM4 10l4 4 4-4H4Z"/></svg></button>
+              <button class="sm ic gh" id="rotL" title="向左旋转 90°" aria-label="向左旋转 90 度"><svg class="i" viewBox="0 0 16 16"><path d="M4 3v3h3M4.5 6A5 5 0 1 1 3 9.5"/></svg></button>
+              <button class="sm ic gh" id="rotR" title="向右旋转 90°" aria-label="向右旋转 90 度"><svg class="i" viewBox="0 0 16 16"><path d="M12 3v3H9M11.5 6A5 5 0 1 0 13 9.5"/></svg></button>
+            </span>
           </div>
           <div class="stage" id="outStage"><canvas id="out" data-tool="pan"></canvas></div>
           <div class="row" style="margin-top:10px" id="outCtl">
@@ -445,7 +458,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
   <div id="albDetail" hidden>
     <div class="top"><button class="gh" id="albBack"><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>全部相册</button><input id="albName" aria-label="相册名称"><span class="sp"></span><button class="gh" id="albDel">删除相册</button></div>
     <div class="ab">
-      <div class="card pane"><h2>图纸 <span class="m" id="memN"></span></h2><div class="row" id="memSelRow" style="margin:-4px 0 6px"><span class="lbl">勾上的图纸才算进右边的总数</span><span class="sp"></span><button class="sm gh" id="memAll">全选</button><button class="sm gh" id="memNone">全不选</button></div><div id="mems"></div><button class="sm" style="margin-top:12px" id="albAdd"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>添加图纸</button></div>
+      <div class="card pane"><h2>图纸 <span class="m" id="memN"></span></h2><div class="row" id="memSelRow" style="margin:-4px 0 6px"><span class="lbl">勾上的图纸才算进右边的总数</span><span class="sp"></span><button class="sm gh" id="memAll">全选</button><button class="sm gh" id="memNone">全不选</button></div><div class="row" style="margin:0 0 8px"><button class="sm" id="packBtn" title="把勾选的图纸排进尽量少的豆板">合并排版</button><span class="lbl">把勾选的小图纸排进同一块豆板</span></div><div id="mems"></div><button class="sm" style="margin-top:12px" id="albAdd"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>添加图纸</button></div>
       <div class="card pane">
         <h2>用豆清单 <span class="m" id="bomSum"></span></h2>
         <div class="row" style="margin-bottom:10px">
@@ -459,6 +472,18 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
         <div class="scroll"><table id="bom"><thead><tr><th style="width:60px">备好啦</th><th>色号</th><th class="n">颗数</th><th class="n">约重</th><th class="n">当前库存</th></tr></thead><tbody></tbody></table></div>
         <p class="lbl">点一行能看到哪些图纸用了这个色；「备好啦」的勾会自动记住。</p>
       </div>
+    </div>
+    <div class="card pane" id="packPane" hidden style="margin-top:16px">
+      <div class="row" style="margin-bottom:10px"><h2 style="margin:0">合并排版 <span class="m" id="packSum"></span></h2><span class="sp"></span><button class="sm gh" id="packClose">收起</button></div>
+      <div class="row" style="margin-bottom:12px;gap:8px">
+        <label class="chip">豆板规格 <select id="packB" class="mini"><option value="52">52×52</option><option value="104">104×104</option><option value="26">26×26</option></select></label>
+        <label class="chip">图案间距 <select id="packGap" class="mini"><option value="0">0 颗</option><option value="1" selected>1 颗</option><option value="2">2 颗</option></select></label>
+        <label class="chip"><input type="checkbox" id="packRot" checked> 允许旋转 90°</label>
+        <button class="sm" id="packGo">重新排版</button>
+      </div>
+      <div class="lbl" id="packNote" style="margin-bottom:10px"></div>
+      <div class="cmpg" id="packGrid"></div>
+      <div class="row" style="margin-top:14px"><span class="lbl">保存后每块豆板是一张新图纸，默认不计入补货，避免和原图纸重复计算。</span><span class="sp"></span><button class="cta" id="packSave">保存为图纸</button></div>
     </div>
   </div>
 </section>
@@ -1033,16 +1058,40 @@ function setZoom(z,cx,cy){const st=$('#outStage'),oldCs=R._cs||cellSize(),r=st.g
 $('#zIn').onclick=()=>setZoom(zoom*1.4);$('#zOut').onclick=()=>setZoom(zoom/1.4);$('#zFit').onclick=()=>{zoom=1;drawOut()};
 $('#outStage').addEventListener('wheel',e=>{if(!R?.grid||!(e.ctrlKey||e.metaKey||tool!=='pan'))return;e.preventDefault();const r=$('#outStage').getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 // 历史
-function pushHist(){R.hist.push(Int16Array.from(R.grid));if(R.hist.length>80)R.hist.shift();R.fut=[];updHist()}
+const snap=()=>{const a=Int16Array.from(R.grid);a._c=R.cols;a._r=R.rows;return a};
+const restore=h=>{R.grid=h;if(h._c){R.cols=h._c;R.rows=h._r}};
+function pushHist(){R.hist.push(snap());if(R.hist.length>80)R.hist.shift();R.fut=[];updHist()}
 function updHist(){$('#undo').disabled=!R?.hist?.length;$('#redo').disabled=!R?.fut?.length}
 function afterEdit(){R._dirty=true;drawTable();updHist()}
-function undo(){if(!R?.hist?.length)return;R.fut.push(R.grid);R.grid=R.hist.pop();drawOut();afterEdit()}
-function redo(){if(!R?.fut?.length)return;R.hist.push(R.grid);R.grid=R.fut.pop();drawOut();afterEdit()}
+function undo(){if(!R?.hist?.length)return;R.fut.push(snap());restore(R.hist.pop());drawOut();afterEdit()}
+function redo(){if(!R?.fut?.length)return;R.hist.push(snap());restore(R.fut.pop());drawOut();afterEdit()}
 $('#undo').onclick=undo;$('#redo').onclick=redo;
 $('#cleanBtn').onclick=()=>{if(!R?.grid)return;pushHist();const n=cleanup(R.grid,R.cols,R.rows,+$('#oCl').value||2);if(n){drawOut();afterEdit();toast(`已清理 ${n} 颗杂点，可撤销`,'ok')}else{R.hist.pop();updHist();toast('没有需要清理的杂点')}};
+// 去背景 / 魔棒：从种子格子向外扩展，颜色与种子和相邻格都足够接近才清除（锚定种子颜色，渐变背景也不会一路漏进主体）
+const deC=new Map(),dE=(a,b)=>{if(a===b)return 0;const k=a<b?a*512+b:b*512+a;let v=deC.get(k);if(v==null){v=de(P[a].lab,P[b].lab);deC.set(k,v)}return v};
+function growClear(seeds,tol){const W=R.cols,H=R.rows,g=R.grid,seen=new Uint8Array(W*H);let n=0;
+ for(const s0 of seeds){if(seen[s0]||g[s0]<0)continue;const ref=g[s0],st=[s0];seen[s0]=1;
+  while(st.length){const k=st.pop(),v=g[k];g[k]=-1;n++;const x=k%W,y=(k/W)|0;
+   for(const q of[x>0?k-1:-1,x<W-1?k+1:-1,y>0?k-W:-1,y<H-1?k+W:-1]){if(q<0||seen[q])continue;const u=g[q];if(u<0){seen[q]=1;continue}
+    if(dE(u,v)<=tol&&dE(u,ref)<=tol*2.2){seen[q]=1;st.push(q)}}}}
+ return n}
+function removeBg(tol){const W=R.cols,H=R.rows,g=R.grid,border=[];for(let i=0;i<W;i++){border.push(i,(H-1)*W+i)}for(let j=1;j<H-1;j++){border.push(j*W,j*W+W-1)}
+ const cells=border.filter(k=>g[k]>=0);if(!cells.length)return 0;
+ // 把边缘颜色按容差分组，只拿占边缘比例高的颜色组当背景，主体碰到边上的那一小段不会被当成背景
+ const groups=[];for(const k of cells){const v=g[k];let gr=groups.find(x=>dE(x.v,v)<=tol);if(!gr){gr={v,ks:[]};groups.push(gr)}gr.ks.push(k)}
+ groups.sort((a,b)=>b.ks.length-a.ks.length);const pick=groups.filter((x,i)=>i===0||x.ks.length>=cells.length*.2);
+ return growClear(pick.flatMap(x=>x.ks),tol)}
+$('#bgBtn').onclick=()=>{if(!R?.grid)return;pushHist();const n=removeBg(+$('#bgTol').value);if(n){drawOut();afterEdit();R.bg=null;$('#bghint').innerHTML='';toast(`已去除 ${fmt(n)} 颗背景，可撤销；没去干净的地方可以用「魔棒」点一下`,'ok')}else{R.hist.pop();updHist();toast('没有找到可以去除的背景')}};
+function transform(kind){if(!R?.grid)return;pushHist();const W=R.cols,H=R.rows,g=R.grid,o=new Int16Array(W*H);
+ if(kind==='h')for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[j*W+(W-1-i)]=g[j*W+i];
+ else if(kind==='v')for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[(H-1-j)*W+i]=g[j*W+i];
+ else if(kind==='r'){for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[i*H+(H-1-j)]=g[j*W+i];R.cols=H;R.rows=W}
+ else{for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[(W-1-i)*H+j]=g[j*W+i];R.cols=H;R.rows=W}
+ R.grid=o;drawOut();afterEdit()}
+$('#flipH').onclick=()=>transform('h');$('#flipV').onclick=()=>transform('v');$('#rotL').onclick=()=>transform('l');$('#rotR').onclick=()=>transform('r');
 addEventListener('keydown',e=>{if($('#t-add').hidden||!R?.grid||e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}
- else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill'}[k];if(m)setTool(m)}});
+ else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill',w:'wand'}[k];if(m)setTool(m)}});
 // 指针
 const cellAt=e=>{const r=out.getBoundingClientRect(),cs=r.width/R.cols;return{i:Math.floor((e.clientX-r.left)/cs),j:Math.floor((e.clientY-r.top)/cs)}};
 let pd=null;
@@ -1055,6 +1104,7 @@ out.onpointerdown=e=>{if(!R?.grid)return;out.setPointerCapture(e.pointerId);cons
  if(tool==='pan'||e.button===1){pd={pan:true,x:e.clientX,y:e.clientY,sl:st.scrollLeft,st:st.scrollTop};out.style.cursor='grabbing';return}
  if(tool==='pick'){if(c.i>=0&&c.j>=0&&c.i<R.cols&&c.j<R.rows){const v=R.grid[c.j*R.cols+c.i];if(v>=0){setColor(P[v].c);setTool('brush');toast('吸到颜色 '+P[v].c)}}return}
  if(tool==='fill'){if(c.i<0||c.j<0||c.i>=R.cols||c.j>=R.rows)return;pushHist();fill(c.i,c.j,IDX[curColor]);drawOut();afterEdit();return}
+ if(tool==='wand'){if(c.i<0||c.j<0||c.i>=R.cols||c.j>=R.rows)return;const k=c.j*R.cols+c.i;if(R.grid[k]<0)return;pushHist();const n=growClear([k],+$('#bgTol').value);drawOut();afterEdit();toast(`已清除 ${fmt(n)} 颗，可撤销`);return}
  const v=tool==='eraser'?-1:IDX[curColor];pushHist();const ch=setCell(c.i,c.j,v);pd={paint:true,last:c,v,ch};if(ch)redraw()};
 out.onpointermove=e=>{if(!pd)return;if(pd.pan){const st=$('#outStage');st.scrollLeft=pd.sl-(e.clientX-pd.x);st.scrollTop=pd.st-(e.clientY-pd.y);return}
  const c=cellAt(e);if(c.i===pd.last.i&&c.j===pd.last.j)return;if(line(pd.last,c,pd.v)){pd.ch=true;redraw()}pd.last=c};
@@ -1116,7 +1166,7 @@ $('#save').onclick=async()=>{if(!R)return;const counts=finalCounts();if(!Object.
  try{const old=editing&&S.projects.find(p=>p.id===editing);
   const p=old||{id:'p'+uid(),created:Date.now(),status:'plan',inc:true,deducted:false};
   p.name=$('#pname').value.trim()||'未命名图纸';p.qty=Math.max(1,+$('#pqty').value|0);p.counts=counts;p.excl=[...R.excl];p.extra={...R.extra};
-  if(R.grid){p.cols=R.cols;p.rows=R.rows;p._grid=Int16Array.from(R.grid);p._gridDirty=true;p.thumb=thumbOf(R,R.excl);delete p.grid}else if(!old){delete p.cols;delete p.rows}
+  if(R.grid){if(old&&old.pin&&(R._dirty||old.cols!==R.cols||old.rows!==R.rows)){delete p.pin;if(p.status==='doing')p.status='plan'}p.cols=R.cols;p.rows=R.rows;p._grid=Int16Array.from(R.grid);p._gridDirty=true;p.thumb=thumbOf(R,R.excl);delete p.grid}else if(!old){delete p.cols;delete p.rows}
   if(R.refFile){try{const b=await prepImage(R.refFile);const ref=await ST.putBlob(b);if(old?.ref)ST.delBlob(old.ref).catch(()=>{});p.ref=ref}catch(e){fail('原图没存上',e)}}
   await ST.putProject(p);if(!old)S.projects.push(p);
   for(const a of S.albums){const has=!!a.items[p.id],want=pickAlbs.has(a.id);if(has!==want){if(want)a.items[p.id]=1;else delete a.items[p.id];saveAlb(a)}}
@@ -1233,7 +1283,7 @@ $('#albDel').onclick=async()=>{const a=S.albums.find(x=>x.id===curAlb);if(!await
 $('#albAdd').onclick=e=>{const a=S.albums.find(x=>x.id===curAlb),el=document.createElement('div');el.style.width='310px';
  el.innerHTML=`<div class="li">${S.projects.length?[...S.projects].sort((x,y)=>y.created-x.created).map(p=>`<label><input type="checkbox" data-p="${esc(p.id)}" ${a.items[p.id]?'checked':''}><span class="sp">${esc(p.name)}</span><span class="lbl m">${fmt(sumOf(p.counts))}</span></label>`).join(''):'<div class="lbl" style="padding:8px">还没有图纸</div>'}</div>`;
  el.querySelectorAll('input').forEach(i=>i.onchange=()=>{if(i.checked)a.items[i.dataset.p]=1;else delete a.items[i.dataset.p];saveAlb(a);renderAlbum()});openPop(e.currentTarget,el)};
-function renderAlbum(){const a=S.albums.find(x=>x.id===curAlb);if(document.activeElement!==$('#albName'))$('#albName').value=a.name;
+function renderAlbum(){const a=S.albums.find(x=>x.id===curAlb);if(PK&&PK.album!==a){PK=null;$('#packPane').hidden=true}if(document.activeElement!==$('#albName'))$('#albName').value=a.name;
  const ps=Object.keys(a.items).map(id=>S.projects.find(p=>p.id===id)).filter(Boolean);const off=albOff(a);$('#memN').textContent=ps.length?`已选 ${ps.filter(p=>!off.has(p.id)).length} / ${ps.length} 张`:'';$('#memSelRow').hidden=!ps.length;
  $('#mems').innerHTML=ps.map(p=>`<div class="mem" data-id="${esc(p.id)}"><input type="checkbox" data-sel ${off.has(p.id)?'':'checked'} aria-label="把「${esc(p.name)}」算进总数"><div class="t">${okThumb(p.thumb)?`<img src="${p.thumb}" alt="">`:p.ref?`<img data-ref="${esc(p.id)}" alt="" style="image-rendering:auto">`:''}</div><div><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</div><div class="lbl m">${fmt(sumOf(p.counts))} 颗/份${p.status==='done'?' · 拼好啦':p.status==='doing'?' · 正在拼':''}</div></div><label class="row lbl" style="gap:4px">×<input type="number" min="1" value="${a.items[p.id]}" class="m" style="width:52px" aria-label="制作份数"></label><button class="sm gh ic" title="移出相册">${ic('x')}</button></div>`).join('')||'<div class="lbl" style="padding:12px 0">相册里还没有图纸</div>';
  $$('#mems img[data-ref]').forEach(async im=>{const p=S.projects.find(x=>x.id===im.dataset.ref);im.src=await ST.blobURL(p.ref).catch(()=>'')});
@@ -1241,6 +1291,50 @@ function renderAlbum(){const a=S.albums.find(x=>x.id===curAlb);if(document.activ
  renderBom()}
 function setAlbSel(a,ids,on){const m=S.prefs.albSel=S.prefs.albSel||{},o=new Set(m[a.id]||[]);ids.forEach(id=>on?o.delete(id):o.add(id));m[a.id]=[...o];savePrefs();renderAlbum()}
 $('#memAll').onclick=()=>{const a=S.albums.find(x=>x.id===curAlb);setAlbSel(a,Object.keys(a.items),true)};$('#memNone').onclick=()=>{const a=S.albums.find(x=>x.id===curAlb);setAlbSel(a,Object.keys(a.items),false)};
+/* ================= 合并排版：把勾选的小图纸排进尽量少的豆板 ================= */
+let PK=null;
+function trimGrid(g,W,H,excl){let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=g[j*W+i];if(v<0||excl.has(P[v].c))continue;if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+ if(x1<0)return null;const w=x1-x0+1,h=y1-y0+1,o=new Int16Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=g[(y0+j)*W+x0+i];o[j*w+i]=v<0||excl.has(P[v].c)?-1:v}return{w,h,g:o}}
+const rot90=t=>{const o=new Int16Array(t.w*t.h);for(let j=0;j<t.h;j++)for(let i=0;i<t.w;i++)o[i*t.h+(t.h-1-j)]=t.g[j*t.w+i];return{w:t.h,h:t.w,g:o}};
+// MaxRects（最短边优先）：每块板维护空闲矩形，间距通过把图案和板子各放大 gap 实现
+function packRects(items,B,gap,rot){const bins=[],S=B+gap,skipped=[];
+ const newBin=()=>({free:[{x:0,y:0,w:S,h:S}],placed:[]});
+ const fitIn=(bin,w,h)=>{let best=null;for(const f of bin.free){if(w<=f.w&&h<=f.h){const sc=Math.min(f.w-w,f.h-h),lc=Math.max(f.w-w,f.h-h);if(!best||sc<best.sc||(sc===best.sc&&lc<best.lc))best={x:f.x,y:f.y,sc,lc}}}return best};
+ const split=(bin,r)=>{const nf=[];for(const f of bin.free){if(r.x>=f.x+f.w||r.x+r.w<=f.x||r.y>=f.y+f.h||r.y+r.h<=f.y){nf.push(f);continue}
+   if(r.x>f.x)nf.push({x:f.x,y:f.y,w:r.x-f.x,h:f.h});if(r.x+r.w<f.x+f.w)nf.push({x:r.x+r.w,y:f.y,w:f.x+f.w-r.x-r.w,h:f.h});
+   if(r.y>f.y)nf.push({x:f.x,y:f.y,w:f.w,h:r.y-f.y});if(r.y+r.h<f.y+f.h)nf.push({x:f.x,y:r.y+r.h,w:f.w,h:f.y+f.h-r.y-r.h})}
+  bin.free=nf.filter((a,i)=>!nf.some((b,j)=>j!==i&&a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h&&(j<i||a.w!==b.w||a.h!==b.h||a.x!==b.x||a.y!==b.y)))};
+ const order=[...items].sort((a,b)=>Math.max(b.t.w,b.t.h)-Math.max(a.t.w,a.t.h)||b.t.w*b.t.h-a.t.w*a.t.h);
+ for(const it of order){const opts=[it.t];if(rot&&it.t.w!==it.t.h)opts.push(it.r||(it.r=rot90(it.t)));
+  if(!opts.some(t=>t.w<=B&&t.h<=B)){skipped.push(it);continue}
+  let done=false;for(const bin of [...bins,null]){const b=bin||newBin();let best=null;
+   for(const t of opts){const f=fitIn(b,t.w+gap,t.h+gap);if(f&&(!best||f.sc<best.f.sc))best={f,t}}
+   if(best){if(!bin)bins.push(b);b.placed.push({it,t:best.t,x:best.f.x,y:best.f.y});split(b,{x:best.f.x,y:best.f.y,w:best.t.w+gap,h:best.t.h+gap});done=true;break}}
+  if(!done)skipped.push(it)}
+ return{bins,skipped}}
+async function runPack(){const a=S.albums.find(x=>x.id===curAlb);if(!a)return;const off=albOff(a),B=+$('#packB').value,gap=+$('#packGap').value,rot=$('#packRot').checked,items=[],noGrid=[];
+ for(const[pid,mult]of Object.entries(a.items)){if(off.has(pid))continue;const p=S.projects.find(x=>x.id===pid);if(!p)continue;
+  let g=p._grid;if(!g){try{g=await ST.loadGrid(p);p._grid=g}catch(e){g=null}}if(!g){noGrid.push(p.name);continue}
+  const t=trimGrid(g,p.cols,p.rows,new Set(p.excl||[]));if(!t)continue;const n=Math.max(1,mult|0)*Math.max(1,p.qty|0);
+  for(let c=0;c<n;c++)items.push({p,t,label:n>1?`${p.name} #${c+1}`:p.name})}
+ if(!items.length){PK=null;$('#packGrid').innerHTML='';$('#packSum').textContent='';$('#packNote').textContent=noGrid.length?'勾选的图纸都只有用量、没有格子，无法排版。':'请先在左侧勾选要排版的图纸。';$('#packSave').disabled=true;return}
+ const{bins,skipped}=packRects(items,B,gap,rot);
+ PK={B,bins:bins.map(b=>{const g=new Int16Array(B*B).fill(-1);for(const pl of b.placed)for(let j=0;j<pl.t.h;j++)for(let i=0;i<pl.t.w;i++){const v=pl.t.g[j*pl.t.w+i];if(v>=0)g[(pl.y+j)*B+pl.x+i]=v}return{g,placed:b.placed}}),album:a};
+ const used=PK.bins.reduce((n,b)=>n+b.g.reduce((m,v)=>m+(v>=0),0),0);
+ $('#packSum').textContent=`${bins.length} 块 ${B}×${B} 豆板 · ${items.length-skipped.length} 个图案 · ${fmt(used)} 颗`;
+ const notes=[];if(skipped.length)notes.push(`${[...new Set(skipped.map(x=>x.p.name))].join('、')} 比豆板还大，没有排进去，可以换大一点的豆板规格。`);if(noGrid.length)notes.push(`${noGrid.join('、')} 只有用量、没有格子，已跳过。`);
+ $('#packNote').textContent=notes.join(' ');$('#packSave').disabled=!bins.length;
+ $('#packGrid').innerHTML=PK.bins.map((b,i)=>`<article class="card cc"><div class="mat"><canvas></canvas></div><div class="row"><h3 class="m">拼板 ${i+1}</h3><span class="sp"></span><span class="lbl m">${fmt(b.g.reduce((m,v)=>m+(v>=0),0))} 颗</span></div><div class="lbl">${b.placed.map(x=>esc(x.it.label)).join('、')}</div></article>`).join('');
+ $$('#packGrid canvas').forEach((cv,i)=>{const cs=Math.max(2,Math.floor(360/B));cv.width=B*cs;cv.height=B*cs;paintGrid(cv.getContext('2d'),{cols:B,rows:B,grid:PK.bins[i].g},{cs,guides:true})})}
+$('#packBtn').onclick=()=>{$('#packPane').hidden=false;runPack();$('#packPane').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#packClose').onclick=()=>{$('#packPane').hidden=true};
+['packB','packGap','packRot'].forEach(id=>$('#'+id).onchange=()=>runPack());$('#packGo').onclick=()=>runPack();
+$('#packSave').onclick=async()=>{if(!PK?.bins.length)return;const b0=$('#packSave');b0.disabled=true;
+ try{const nm=PK.album.name||'相册';for(let i=0;i<PK.bins.length;i++){const bn=PK.bins[i],gr={cols:PK.B,rows:PK.B,grid:bn.g};
+   const p={id:'p'+uid(),created:Date.now(),status:'plan',inc:false,deducted:false,name:`${nm} · 拼板 ${i+1}`,qty:1,counts:gridCounts(bn.g),excl:[],extra:{},cols:PK.B,rows:PK.B,_grid:Int16Array.from(bn.g),_gridDirty:true,thumb:thumbOf(gr,new Set())};
+   await ST.putProject(p);S.projects.push(p)}
+  renderCounts();toast(`已保存 ${PK.bins.length} 张拼板图纸，在「我的图纸」里`,'ok');{const[cx,cy]=at(b0);confetti(cx,cy)}Pet.set('love',1800)}
+ catch(e){fail('保存失败',e)}finally{b0.disabled=false}};
 const fmtW=g=>g>=1000?(g/1000).toFixed(2)+' kg':(g<10?g.toFixed(1):Math.round(g))+' g';
 function renderBom(){const a=S.albums.find(x=>x.id===curAlb);if(!a)return;const pf=S.prefs,{tot,by}=albumCounts(a,true),chk=pf.checklist[a.id]||{},gp=+pf.gPer[pf.beadSize]||0;
  $$('#beadSize button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===pf.beadSize));if(document.activeElement!==$('#gPer'))$('#gPer').value=gp;
