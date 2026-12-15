@@ -115,6 +115,8 @@
 
 色板颜色根据小舞家官方色卡逐一校对，并以 H2 白为基准做了白平衡。豆豆是原创角色。
 
+数字和字母使用像素字体 [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P)（SIL Open Font License 1.1），原版字体文件内嵌在页面里，未做修改。
+
 ---
 
 <p align="center">做给自己用的拼豆小本子，也希望对你有用 ♡</p>
