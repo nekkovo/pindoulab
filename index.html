@@ -182,7 +182,7 @@ details.adj summary::before{content:"";width:7px;height:7px;border-right:2px sol
 #curCol{height:30px;padding:0 10px 0 6px;font-size:13px}
 #outStage{display:block;position:relative;max-height:620px;overflow:auto;text-align:center}
 #out{display:inline-block;vertical-align:top;touch-action:none}
-#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}
+#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}#out[data-tool=smooth],#out[data-tool=line],#out[data-tool=rect],#out[data-tool=sel]{cursor:crosshair}
 #zoomL{min-width:46px;text-align:center;font-size:12px;color:var(--t2)}
 #tot{font-family:var(--px);font-weight:700}
 #cmp{margin-top:20px}
@@ -386,18 +386,24 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
               <button data-tool="pan" aria-pressed="true" title="查看与拖动（V）">查看</button>
               <button data-tool="brush" aria-pressed="false" title="画笔（B）">画笔</button>
               <button data-tool="eraser" aria-pressed="false" title="橡皮：清空格子（E）">橡皮</button>
+              <button data-tool="smooth" aria-pressed="false" title="抹匀：涂过的格子改成周围最多的颜色（S）">抹匀</button>
               <button data-tool="pick" aria-pressed="false" title="吸管：吸取格子颜色（I）">吸管</button>
               <button data-tool="fill" aria-pressed="false" title="填充：替换相连的同色区域（G）">填充</button>
               <button data-tool="wand" aria-pressed="false" title="魔棒：点击清除相连的相近颜色（W）">魔棒</button>
+              <button data-tool="line" aria-pressed="false" title="直线：拖动画直线（L）">直线</button>
+              <button data-tool="rect" aria-pressed="false" title="矩形：拖动画矩形边框（R）">矩形</button>
+              <button data-tool="sel" aria-pressed="false" title="框选：选中区域后可删除、填充、移动、复制等（M）">框选</button>
             </div>
             <button class="sm" id="cleanBtn" title="清理孤立杂点，可撤销">清理杂点</button>
             <button class="sm" id="curCol" title="当前画笔颜色，点击换色"><span class="sw"></span><span class="m"></span></button>
+            <label class="chip" title="画笔、橡皮、抹匀的大小">笔刷 <select id="brushSz" class="mini"><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option><option value="5">5 格</option></select></label>
             <span class="sp"></span>
             <span class="row" style="gap:2px"><button class="sm ic gh" id="undo" title="撤销（Ctrl+Z）"><svg class="i" viewBox="0 0 16 16"><path d="M5 4 2.5 6.5 5 9M2.5 6.5H10a3.5 3.5 0 0 1 0 7H7"/></svg></button>
             <button class="sm ic gh" id="redo" title="重做（Ctrl+Y）"><svg class="i" viewBox="0 0 16 16"><path d="M11 4l2.5 2.5L11 9M13.5 6.5H6a3.5 3.5 0 0 0 0 7h3"/></svg></button>
             <button class="sm ic gh" id="zOut" title="缩小">−</button><span id="zoomL" class="m">100%</span><button class="sm ic gh" id="zIn" title="放大">+</button><button class="sm gh" id="zFit">适应窗口</button></span>
           </div>
           <div class="row" id="tools2" style="margin:0 0 10px;gap:6px">
+            <button class="sm gh" id="canvasBtn" title="增减行列或裁掉空白边">画布尺寸</button>
             <button class="sm" id="bgBtn" title="从四周清除与边缘相连的背景，可撤销">去背景</button>
             <label class="chip" title="颜色差异在容差内的相连格子会被一起清除">容差 <select id="bgTol" class="mini"><option value="5">低</option><option value="10" selected>中</option><option value="17">高</option></select></label>
             <span class="sp"></span>
@@ -408,6 +414,24 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
               <button class="sm ic gh" id="rotR" title="向右旋转 90°" aria-label="向右旋转 90 度"><svg class="i" viewBox="0 0 16 16"><path d="M12 3v3H9M11.5 6A5 5 0 1 0 13 9.5"/></svg></button>
             </span>
           </div>
+          <div class="row" id="canvasPanel" hidden style="margin:0 0 10px;gap:6px;flex-wrap:wrap">
+            <span class="lbl">增减行列（负数为删除）</span>
+            <label class="chip">上 <input id="cvT" class="m mini" type="number" value="0" style="width:54px"></label>
+            <label class="chip">下 <input id="cvB" class="m mini" type="number" value="0" style="width:54px"></label>
+            <label class="chip">左 <input id="cvL" class="m mini" type="number" value="0" style="width:54px"></label>
+            <label class="chip">右 <input id="cvR" class="m mini" type="number" value="0" style="width:54px"></label>
+            <button class="sm cta" id="cvApply">应用</button><button class="sm" id="cvTrim">裁掉空白边</button>
+          </div>
+          <div class="row" id="selBar" hidden style="margin:0 0 10px;gap:6px;flex-wrap:wrap">
+            <span class="lbl m" id="selInfo"></span>
+            <button class="sm" data-s="del">删除</button><button class="sm" data-s="fill">填成当前色</button>
+            <button class="sm" data-s="copy">复制</button><button class="sm" data-s="cut">剪切</button><button class="sm" data-s="paste">粘贴</button>
+            <button class="sm" data-s="fh">水平翻转</button><button class="sm" data-s="fv">垂直翻转</button>
+            <button class="sm" data-s="clean">清理杂点</button><button class="sm" data-s="smooth">抹匀</button>
+            <button class="sm cta" data-s="drop" hidden>放下</button><button class="sm gh" data-s="none">取消选择</button>
+            <span class="lbl">在选区里拖动可以移动内容</span>
+          </div>
+          <div class="row" id="hlBar" hidden style="margin:0 0 10px;gap:6px"><span class="lbl">正在高亮</span><span id="hlCode" class="row" style="gap:6px"></span><button class="sm gh" id="hlOff">取消高亮</button></div>
           <div class="stage" id="outStage"><canvas id="out" data-tool="pan"></canvas></div>
           <div class="row" style="margin-top:10px" id="outCtl">
             <label class="chip">豆子样式 <select id="oBead" class="mini"><option value="sq">方格</option><option value="round">圆珠</option></select></label>
@@ -1035,12 +1059,12 @@ function drawCmp(){$('#cmpInfo').textContent=`${cmpRes.length} 个尺寸 · ${$(
 
 /* ================= 绘制网格（预览与导出共用） ================= */
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-function paintGrid(ctx,g,o){const{cols,rows,grid,excl}=g,{cs,ox=0,oy=0,codes,guides,seams,exp}=o;
+function paintGrid(ctx,g,o){const{cols,rows,grid,excl}=g,{cs,ox=0,oy=0,codes,guides,seams,exp,hl=null}=o;
  const V=exp?{mat:'#ffffff',gl:'#e8e8e8',rim:'rgba(0,0,0,.18)',g5:'#b4b4b4',g10:'#4a4a4a',bd:'#4a4a4a'}:{mat:cssv('--mat'),gl:cssv('--gl'),rim:cssv('--rim'),g5:cssv('--g5'),g10:cssv('--g10'),bd:cssv('--bd2')};
  ctx.fillStyle=V.mat;ctx.fillRect(ox,oy,cols*cs,rows*cs);
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const v=grid[j*cols+i],x=ox+i*cs,y=oy+j*cs;
   if(v<0){if(cs>=8&&!exp){ctx.fillStyle=V.gl;ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.12,0,7);ctx.fill()}continue}
-  const p=P[v],ex=excl?.has(p.c);ctx.globalAlpha=ex?.15:1;ctx.fillStyle=p.h;
+  const p=P[v],ex=excl?.has(p.c)||(hl!=null&&v!==hl);ctx.globalAlpha=ex?.15:1;ctx.fillStyle=p.h;
   if(cs>=6&&roundBeads()){ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.46,0,7);ctx.fill();if(!codes&&cs>=10){ctx.fillStyle=V.mat;ctx.globalAlpha=ex?.15:.9;ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.13,0,7);ctx.fill()}
    if(p.lab[0]>88||p.lab[0]<12){ctx.globalAlpha=ex?.15:1;ctx.strokeStyle=V.rim;ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+cs/2,y+cs/2,cs*.46-.5,0,7);ctx.stroke()}}
   else ctx.fillRect(x,y,cs,cs);
@@ -1054,14 +1078,14 @@ function paintGrid(ctx,g,o){const{cols,rows,grid,excl}=g,{cs,ox=0,oy=0,codes,gui
 
 /* ================= 结果面板 + 像素编辑器 ================= */
 const out=$('#out'),octx=out.getContext('2d');let zoom=1,cs0=8,tool='pan',curColor='H7';
-function showResult(){$('#resEmpty').hidden=true;$('#resui').hidden=false;R.hist=R.hist||[];R.fut=R.fut||[];drawOut();drawTable();drawAlbPick();drawRef();updHist();
+function showResult(){$('#resEmpty').hidden=true;$('#resui').hidden=false;SEL=null;FL=null;PREV=null;$('#selBar').hidden=true;$('#hlBar').hidden=true;$('#canvasPanel').hidden=true;R.hist=R.hist||[];R.fut=R.fut||[];drawOut();drawTable();drawAlbPick();drawRef();updHist();
  $('#bghint').innerHTML=R.bg&&!R.excl.has(R.bg)?`<div class="note">图的四周几乎都是 ${sw(R.bg)} <b class="m">${R.bg}</b>，大概是背景～不用拼的话，在下面勾上「不拼」就好。</div>`:'';
  if(innerWidth<1020)$('#res').scrollIntoView({behavior:'smooth',block:'start'})}
 function cellSize(){const maxW=Math.max(240,$('#outStage').clientWidth-26);cs0=Math.max(2,Math.min(maxW/R.cols,560/R.rows));let cs=cs0*zoom;if(S.prefs.codes&&zoom===1)cs=Math.max(cs,18);return Math.max(2,Math.min(64,Math.floor(cs)))}
 function drawOut(){const has=!!R?.grid;$('#edWrap').hidden=!has;$('#resDim').textContent=has?`${R.cols}×${R.rows} · ${boardFit(R.cols,R.rows)}`:'';if(!has)return;
  const pf=S.prefs,cs=cellSize();R._cs=cs;const big=R.cols*cs*R.rows*cs,dpr=big>6e6?1:Math.min(2,devicePixelRatio||1);
  out.width=R.cols*cs*dpr;out.height=R.rows*cs*dpr;out.style.width=R.cols*cs+'px';out.style.height=R.rows*cs+'px';
- octx.setTransform(dpr,0,0,dpr,0,0);paintGrid(octx,R,{cs,codes:pf.codes,guides:pf.guides,seams:+pf.seams});$('#zoomL').textContent=Math.round(cs/cs0*100)+'%'}
+ octx.setTransform(dpr,0,0,dpr,0,0);paintGrid(octx,R,{cs,codes:pf.codes,guides:pf.guides,seams:+pf.seams,hl:R.hl??null});drawOverlay(octx,cs);$('#zoomL').textContent=Math.round(cs/cs0*100)+'%'}
 let rq=0;const redraw=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;drawOut()})};
 function applyPrefs(){const pf=S.prefs;if(pf.opt)writeOpt(pf.opt);$('#oCodes').checked=!!pf.codes;$('#oGuides').checked=!!pf.guides;$('#oSeams').value=String(pf.seams||0);$('#oCoords').checked=!!pf.coords;$('#oBead').value=pf.bead==='round'?'round':'sq';drawCmpW()}
 [['oCodes','codes'],['oGuides','guides'],['oCoords','coords']].forEach(([id,k])=>$('#'+id).onchange=e=>{S.prefs[k]=e.target.checked;savePrefs();if(R?.grid)drawOut()});
@@ -1069,7 +1093,7 @@ $('#oSeams').onchange=e=>{S.prefs.seams=+e.target.value;savePrefs();if(R?.grid)d
 $('#oBead').onchange=e=>{S.prefs.bead=e.target.value;savePrefs();if(R?.grid)drawOut();if(cmpRes.length&&!$('#cmp').hidden)drawCmp();if(PK)runPack()};
 const roundBeads=()=>S.prefs?.bead==='round';
 // 工具
-function setTool(t){tool=t;out.dataset.tool=t;$$('#toolSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
+function setTool(t){if(t!=='sel'&&(SEL||FL)){if(FL)dropFL();SEL=null;$('#selBar').hidden=true;if(R?.grid)drawOut()}tool=t;out.dataset.tool=t;if(t==='sel')selUI();$$('#toolSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
 $$('#toolSeg button').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 function setColor(c){curColor=c;$('#curCol .sw').style.setProperty('--c',P[IDX[c]].h);$('#curCol .m').textContent=c}
 $('#curCol').onclick=e=>openPicker(e.currentTarget,{allowH1:true,sel:curColor},c=>{setColor(c);if(tool==='pan'||tool==='eraser'||tool==='pick')setTool('brush')});
@@ -1112,7 +1136,7 @@ function transform(kind){if(!R?.grid)return;pushHist();const W=R.cols,H=R.rows,g
 $('#flipH').onclick=()=>transform('h');$('#flipV').onclick=()=>transform('v');$('#rotL').onclick=()=>transform('l');$('#rotR').onclick=()=>transform('r');
 addEventListener('keydown',e=>{if($('#t-add').hidden||!R?.grid||e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}
- else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill',w:'wand'}[k];if(m)setTool(m)}});
+ else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill',w:'wand',s:'smooth',l:'line',r:'rect',m:'sel'}[k];if(m)setTool(m)}});
 // 指针
 const cellAt=e=>{const r=out.getBoundingClientRect(),cs=r.width/R.cols;return{i:Math.floor((e.clientX-r.left)/cs),j:Math.floor((e.clientY-r.top)/cs)}};
 let pd=null;
@@ -1121,15 +1145,80 @@ function line(a,b,v){let ch=false,x0=a.i,y0=a.j;const x1=b.i,y1=b.j,dx=Math.abs(
  for(;;){ch=setCell(x0,y0,v)||ch;if(x0===x1&&y0===y1)break;const e2=2*er;if(e2>=dy){er+=dy;x0+=sx}if(e2<=dx){er+=dx;y0+=sy}}return ch}
 function fill(i,j,v){if(i<0||j<0||i>=R.cols||j>=R.rows)return;const W=R.cols,g=R.grid,from=g[j*W+i];if(from===v)return;const st=[j*W+i];
  while(st.length){const k=st.pop();if(g[k]!==from)continue;g[k]=v;const x=k%W,y=(k/W)|0;if(x>0)st.push(k-1);if(x<W-1)st.push(k+1);if(y>0)st.push(k-W);if(y<R.rows-1)st.push(k+W)}}
-out.onpointerdown=e=>{if(!R?.grid)return;out.setPointerCapture(e.pointerId);const c=cellAt(e),st=$('#outStage');
+// ---- 编辑：笔刷大小、抹匀、直线、矩形、框选（移动 / 复制 / 粘贴）
+const bsz=()=>+$('#brushSz').value||1;
+function stamp(c,v){const n=bsz(),o=Math.floor((n-1)/2);let ch=false;for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++)ch=setCell(c.i-o+dx,c.j-o+dy,v)||ch;return ch}
+function smoothAt(c){const n=bsz(),o=Math.floor((n-1)/2),W=R.cols,H=R.rows,src=Int16Array.from(R.grid);let ch=false;
+ for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++){const x=c.i-o+dx,y=c.j-o+dy;if(x<0||y<0||x>=W||y>=H)continue;const k=y*W+x,v=src[k];if(v<0)continue;const m=new Map();let best=v,bn=0;
+  for(let yy=y-1;yy<=y+1;yy++)for(let xx=x-1;xx<=x+1;xx++){if(xx<0||yy<0||xx>=W||yy>=H)continue;const u=src[yy*W+xx];if(u<0)continue;const q=(m.get(u)||0)+1;m.set(u,q);if(q>bn){bn=q;best=u}}
+  if(best!==v&&bn>=3){R.grid[k]=best;ch=true}}return ch}
+function strokeLine(a,b,fn){let x0=a.i,y0=a.j;const x1=b.i,y1=b.j,dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let er=dx+dy,ch=false;
+ for(;;){ch=fn({i:x0,j:y0})||ch;if(x0===x1&&y0===y1)break;const e2=2*er;if(e2>=dy){er+=dy;x0+=sx}if(e2<=dx){er+=dx;y0+=sy}}return ch}
+const rectOf=(a,b)=>({x:Math.max(0,Math.min(a.i,b.i)),y:Math.max(0,Math.min(a.j,b.j)),x2:Math.min(R.cols-1,Math.max(a.i,b.i)),y2:Math.min(R.rows-1,Math.max(a.j,b.j))});
+let SEL=null,FL=null,CLIP=null,PREV=null;
+function drawOverlay(x,cs){
+ if(PREV){x.save();x.globalAlpha=.75;x.fillStyle=P[IDX[curColor]].h;for(const k of PREV)x.fillRect((k%R.cols)*cs,Math.floor(k/R.cols)*cs,cs,cs);x.restore()}
+ if(FL){for(let j=0;j<FL.h;j++)for(let i=0;i<FL.w;i++){const v=FL.g[j*FL.w+i];if(v<0)continue;x.fillStyle=P[v].h;x.fillRect((FL.x+i)*cs,(FL.y+j)*cs,cs,cs)}}
+ const r=FL?{x:FL.x,y:FL.y,x2:FL.x+FL.w-1,y2:FL.y+FL.h-1}:SEL;
+ if(r){x.save();x.lineWidth=2;x.setLineDash([6,4]);x.strokeStyle='#ffffff';x.strokeRect(r.x*cs+1,r.y*cs+1,(r.x2-r.x+1)*cs-2,(r.y2-r.y+1)*cs-2);x.lineDashOffset=5;x.strokeStyle='#E0517F';x.strokeRect(r.x*cs+1,r.y*cs+1,(r.x2-r.x+1)*cs-2,(r.y2-r.y+1)*cs-2);x.restore()}}
+function selUI(){const r=FL?{x:FL.x,y:FL.y,x2:FL.x+FL.w-1,y2:FL.y+FL.h-1}:SEL;$('#selBar').hidden=!(r||tool==='sel');
+ $('#selInfo').textContent=r?`选区 ${r.x2-r.x+1}×${r.y2-r.y+1}（第 ${r.x+1} 列、第 ${r.y+1} 行起）${FL?' · 拖动到位后点「放下」':''}`:'未选中区域';
+ $('#selBar [data-s=drop]').hidden=!FL;$('#selBar [data-s=paste]').disabled=!CLIP;$$('#selBar [data-s]').forEach(b=>{if(!['paste','none','drop'].includes(b.dataset.s))b.disabled=!SEL&&!FL})}
+function cutRect(r,clear){const w=r.x2-r.x+1,h=r.y2-r.y+1,g=new Int16Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=(r.y+j)*R.cols+r.x+i;g[j*w+i]=R.grid[k];if(clear)R.grid[k]=-1}return{w,h,g}}
+function dropFL(){if(!FL)return;for(let j=0;j<FL.h;j++)for(let i=0;i<FL.w;i++){const v=FL.g[j*FL.w+i],x=FL.x+i,y=FL.y+j;if(v<0||x<0||y<0||x>=R.cols||y>=R.rows)continue;R.grid[y*R.cols+x]=v}
+ const nx=Math.max(0,FL.x),ny=Math.max(0,FL.y),nx2=Math.min(R.cols-1,FL.x+FL.w-1),ny2=Math.min(R.rows-1,FL.y+FL.h-1);SEL=nx<=nx2&&ny<=ny2?{x:nx,y:ny,x2:nx2,y2:ny2}:null;FL=null;drawOut();afterEdit();selUI()}
+function clearSel(){if(FL)dropFL();SEL=null;selUI();drawOut()}
+$$('#selBar [data-s]').forEach(b=>b.onclick=()=>{const a=b.dataset.s;if(!R?.grid)return;
+ if(a==='none'){clearSel();return}if(a==='drop'){dropFL();return}
+ if(a==='paste'){if(!CLIP)return;if(FL)dropFL();pushHist();const r=SEL||{x:0,y:0};FL={...CLIP,g:Int16Array.from(CLIP.g),x:r.x,y:r.y};SEL=null;setTool('sel');selUI();drawOut();toast('拖动到想放的位置，再点「放下」');return}
+ if(FL)dropFL();if(!SEL)return;const r=SEL;
+ if(a==='copy'){CLIP=cutRect(r,false);selUI();toast(`已复制 ${CLIP.w}×${CLIP.h} 的区域`);return}
+ pushHist();
+ if(a==='cut'){CLIP=cutRect(r,true)}
+ else if(a==='del'){cutRect(r,true)}
+ else if(a==='fill'){const v=IDX[curColor];for(let y=r.y;y<=r.y2;y++)for(let x=r.x;x<=r.x2;x++)R.grid[y*R.cols+x]=v}
+ else if(a==='fh'||a==='fv'){const t=cutRect(r,false);for(let j=0;j<t.h;j++)for(let i=0;i<t.w;i++){const si=a==='fh'?t.w-1-i:i,sj=a==='fv'?t.h-1-j:j;R.grid[(r.y+j)*R.cols+r.x+i]=t.g[sj*t.w+si]}}
+ else if(a==='clean'||a==='smooth'){const t=cutRect(r,false);if(a==='clean')cleanup(t.g,t.w,t.h,+$('#oCl').value||2);else majority(t.g,t.w,t.h,2,null);for(let j=0;j<t.h;j++)for(let i=0;i<t.w;i++)R.grid[(r.y+j)*R.cols+r.x+i]=t.g[j*t.w+i]}
+ drawOut();afterEdit();selUI()});
+out.onpointerdown=e=>{if(!R?.grid)return;out.setPointerCapture(e.pointerId);const c=cellAt(e),st=$('#outStage'),inG=c.i>=0&&c.j>=0&&c.i<R.cols&&c.j<R.rows;
  if(tool==='pan'||e.button===1){pd={pan:true,x:e.clientX,y:e.clientY,sl:st.scrollLeft,st:st.scrollTop};out.style.cursor='grabbing';return}
- if(tool==='pick'){if(c.i>=0&&c.j>=0&&c.i<R.cols&&c.j<R.rows){const v=R.grid[c.j*R.cols+c.i];if(v>=0){setColor(P[v].c);setTool('brush');toast('吸到颜色 '+P[v].c)}}return}
- if(tool==='fill'){if(c.i<0||c.j<0||c.i>=R.cols||c.j>=R.rows)return;pushHist();fill(c.i,c.j,IDX[curColor]);drawOut();afterEdit();return}
- if(tool==='wand'){if(c.i<0||c.j<0||c.i>=R.cols||c.j>=R.rows)return;const k=c.j*R.cols+c.i;if(R.grid[k]<0)return;pushHist();const n=growClear([k],+$('#bgTol').value);drawOut();afterEdit();toast(`已清除 ${fmt(n)} 颗，可撤销`);return}
- const v=tool==='eraser'?-1:IDX[curColor];pushHist();const ch=setCell(c.i,c.j,v);pd={paint:true,last:c,v,ch};if(ch)redraw()};
+ if(tool==='pick'){if(inG){const v=R.grid[c.j*R.cols+c.i];if(v>=0){setColor(P[v].c);setTool('brush');toast('吸到颜色 '+P[v].c)}}return}
+ if(tool==='fill'){if(!inG)return;pushHist();fill(c.i,c.j,IDX[curColor]);drawOut();afterEdit();return}
+ if(tool==='wand'){if(!inG)return;const k=c.j*R.cols+c.i;if(R.grid[k]<0)return;pushHist();const n=growClear([k],+$('#bgTol').value);drawOut();afterEdit();toast(`已清除 ${fmt(n)} 颗，可撤销`);return}
+ if(tool==='sel'){
+  if(FL&&c.i>=FL.x&&c.i<FL.x+FL.w&&c.j>=FL.y&&c.j<FL.y+FL.h){pd={floatMove:true,s:c,ox:FL.x,oy:FL.y};return}
+  if(FL)dropFL();
+  if(SEL&&inG&&c.i>=SEL.x&&c.i<=SEL.x2&&c.j>=SEL.y&&c.j<=SEL.y2){pushHist();const t=cutRect(SEL,true);FL={...t,x:SEL.x,y:SEL.y};SEL=null;pd={floatMove:true,s:c,ox:FL.x,oy:FL.y};selUI();drawOut();return}
+  pd={sel:true,a:c};SEL=inG?rectOf(c,c):null;selUI();drawOut();return}
+ if(tool==='line'||tool==='rect'){if(!inG)return;pd={shape:tool,a:c};PREV=[c.j*R.cols+c.i];drawOut();return}
+ pushHist();
+ if(tool==='smooth'){const ch=smoothAt(c);pd={smooth:true,last:c,ch};if(ch)redraw();return}
+ const v=tool==='eraser'?-1:IDX[curColor],ch=stamp(c,v);pd={paint:true,last:c,v,ch};if(ch)redraw()};
+function shapeCells(kind,a,b){const out=new Set(),add=c=>{if(c.i>=0&&c.j>=0&&c.i<R.cols&&c.j<R.rows)out.add(c.j*R.cols+c.i);return false};
+ if(kind==='line')strokeLine(a,b,add);else{const r=rectOf(a,b);for(let x=r.x;x<=r.x2;x++){add({i:x,j:r.y});add({i:x,j:r.y2})}for(let y=r.y;y<=r.y2;y++){add({i:r.x,j:y});add({i:r.x2,j:y})}}
+ const n=bsz();if(n>1){const o=Math.floor((n-1)/2);for(const k of[...out]){const x=k%R.cols,y=Math.floor(k/R.cols);for(let dy=0;dy<n;dy++)for(let dx=0;dx<n;dx++)add({i:x-o+dx,j:y-o+dy})}}return[...out]}
 out.onpointermove=e=>{if(!pd)return;if(pd.pan){const st=$('#outStage');st.scrollLeft=pd.sl-(e.clientX-pd.x);st.scrollTop=pd.st-(e.clientY-pd.y);return}
- const c=cellAt(e);if(c.i===pd.last.i&&c.j===pd.last.j)return;if(line(pd.last,c,pd.v)){pd.ch=true;redraw()}pd.last=c};
-out.onpointerup=out.onpointercancel=()=>{if(pd?.paint){if(pd.ch)afterEdit();else{R.hist.pop();updHist()}}pd=null;out.style.cursor=''};
+ const c=cellAt(e);
+ if(pd.floatMove){FL.x=pd.ox+c.i-pd.s.i;FL.y=pd.oy+c.j-pd.s.j;redraw();return}
+ if(pd.sel){SEL=rectOf(pd.a,c);selUI();redraw();return}
+ if(pd.shape){PREV=shapeCells(pd.shape,pd.a,c);redraw();return}
+ if(c.i===pd.last.i&&c.j===pd.last.j)return;
+ if(pd.smooth){if(strokeLine(pd.last,c,smoothAt)){pd.ch=true;redraw()}pd.last=c;return}
+ if(strokeLine(pd.last,c,q=>stamp(q,pd.v))){pd.ch=true;redraw()}pd.last=c};
+out.onpointerup=out.onpointercancel=e=>{if(pd?.shape){const c=cellAt(e),ks=shapeCells(pd.shape,pd.a,c);PREV=null;pushHist();const v=IDX[curColor];for(const k of ks)R.grid[k]=v;drawOut();afterEdit()}
+ else if(pd?.floatMove){selUI()}
+ else if(pd?.paint||pd?.smooth){if(pd.ch)afterEdit();else{R.hist.pop();updHist()}}pd=null;out.style.cursor=''};
+// 画布尺寸
+$('#canvasBtn').onclick=()=>{$('#canvasPanel').hidden=!$('#canvasPanel').hidden};
+function resizeCanvas(t,b,l,r){const W=R.cols,H=R.rows,nW=W+l+r,nH=H+t+b;if(nW<1||nH<1||nW>400||nH>400){toast('尺寸要在 1 到 400 之间','warn');return false}
+ pushHist();const g=new Int16Array(nW*nH).fill(-1);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=i+l,y=j+t;if(x>=0&&y>=0&&x<nW&&y<nH)g[y*nW+x]=R.grid[j*W+i]}
+ R.grid=g;R.cols=nW;R.rows=nH;SEL=null;FL=null;selUI();drawOut();afterEdit();return true}
+$('#cvApply').onclick=()=>{if(!R?.grid)return;const v=id=>Math.round(+$(id).value||0);if(resizeCanvas(v('#cvT'),v('#cvB'),v('#cvL'),v('#cvR'))){['#cvT','#cvB','#cvL','#cvR'].forEach(i=>$(i).value=0);toast(`画布已改为 ${R.cols}×${R.rows}`,'ok')}};
+$('#cvTrim').onclick=()=>{if(!R?.grid)return;const W=R.cols,H=R.rows;let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(R.grid[j*W+i]>=0){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
+ if(x1<0){toast('图纸是空的','warn');return}if(!x0&&!y0&&x1===W-1&&y1===H-1){toast('四周没有空白边');return}if(resizeCanvas(-y0,-(H-1-y1),-x0,-(W-1-x1)))toast(`已裁到 ${R.cols}×${R.rows}`,'ok')};
+// 高亮颜色
+function setHl(v){R.hl=v;$('#hlBar').hidden=v==null;if(v!=null)$('#hlCode').innerHTML=sw(P[v].c)+`<b class="m">${P[v].c}</b>`;drawOut()}
+$('#hlOff').onclick=()=>setHl(null);
 
 /* ================= 用量表 ================= */
 function gridCounts(g){const o={};for(const v of g)if(v>=0){const c=P[v].c;o[c]=(o[c]||0)+1}return o}
@@ -1139,7 +1228,7 @@ function drawTable(){const raw=rawCounts(),ent=Object.entries(raw).sort((a,b)=>b
  $('#ctab tbody').innerHTML=ent.map(([c,n])=>{const ex=R.extra?.[c]||0,gc=R.grid?(fromGrid[c]||0):null;
   const cnt=R.grid?`<span class="m">${fmt(n)}</span>${ex?`<div class="lbl m">图里 ${fmt(gc)} + 手动加 <input type="number" min="0" value="${ex}" data-e class="m" style="width:66px;height:26px;padding:0 6px"></div>`:''}`:`<input type="number" min="0" value="${n}" data-n class="m" style="width:90px;height:30px;text-align:end">`;
   return`<tr data-c="${c}"><td><div class="row" style="gap:8px">${sw(c)}<b class="m">${c}</b>${c==='H1'?'<span class="lbl">透明</span>':''}</div></td><td class="n">${cnt}</td><td><input type="checkbox" data-x ${R.excl.has(c)?'checked':''} aria-label="不拼 ${c}"></td><td><button class="sm gh" data-r>替换</button></td></tr>`}).join('')||`<tr><td colspan="4" class="lbl">还没有颜色</td></tr>`;
- $$('#ctab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;
+ $$('#ctab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;if(R.grid){const td=tr.querySelector('td');td.style.cursor='pointer';td.title='点击在图上高亮这个颜色';td.onclick=()=>setHl(R.hl===IDX[c]?null:IDX[c])}
   tr.querySelector('[data-x]').onchange=e=>{e.target.checked?R.excl.add(c):R.excl.delete(c);if(R.grid)drawOut();sumUp();if(c===R.bg)$('#bghint').innerHTML=''};
   const ni=tr.querySelector('[data-n]');if(ni)ni.oninput=()=>{R.counts[c]=Math.max(0,+ni.value|0);sumUp()};
   const ei=tr.querySelector('[data-e]');if(ei)ei.onchange=()=>{const v=Math.max(0,+ei.value|0);if(v)R.extra[c]=v;else delete R.extra[c];drawTable()};
