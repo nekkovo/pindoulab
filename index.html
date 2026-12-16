@@ -542,8 +542,29 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
         <label class="f"><span class="lbl">购买店铺（选填）</span><input id="inShop" list="shopList" placeholder="例如：小舞家"><datalist id="shopList"></datalist></label>
         <label class="f" style="grid-column:span 2"><span class="lbl">备注（选填）</span><input id="inNote" placeholder="例如：双十二囤货"></label>
       </div>
+      <h3 style="margin:14px 0 8px">整套入库</h3>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <label class="chip">套装 <select id="setTpl" class="mini" style="max-width:220px"></select></label>
+        <label class="chip">数量 <input id="setN" class="m mini" type="number" min="1" value="1" style="width:56px"> 套</label>
+        <button class="sm gh" id="setEdit">编辑模板</button><button class="sm gh" id="setNew">新建模板</button><button class="sm gh" id="setDel">删除模板</button>
+        <span class="sp"></span><button class="cta sm" id="setGo">确认整套入库</button>
+      </div>
+      <div class="lbl" id="setPrev" style="margin:8px 0 4px"></div>
+      <div id="tplEd" class="card" hidden style="margin:10px 0;padding:14px;box-shadow:none;border:2px dashed var(--pinkS,#ffd3df)">
+        <div class="fs" style="margin-top:0">
+          <label class="f" style="grid-column:span 2"><span class="lbl">模板名称</span><input id="tName" placeholder="例如：221 色套装"></label>
+          <label class="f"><span class="lbl">每色默认颗数</span><input id="tDef" class="m" type="number" min="0" value="1000"></label>
+          <label class="f"><span class="lbl">包含哪些色号</span><select id="tScope"><option value="all">全部 221 色</option><option value="series">按系列选择</option><option value="list">按色号清单</option></select></label>
+        </div>
+        <div id="tSeriesW" class="row" style="gap:6px;margin:8px 0;flex-wrap:wrap" hidden></div>
+        <label class="f" id="tListW" hidden><span class="lbl">色号清单（只写色号即可，例如：A1 A2 B3）</span><textarea id="tList" rows="2" class="m"></textarea></label>
+        <label class="row lbl" style="gap:6px;margin:6px 0"><input type="checkbox" id="tH1"> 包含透明色 H1</label>
+        <label class="f"><span class="lbl">数量不同的色号（例如：H2 5000、H7 5000）</span><textarea id="tExc" rows="2" class="m"></textarea></label>
+        <div class="row" style="margin-top:10px"><span class="lbl" id="tInfo"></span><span class="sp"></span><button class="gh sm" id="tCancel">取消</button><button class="cta sm" id="tSave">保存模板</button></div>
+      </div>
+      <h3 style="margin:18px 0 8px">单色入库</h3>
       <label class="f"><span class="lbl">把买到的色号和数量贴在这里（格式随意）</span><textarea id="inPaste" rows="4" class="m" placeholder="A1 1000、H7 2000"></textarea></label>
-      <div class="row" style="margin:10px 0"><button class="sm" id="inParse">解析清单</button><button class="sm" id="inPick"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>手动添加色号</button><span class="lbl" id="inWarn"></span></div>
+      <div class="row" style="margin:10px 0"><button class="sm" id="inParse">解析清单</button><button class="sm" id="inPick"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>手动添加色号</button><label class="chip" title="按克填写时，按豆子规格的「每千颗约 X 克」换算成颗数">数量单位 <select id="inUnit" class="mini"><option value="pc">颗</option><option value="g">克</option></select></label><span class="lbl" id="inWarn"></span></div>
       <div class="scroll"><table id="intab"><thead><tr><th>色号</th><th class="n">入库数量</th><th class="n">入库后库存</th><th></th></tr></thead><tbody></tbody></table></div>
       <div class="row" style="margin-top:14px"><span class="lbl m" id="inSum"></span><span class="sp"></span><button class="gh" id="inClear">清空</button><button class="cta" id="inGo">确认入库</button></div>
     </div>
@@ -1574,13 +1595,48 @@ function colorDetail(c){const p=P[IDX[c]],st=S.inv.stock[c]??500,need=demand()[c
 $('#colorX').onclick=()=>$('#colorDlg').hidden=true;
 // 入库登记
 let inItems={};
-function renderIn(){if(!$('#inDate').value)$('#inDate').value=todayStr();
+// 克 ↔ 颗：按当前豆子规格的「每千颗约 X 克」换算
+const gPer=()=>+(S.prefs.gPer?.[S.prefs.beadSize||'2.6'])||10,g2b=g=>Math.max(0,Math.round(g*1000/gPer())),b2g=n=>Math.round(n*gPer()/100)/10;
+$('#inUnit').onchange=()=>renderIn();
+// ---- 整套入库：套装模板
+const DEF_TPL={id:'t221',name:'221 色套装',scope:'all',series:[],list:'',def:1000,exc:{H2:5000,H7:5000},h1:true};
+const tpls=()=>{if(!Array.isArray(S.prefs.setTpls)||!S.prefs.setTpls.length)S.prefs.setTpls=[{...DEF_TPL,exc:{...DEF_TPL.exc}}];return S.prefs.setTpls};
+const SERIES=[...new Set(P.map(p=>p.c.replace(/\d+$/,'')))];
+function tplCodes(t){let cs;if(t.scope==='series')cs=P.filter(p=>t.series.includes(p.c.replace(/\d+$/,''))).map(p=>p.c);else if(t.scope==='list')cs=Object.keys(parseCounts((t.list||'').split(/[\s,，、;；]+/).filter(Boolean).map(c=>c+' 1').join('\n')).o);else cs=P.map(p=>p.c);
+ return cs.filter(c=>t.h1||c!=='H1')}
+function tplItems(t,n){const o={};for(const c of tplCodes(t)){const q=(t.exc?.[c]??t.def)*n;if(q>0)o[c]=q}for(const[c,q]of Object.entries(t.exc||{}))if(!(c in o)&&IDX[c]!=null&&q>0&&(t.h1||c!=='H1'))o[c]=q*n;return o}
+function curTpl(){const L=tpls();return L.find(t=>t.id===$('#setTpl').value)||L[0]}
+function renderSet(){const L=tpls(),cur=$('#setTpl').value;$('#setTpl').innerHTML=L.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');$('#setTpl').value=L.some(t=>t.id===cur)?cur:L[0].id;
+ const t=curTpl(),n=Math.max(1,+$('#setN').value|0),it=tplItems(t,n),k=Object.keys(it).length,exc=Object.entries(t.exc||{}).filter(([c])=>c in it);
+ $('#setPrev').innerHTML=`${esc(t.name)} × ${n} 套：<b class="m">${k}</b> 色 · 共 <b class="m">${fmt(sumOf(it))}</b> 颗（每色 ${fmt(t.def*n)} 颗${exc.length?`；${exc.map(([c,q])=>`${c} ${fmt(q*n)}`).join('、')}`:''}）`;$('#setDel').disabled=L.length<=1}
+$('#setTpl').onchange=renderSet;$('#setN').oninput=renderSet;
+let tplEditing=null;
+function openTplEd(t){tplEditing=t;$('#tplEd').hidden=false;$('#tName').value=t.name;$('#tDef').value=t.def;$('#tScope').value=t.scope;$('#tH1').checked=!!t.h1;$('#tList').value=t.list||'';
+ $('#tExc').value=Object.entries(t.exc||{}).map(([c,q])=>`${c} ${q}`).join('、');
+ $('#tSeriesW').innerHTML=SERIES.map(x=>`<label class="chip"><input type="checkbox" value="${x}" ${t.series?.includes(x)?'checked':''}> ${x} 系列</label>`).join('');tplScopeUI();$('#tName').focus()}
+function tplScopeUI(){const v=$('#tScope').value;$('#tSeriesW').hidden=v!=='series';$('#tListW').hidden=v!=='list';$('#tInfo').textContent=''}
+$('#tScope').onchange=tplScopeUI;
+$('#setEdit').onclick=()=>openTplEd(curTpl());
+$('#setNew').onclick=()=>openTplEd({id:null,name:'',scope:'all',series:[],list:'',def:1000,exc:{},h1:true});
+$('#tCancel').onclick=()=>{$('#tplEd').hidden=true;tplEditing=null};
+$('#tSave').onclick=()=>{const name=$('#tName').value.trim();if(!name){toast('请填写模板名称','warn');return}
+ const{o,bad}=parseCounts($('#tExc').value),t={id:tplEditing?.id||('t'+uid()),name,scope:$('#tScope').value,series:$$('#tSeriesW input:checked').map(i=>i.value),list:$('#tList').value.trim(),def:Math.max(0,+$('#tDef').value|0),exc:o,h1:$('#tH1').checked};
+ if(!tplCodes(t).length&&!Object.keys(o).length){toast('模板里没有任何色号','warn');return}
+ const L=tpls(),i=L.findIndex(x=>x.id===t.id);if(i>=0)L[i]=t;else L.push(t);savePrefs();$('#tplEd').hidden=true;tplEditing=null;renderSet();$('#setTpl').value=t.id;renderSet();
+ toast(bad.length?`模板已保存，以下色号不在色板中已忽略：${bad.join('、')}`:'模板已保存','ok')};
+$('#setDel').onclick=async()=>{const L=tpls();if(L.length<=1)return;const t=curTpl();if(!await ask(`删除模板「${t.name}」？`,'只删除模板，已入库的记录不受影响。','删除'))return;S.prefs.setTpls=L.filter(x=>x!==t);savePrefs();renderSet();toast('模板已删除')};
+$('#setGo').onclick=async()=>{const t=curTpl(),n=Math.max(1,+$('#setN').value|0),it=tplItems(t,n),k=Object.keys(it).length,sum=sumOf(it);if(!k){toast('模板里没有任何色号','warn');return}
+ if(!await ask(`整套入库：${t.name} × ${n} 套`,`共 ${k} 色、${fmt(sum)} 颗，会记为一笔入库，可在「变动记录」中撤销。`,'确认入库'))return;
+ const note=[`整套：${t.name}${n>1?` × ${n}`:''}`,$('#inNote').value.trim()].filter(Boolean).join(' · ');
+ addLog('in',it,{date:$('#inDate').value||todayStr(),shop:$('#inShop').value.trim(),note});$('#inNote').value='';renderIn();Pet.set('happy',1600);toast(`已入库 ${t.name} × ${n} 套，共 ${fmt(sum)} 颗`,'ok')};
+function renderIn(){if(!$('#inDate').value)$('#inDate').value=todayStr();renderSet();
  const shops=[...new Set(S.log.filter(e=>e.shop).map(e=>e.shop))];$('#shopList').innerHTML=shops.map(s=>`<option value="${esc(s)}">`).join('');
  const ent=Object.entries(inItems).sort((a,b)=>order(a[0])-order(b[0]));
- $('#intab tbody').innerHTML=ent.length?ent.map(([c,n])=>`<tr data-c="${c}"><td><div class="row" style="gap:8px">${sw(c)}<b class="m">${c}</b></div></td><td class="n"><input type="number" min="1" value="${n}" class="m" style="width:100px;text-align:end" aria-label="${c} 入库数量"></td><td class="n m">${fmt((S.inv.stock[c]??500)+n)}</td><td class="n"><button class="sm gh ic" title="移除">${ic('x')}</button></td></tr>`).join(''):`<tr><td colspan="4" class="lbl">贴好清单后点「解析清单」，或者「手动添加色号」</td></tr>`;
- $$('#intab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;tr.querySelector('input').onchange=e=>{inItems[c]=Math.max(1,+e.target.value|0);renderIn()};tr.querySelector('button').onclick=()=>{delete inItems[c];renderIn()}});
+ const gU=$('#inUnit').value==='g';$('#intab thead th:nth-child(2)').textContent=gU?'入库数量（克）':'入库数量';
+ $('#intab tbody').innerHTML=ent.length?ent.map(([c,n])=>`<tr data-c="${c}"><td><div class="row" style="gap:8px">${sw(c)}<b class="m">${c}</b></div></td><td class="n"><input type="number" min="0" step="${gU?'0.1':'1'}" value="${gU?b2g(n):n}" class="m" style="width:100px;text-align:end" aria-label="${c} 入库数量">${gU?`<div class="lbl m">≈ ${fmt(n)} 颗</div>`:''}</td><td class="n m">${fmt((S.inv.stock[c]??500)+n)}</td><td class="n"><button class="sm gh ic" title="移除">${ic('x')}</button></td></tr>`).join(''):`<tr><td colspan="4" class="lbl">贴好清单后点「解析清单」，或者「手动添加色号」</td></tr>`;
+ $$('#intab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;tr.querySelector('input').onchange=e=>{const v=+e.target.value||0;inItems[c]=Math.max(1,$('#inUnit').value==='g'?g2b(v):Math.round(v));renderIn()};tr.querySelector('button').onclick=()=>{delete inItems[c];renderIn()}});
  $('#inSum').textContent=ent.length?`共 ${ent.length} 个色号，${fmt(sumOf(inItems))} 颗`:''}
-$('#inParse').onclick=()=>{const{o,bad}=parseCounts($('#inPaste').value);for(const[c,n]of Object.entries(o))inItems[c]=(inItems[c]||0)+n;
+$('#inParse').onclick=()=>{const{o,bad}=parseCounts($('#inPaste').value),gU=$('#inUnit').value==='g';for(const[c,n]of Object.entries(o))inItems[c]=(inItems[c]||0)+(gU?g2b(n):n);
  $('#inWarn').textContent=bad.length?`以下色号不在色板中，已跳过：${bad.join('、')}`:'';if(!Object.keys(o).length)toast('未识别到有效色号，请检查格式','warn');else $('#inPaste').value='';renderIn()};
 $('#inPick').onclick=e=>openPicker(e.currentTarget,{allowH1:true},c=>{inItems[c]=inItems[c]||1000;renderIn();const i=$(`#intab tr[data-c="${c}"] input`);i?.focus();i?.select()});
 $('#inClear').onclick=()=>{inItems={};$('#inPaste').value='';$('#inWarn').textContent='';renderIn()};
