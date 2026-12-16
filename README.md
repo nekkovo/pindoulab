@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="icons/icon-192.png" width="96" alt="拼拼豆豆子图标">
+  <img src="icons/icon-192.png" width="96" alt="PokoDot 图标">
 </p>
 
-<h1 align="center">拼拼豆豆子</h1>
+<h1 align="center">PokoDot</h1>
+
+<p align="center"><b>拼拼豆豆子</b></p>
 
 <p align="center">
   拼豆图纸生成、用量统计与库存管理工具
@@ -22,7 +24,7 @@
 
 ## 简介
 
-拼拼豆豆子是一款面向拼豆（Perler / Fuse Beads）玩家的网页工具，覆盖从图纸制作、用量统计、分板拼装到库存补货的完整流程。
+PokoDot（中文名「拼拼豆豆子」）是一款面向拼豆（Perler / Fuse Beads）玩家的网页工具，覆盖从图纸制作、用量统计、分板拼装到库存补货的完整流程。
 
 - **色板**：内置 221 色色板，采用国内通用的 MARD 色号体系（A1–M15），适用于 MARD 及使用同一套编号的品牌（如小舞、黄豆豆等）。色值已按实物色卡校准，并以 H2 白为基准进行白平衡。
 - **数据存储**：所有数据仅保存在本地浏览器（IndexedDB）中，无需注册，不会上传至任何服务器。
