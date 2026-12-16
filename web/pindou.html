@@ -174,7 +174,11 @@ details.adj summary::before{content:"";width:7px;height:7px;border-right:2px sol
 #curCol{height:30px;padding:0 10px 0 6px;font-size:13px}
 #outStage{display:block;position:relative;max-height:620px;overflow:auto;text-align:center}
 #out{display:inline-block;vertical-align:top;touch-action:none}
-#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}#out[data-tool=smooth],#out[data-tool=line],#out[data-tool=rect],#out[data-tool=sel]{cursor:crosshair}
+#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}#out[data-tool=eye]{cursor:copy}
+#ePop{position:fixed;z-index:60;background:var(--card,#fff);border:2px solid var(--pinkS,#ffd3df);border-radius:16px;padding:10px;box-shadow:0 8px 28px rgba(200,90,130,.22);display:grid;gap:8px;min-width:230px}
+#ePop .opt{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;height:40px;justify-content:stretch;text-align:left}
+#ePop .src{display:flex;align-items:center;gap:8px;font-size:12px}#ePop .src i{width:22px;height:22px;border-radius:6px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+#recentCols button{width:24px;height:24px;padding:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);min-width:0}#out[data-tool=smooth],#out[data-tool=line],#out[data-tool=rect],#out[data-tool=sel]{cursor:crosshair}
 #zoomL{min-width:46px;text-align:center;font-size:12px;color:var(--t2)}
 #tot{font-family:var(--px);font-weight:700}
 #cmp{margin-top:20px}
@@ -352,7 +356,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
           <div class="row" style="margin-top:14px">
             <button class="sm ph" id="pix">1 像素 = 1 颗</button><button class="sm" id="full">全选原图</button>
             <label class="chip"><input type="checkbox" id="keepRef" checked> 保留原图</label>
-            <span class="sp"></span><button class="ph" id="cmpBtn">尺寸对比</button><button class="cta" id="go">生成图纸</button>
+            <span class="sp"></span><button class="ph" id="cmpBtn">尺寸对比</button><button class="ph" id="traceBtn" title="建一张空白图纸，原图垫在下面自己画">空白描图</button><button class="cta" id="go">生成图纸</button>
           </div>
           <div class="info m" id="cropinfo"></div>
         </div>
@@ -380,6 +384,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
               <button data-tool="eraser" aria-pressed="false" title="橡皮：清空格子（E）">橡皮</button>
               <button data-tool="smooth" aria-pressed="false" title="抹匀：涂过的格子改成周围最多的颜色（S）">抹匀</button>
               <button data-tool="pick" aria-pressed="false" title="吸管：吸取格子颜色（I）">吸管</button>
+              <button data-tool="eye" aria-pressed="false" title="原图取色：在原图上取色，推荐最接近的 3 个色号（O）">原图取色</button>
               <button data-tool="fill" aria-pressed="false" title="填充：替换相连的同色区域（G）">填充</button>
               <button data-tool="wand" aria-pressed="false" title="魔棒：点击清除相连的相近颜色（W）">魔棒</button>
               <button data-tool="line" aria-pressed="false" title="直线：拖动画直线（L）">直线</button>
@@ -388,6 +393,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
             </div>
             <button class="sm" id="cleanBtn" title="清理孤立杂点，可撤销">清理杂点</button>
             <button class="sm" id="curCol" title="当前画笔颜色，点击换色"><span class="sw"></span><span class="m"></span></button>
+            <span class="row" id="recentCols" style="gap:3px"></span>
             <label class="chip" title="画笔、橡皮、抹匀的大小">笔刷 <select id="brushSz" class="mini"><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option><option value="5">5 格</option></select></label>
             <span class="sp"></span>
             <span class="row" style="gap:2px"><button class="sm ic gh" id="undo" title="撤销（Ctrl+Z）"><svg class="i" viewBox="0 0 16 16"><path d="M5 4 2.5 6.5 5 9M2.5 6.5H10a3.5 3.5 0 0 1 0 7H7"/></svg></button>
@@ -395,6 +401,8 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
             <button class="sm ic gh" id="zOut" title="缩小">−</button><span id="zoomL" class="m">100%</span><button class="sm ic gh" id="zIn" title="放大">+</button><button class="sm gh" id="zFit">适应窗口</button></span>
           </div>
           <div class="row" id="tools2" style="margin:0 0 10px;gap:6px">
+            <span class="row" id="ulCtl" hidden style="gap:6px"><label class="chip">底图 <select id="ulMode" class="mini"><option value="off">关闭</option><option value="under">垫在下面</option><option value="over">盖在上面</option></select></label>
+            <div class="sl" style="min-width:170px;margin:0"><span class="lbl">透明度</span><input type="range" id="ulOp" min="10" max="100" value="60" aria-label="底图透明度"><output class="m" for="ulOp">60</output></div></span>
             <button class="sm gh" id="canvasBtn" title="增减行列或裁掉空白边">画布尺寸</button>
             <button class="sm" id="bgBtn" title="从四周清除与边缘相连的背景，可撤销">去背景</button>
             <label class="chip" title="颜色差异在容差内的相连格子会被一起清除">容差 <select id="bgTol" class="mini"><option value="5">低</option><option value="10" selected>中</option><option value="17">高</option></select></label>
@@ -1023,7 +1031,7 @@ function cleanup(grid,cols,rows,lv){if(!lv)return 0;const[s,dm,ps]=[[0,0,0],[0,6
 const opts=()=>kind==='grid'?{how:'mode',maxc:0,dither:false,min:0,cl:0}:({how:$('#how').value,maxc:+$('#maxc').value|0,dither:$('#dither').checked,min:+$('#oMin').value|0,cl:+$('#oCl').value|0,ol:+$('#oOl').value|0,tk:+$('#oTk').value|0,lc:$('#oLc').value,lcp:$('#oLcp').value.trim().toUpperCase(),sim:+$('#oSim').value|0,maj:+$('#oMaj').value|0,cellPx:crop.w/Math.max(1,+$('#cols').value|0)});
 function bgOf(grid,cols,rows){const edge={},bump=v=>{if(v>=0)edge[v]=(edge[v]||0)+1};for(let i=0;i<cols;i++){bump(grid[i]);bump(grid[(rows-1)*cols+i])}for(let j=0;j<rows;j++){bump(grid[j*cols]);bump(grid[j*cols+cols-1])}
  const top=Object.entries(edge).sort((a,b)=>b[1]-a[1])[0];return top&&top[1]>2*(cols+rows)*.6?P[+top[0]].c:null}
-function loadResult(cols,rows,grid,name){R={cols,rows,grid,excl:new Set(),extra:{},refFile:$('#keepRef').checked?queue[cur]?.f:null,ref:null,hist:[],fut:[]};editing=null;R.bg=bgOf(grid,cols,rows);if(name)$('#pname').value=name;zoom=1;showResult();Pet.set('happy',1800)}
+function loadResult(cols,rows,grid,name){R={cols,rows,grid,excl:new Set(),extra:{},refFile:$('#keepRef').checked?queue[cur]?.f:null,ref:null,hist:[],fut:[]};if(img&&kind!=='grid'&&img.naturalWidth){const W=img.naturalWidth,H=img.naturalHeight;R.under={im:img,cn:{x:crop.x/W,y:crop.y/H,w:crop.w/W,h:crop.h/H}};R.ulMode='off'}editing=null;R.bg=bgOf(grid,cols,rows);if(name)$('#pname').value=name;zoom=1;showResult();Pet.set('happy',1800)}
 $('#go').onclick=()=>{if(!img)return;const cols=Math.min(400,+$('#cols').value|0),rows=Math.min(400,+$('#rows').value|0);if(cols<1||rows<1){toast('请填写宽度和高度','warn');return}
  busy($('#go'),kind==='grid'?'识别中…':'生成中…',()=>loadResult(cols,rows,compute(cols,rows,opts()),queue[cur]?.name))};
 function busy(btn,txt,fn){const t=btn.innerHTML;btn.disabled=true;btn.textContent=txt;setTimeout(()=>{try{fn()}catch(e){fail('处理失败',e)}finally{btn.disabled=false;btn.innerHTML=t}},30)}
@@ -1075,9 +1083,9 @@ function cellSize(){const maxW=Math.max(240,$('#outStage').clientWidth-26);cs0=M
 function drawOut(){const has=!!R?.grid;$('#edWrap').hidden=!has;$('#resDim').textContent=has?`${R.cols}×${R.rows} · ${boardFit(R.cols,R.rows)}`:'';if(!has)return;
  const pf=S.prefs,cs=cellSize();R._cs=cs;const big=R.cols*cs*R.rows*cs,dpr=big>6e6?1:Math.min(2,devicePixelRatio||1);
  out.width=R.cols*cs*dpr;out.height=R.rows*cs*dpr;out.style.width=R.cols*cs+'px';out.style.height=R.rows*cs+'px';
- octx.setTransform(dpr,0,0,dpr,0,0);paintGrid(octx,R,{cs,codes:pf.codes,guides:pf.guides,seams:+pf.seams,hl:R.hl??null});drawOverlay(octx,cs);$('#zoomL').textContent=Math.round(cs/cs0*100)+'%'}
+ octx.setTransform(dpr,0,0,dpr,0,0);paintGrid(octx,R,{cs,codes:pf.codes,guides:pf.guides,seams:+pf.seams,hl:R.hl??null});drawUnder(octx,cs);drawOverlay(octx,cs);$('#zoomL').textContent=Math.round(cs/cs0*100)+'%'}
 let rq=0;const redraw=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;drawOut()})};
-function applyPrefs(){const pf=S.prefs;if(pf.opt)writeOpt(pf.opt);$('#oCodes').checked=!!pf.codes;$('#oGuides').checked=!!pf.guides;$('#oSeams').value=String(pf.seams||0);$('#oCoords').checked=!!pf.coords;$('#oBead').value=pf.bead==='round'?'round':'sq';drawCmpW()}
+function applyPrefs(){const pf=S.prefs;if(pf.opt)writeOpt(pf.opt);$('#oCodes').checked=!!pf.codes;$('#oGuides').checked=!!pf.guides;$('#oSeams').value=String(pf.seams||0);$('#oCoords').checked=!!pf.coords;$('#oBead').value=pf.bead==='round'?'round':'sq';drawCmpW();drawRecent()}
 [['oCodes','codes'],['oGuides','guides'],['oCoords','coords']].forEach(([id,k])=>$('#'+id).onchange=e=>{S.prefs[k]=e.target.checked;savePrefs();if(R?.grid)drawOut()});
 $('#oSeams').onchange=e=>{S.prefs.seams=+e.target.value;savePrefs();if(R?.grid)drawOut()};
 $('#oBead').onchange=e=>{S.prefs.bead=e.target.value;savePrefs();if(R?.grid)drawOut();if(cmpRes.length&&!$('#cmp').hidden)drawCmp();if(PK)runPack()};
@@ -1085,7 +1093,8 @@ const roundBeads=()=>S.prefs?.bead==='round';
 // 工具
 function setTool(t){if(t!=='sel'&&(SEL||FL)){if(FL)dropFL();SEL=null;$('#selBar').hidden=true;if(R?.grid)drawOut()}tool=t;out.dataset.tool=t;if(t==='sel')selUI();$$('#toolSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
 $$('#toolSeg button').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
-function setColor(c){curColor=c;$('#curCol .sw').style.setProperty('--c',P[IDX[c]].h);$('#curCol .m').textContent=c}
+function setColor(c,keep){curColor=c;$('#curCol .sw').style.setProperty('--c',P[IDX[c]].h);$('#curCol .m').textContent=c;if(!keep&&S.prefs){const r=(S.prefs.recent||[]).filter(x=>x!==c);r.unshift(c);S.prefs.recent=r.slice(0,8);savePrefs()}drawRecent()}
+function drawRecent(){const r=(S.prefs?.recent||[]).filter(c=>IDX[c]!=null);$('#recentCols').innerHTML=r.map(c=>`<button class="sm" data-c="${c}" title="${c}" aria-label="切换到 ${c}" style="background:${P[IDX[c]].h}"></button>`).join('');$$('#recentCols button').forEach(b=>b.onclick=()=>{setColor(b.dataset.c);if(!['brush','fill','line','rect'].includes(tool))setTool('brush')})}
 $('#curCol').onclick=e=>openPicker(e.currentTarget,{allowH1:true,sel:curColor},c=>{setColor(c);if(tool==='pan'||tool==='eraser'||tool==='pick')setTool('brush')});
 // 缩放
 function setZoom(z,cx,cy){const st=$('#outStage'),oldCs=R._cs||cellSize(),r=st.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;
@@ -1126,7 +1135,7 @@ function transform(kind){if(!R?.grid)return;pushHist();const W=R.cols,H=R.rows,g
 $('#flipH').onclick=()=>transform('h');$('#flipV').onclick=()=>transform('v');$('#rotL').onclick=()=>transform('l');$('#rotR').onclick=()=>transform('r');
 addEventListener('keydown',e=>{if($('#t-add').hidden||!R?.grid||e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();
  if((e.ctrlKey||e.metaKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==='y'){e.preventDefault();redo()}
- else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill',w:'wand',s:'smooth',l:'line',r:'rect',m:'sel'}[k];if(m)setTool(m)}});
+ else if(!e.ctrlKey&&!e.metaKey&&!e.altKey){const m={v:'pan',b:'brush',e:'eraser',i:'pick',g:'fill',w:'wand',s:'smooth',l:'line',r:'rect',m:'sel',o:'eye'}[k];if(m)setTool(m)}});
 // 指针
 const cellAt=e=>{const r=out.getBoundingClientRect(),cs=r.width/R.cols;return{i:Math.floor((e.clientX-r.left)/cs),j:Math.floor((e.clientY-r.top)/cs)}};
 let pd=null;
@@ -1172,6 +1181,7 @@ $$('#selBar [data-s]').forEach(b=>b.onclick=()=>{const a=b.dataset.s;if(!R?.grid
  drawOut();afterEdit();selUI()});
 out.onpointerdown=e=>{if(!R?.grid)return;out.setPointerCapture(e.pointerId);const c=cellAt(e),st=$('#outStage'),inG=c.i>=0&&c.j>=0&&c.i<R.cols&&c.j<R.rows;
  if(tool==='pan'||e.button===1){pd={pan:true,x:e.clientX,y:e.clientY,sl:st.scrollLeft,st:st.scrollTop};out.style.cursor='grabbing';return}
+ if(tool==='eye'){if(inG)eyePick(c,e);return}
  if(tool==='pick'){if(inG){const v=R.grid[c.j*R.cols+c.i];if(v>=0){setColor(P[v].c);setTool('brush');toast('吸到颜色 '+P[v].c)}}return}
  if(tool==='fill'){if(!inG)return;pushHist();fill(c.i,c.j,IDX[curColor]);drawOut();afterEdit();return}
  if(tool==='wand'){if(!inG)return;const k=c.j*R.cols+c.i;if(R.grid[k]<0)return;pushHist();const n=growClear([k],+$('#bgTol').value);drawOut();afterEdit();toast(`已清除 ${fmt(n)} 颗，可撤销`);return}
@@ -1206,6 +1216,35 @@ function resizeCanvas(t,b,l,r){const W=R.cols,H=R.rows,nW=W+l+r,nH=H+t+b;if(nW<1
 $('#cvApply').onclick=()=>{if(!R?.grid)return;const v=id=>Math.round(+$(id).value||0);if(resizeCanvas(v('#cvT'),v('#cvB'),v('#cvL'),v('#cvR'))){['#cvT','#cvB','#cvL','#cvR'].forEach(i=>$(i).value=0);toast(`画布已改为 ${R.cols}×${R.rows}`,'ok')}};
 $('#cvTrim').onclick=()=>{if(!R?.grid)return;const W=R.cols,H=R.rows;let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(R.grid[j*W+i]>=0){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
  if(x1<0){toast('图纸是空的','warn');return}if(!x0&&!y0&&x1===W-1&&y1===H-1){toast('四周没有空白边');return}if(resizeCanvas(-y0,-(H-1-y1),-x0,-(W-1-x1)))toast(`已裁到 ${R.cols}×${R.rows}`,'ok')};
+// ---- 底图（描图用）与原图取色
+function ulImgRect(cs){const u=R.under,iw=u.im.naturalWidth||u.im.width,ih=u.im.naturalHeight||u.im.height;return[u.cn.x*iw,u.cn.y*ih,Math.max(1,u.cn.w*iw),Math.max(1,u.cn.h*ih),0,0,R.cols*cs,R.rows*cs]}
+function drawUnder(x,cs){const u=R.under;$('#ulCtl').hidden=!u;if(!u||!R.ulMode||R.ulMode==='off')return;$('#ulMode').value=R.ulMode;
+ const op=(+$('#ulOp').value||60)/100;x.save();x.imageSmoothingEnabled=true;x.globalAlpha=op;
+ if(R.ulMode==='under'){x.beginPath();for(let k=0;k<R.grid.length;k++)if(R.grid[k]<0)x.rect((k%R.cols)*cs+.5,Math.floor(k/R.cols)*cs+.5,cs-1,cs-1);x.clip()}
+ try{x.drawImage(u.im,...ulImgRect(cs))}catch(e){}x.restore()}
+$('#ulMode').onchange=e=>{if(R)R.ulMode=e.target.value;drawOut()};$('#ulOp').oninput=e=>{$('output[for=ulOp]').value=e.target.value;if(R?.under&&R.ulMode!=='off')redraw()};
+let eyeCv=null;
+function eyeSample(c){const u=R.under;if(!u)return null;const[sx,sy,sw,sh]=ulImgRect(1),cw=sw/R.cols,ch=sh/R.rows,avg=S.prefs.eyeAvg!==false;
+ const x0=sx+c.i*cw,y0=sy+c.j*ch,w=avg?Math.max(1,Math.round(cw)):1,h=avg?Math.max(1,Math.round(ch)):1,px=avg?x0:x0+cw/2,py=avg?y0:y0+ch/2;
+ if(!eyeCv)eyeCv=document.createElement('canvas');eyeCv.width=w;eyeCv.height=h;const x=eyeCv.getContext('2d',{willReadFrequently:true});x.clearRect(0,0,w,h);x.drawImage(u.im,px,py,w,h,0,0,w,h);
+ const d=x.getImageData(0,0,w,h).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}return n?[r/n,g/n,b/n].map(Math.round):null}
+function eyeTop(rgb){const L=lab(...rgb),onlyStock=!!S.prefs.eyeStock;return P.map((p,i)=>({i,p,d:de(L,p.lab)})).filter(o=>o.p.c!=='H1'&&(!onlyStock||(S.inv?.stock?.[o.p.c]??500)>0)).sort((a,b)=>a.d-b.d).slice(0,3)}
+const closeEye=()=>$('#ePop')?.remove();
+function eyePick(c,e){if(!R.under){toast('这张图纸没有原图可以取色','warn');return}const rgb=eyeSample(c);if(!rgb)return;const top=eyeTop(rgb);if(!top.length){toast('没有符合条件的色号','warn');return}
+ if(e.shiftKey){setColor(top[0].p.c);setTool('brush');toast('已换成 '+top[0].p.c);return}
+ closeEye();const d=document.createElement('div');d.id='ePop';d.setAttribute('role','dialog');d.setAttribute('aria-label','原图取色');
+ const lv=x=>x<3?'非常接近':x<7?'接近':'有点差别',hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+ d.innerHTML=`<div class="src"><i style="background:${hex}"></i><span class="lbl">原图第 ${c.i+1} 列、第 ${c.j+1} 行的颜色</span></div>`+top.map(o=>`<button class="sm opt" data-c="${o.p.c}">${sw(o.p.c)}<b class="m">${o.p.c}</b><span class="lbl">${lv(o.d)}</span></button>`).join('')+
+  `<label class="row lbl" style="gap:6px"><input type="checkbox" data-o="avg" ${S.prefs.eyeAvg!==false?'checked':''}> 取整格平均色</label><label class="row lbl" style="gap:6px"><input type="checkbox" data-o="stock" ${S.prefs.eyeStock?'checked':''}> 只推荐库存里有的颜色</label><div class="lbl">按住 Shift 点击可直接用最接近的色号</div>`;
+ document.body.append(d);const W=d.offsetWidth,H=d.offsetHeight;d.style.left=Math.max(8,Math.min(innerWidth-W-8,e.clientX+12))+'px';d.style.top=Math.max(8,Math.min(innerHeight-H-8,e.clientY+12))+'px';
+ d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{setColor(b.dataset.c);closeEye();setTool('brush')});
+ d.querySelector('[data-o=avg]').onchange=ev=>{S.prefs.eyeAvg=ev.target.checked;savePrefs();eyePick(c,{clientX:e.clientX,clientY:e.clientY})};
+ d.querySelector('[data-o=stock]').onchange=ev=>{S.prefs.eyeStock=ev.target.checked;savePrefs();eyePick(c,{clientX:e.clientX,clientY:e.clientY})};
+ setTimeout(()=>addEventListener('pointerdown',function h(ev){if(!d.contains(ev.target)){closeEye();removeEventListener('pointerdown',h,true)}},true),0)}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeEye()});
+// 空白描图
+$('#traceBtn').onclick=()=>{if(!img)return;if(kind==='grid'){toast('识别现成图纸时不能描图，请切换到「照片转图纸」','warn');return}const cols=Math.min(400,+$('#cols').value|0),rows=Math.min(400,+$('#rows').value|0);if(cols<1||rows<1){toast('请填写宽度和高度','warn');return}
+ loadResult(cols,rows,new Int16Array(cols*rows).fill(-1),(queue[cur]?.name||'图纸')+' 描图');R.ulMode='under';$('#ulOp').value=60;$('output[for=ulOp]').value=60;drawOut();setTool('eye');toast('用「原图取色」点一下选颜色，再用画笔描；底图的透明度可以在上方调整')};
 // 高亮颜色
 function setHl(v){R.hl=v;$('#hlBar').hidden=v==null;if(v!=null)$('#hlCode').innerHTML=sw(P[v].c)+`<b class="m">${P[v].c}</b>`;drawOut()}
 $('#hlOff').onclick=()=>setHl(null);
@@ -1267,6 +1306,7 @@ $('#save').onclick=async()=>{if(!R)return;const counts=finalCounts();if(!Object.
   const p=old||{id:'p'+uid(),created:Date.now(),status:'plan',inc:true,deducted:false};
   p.name=$('#pname').value.trim()||'未命名图纸';p.qty=Math.max(1,+$('#pqty').value|0);p.counts=counts;p.excl=[...R.excl];p.extra={...R.extra};
   if(R.grid){if(old&&old.pin&&(R._dirty||old.cols!==R.cols||old.rows!==R.rows)){delete p.pin;if(p.status==='doing')p.status='plan'}p.cols=R.cols;p.rows=R.rows;p._grid=Int16Array.from(R.grid);p._gridDirty=true;p.thumb=thumbOf(R,R.excl);delete p.grid}else if(!old){delete p.cols;delete p.rows}
+  if(R.under?.cn)p.cropN=R.under.cn;
   if(R.refFile){try{const b=await prepImage(R.refFile);const ref=await ST.putBlob(b);if(old?.ref)ST.delBlob(old.ref).catch(()=>{});p.ref=ref}catch(e){fail('原图没存上',e)}}
   await ST.putProject(p);if(!old)S.projects.push(p);
   for(const a of S.albums){const has=!!a.items[p.id],want=pickAlbs.has(a.id);if(has!==want){if(want)a.items[p.id]=1;else delete a.items[p.id];saveAlb(a)}}
@@ -1357,6 +1397,7 @@ async function undoDone(p){const n=sumOf(p.counts)*p.qty;if(!await ask(`撤销�
  p.status=pinPct(p)?'doing':'plan';delete p.doneDate;delete p.doneHrs;delete p.doneNote;saveProj(p);renderLibrary();toast('好的，改回来啦')}
 async function editProject(p){try{const grid=p._grid||await ST.loadGrid(p);if(grid)p._grid=grid;
  R={grid:grid?Int16Array.from(grid):null,cols:p.cols,rows:p.rows,excl:new Set(p.excl||[]),extra:{...(p.extra||{})},counts:grid?null:{...p.counts},ref:p.ref||null,refFile:null,hist:[],fut:[]};
+ if(grid&&p.ref){ST.blobURL(p.ref).then(u=>{if(!u)return;const im=new Image();im.onload=()=>{if(R&&R.ref===p.ref){R.under={im,cn:p.cropN||{x:0,y:0,w:1,h:1}};R.ulMode=R.ulMode||'off';drawOut()}};im.src=u}).catch(()=>{})}
  if(!grid&&p.extra)for(const[c,n]of Object.entries(p.extra))R.counts[c]=Math.max(0,(R.counts[c]||0)-n);
  editing=p.id;zoom=1;$('#pname').value=p.name;$('#pqty').value=p.qty;location.hash='#add';setTimeout(()=>{showResult();drawAlbPick()},40)}catch(e){fail('打开图纸失败',e)}}
 function albumPop(anchor,p){const el=document.createElement('div');el.style.width='300px';
