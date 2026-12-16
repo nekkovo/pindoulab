@@ -174,7 +174,8 @@ details.adj summary::before{content:"";width:7px;height:7px;border-right:2px sol
 #curCol{height:30px;padding:0 10px 0 6px;font-size:13px}
 #outStage{display:block;position:relative;max-height:620px;overflow:auto;text-align:center}
 #out{display:inline-block;vertical-align:top;touch-action:none}
-#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}#out[data-tool=eye]{cursor:copy}
+#out[data-tool=pan]{cursor:grab}#out[data-tool=brush],#out[data-tool=eraser]{cursor:crosshair}#out[data-tool=pick]{cursor:copy}#out[data-tool=fill]{cursor:cell}#out[data-tool=wand]{cursor:crosshair}
+.tseg button{width:36px;min-width:36px;padding:0;justify-content:center}.tseg .i{width:16px;height:16px}#out[data-tool=eye]{cursor:copy}
 #ePop{position:fixed;z-index:60;background:var(--card,#fff);border:2px solid var(--pinkS,#ffd3df);border-radius:16px;padding:10px;box-shadow:0 8px 28px rgba(200,90,130,.22);display:grid;gap:8px;min-width:230px}
 #ePop .opt{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;height:40px;justify-content:stretch;text-align:left}
 #ePop .src{display:flex;align-items:center;gap:8px;font-size:12px}#ePop .src i{width:22px;height:22px;border-radius:6px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
@@ -349,7 +350,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
             <label class="f"><span class="lbl" id="colsL">宽度（颗）</span><input id="cols" class="m" type="number" min="1" max="400" value="52"></label>
             <label class="f"><span class="lbl" id="rowsL">高度（颗）</span><input id="rows" class="m" type="number" min="1" max="400" value="52"></label>
             <label class="f ph"><span class="lbl">高度计算</span><select id="lock"><option value="1">按原图比例</option><option value="0">手动输入</option></select></label>
-            <label class="f ph"><span class="lbl">取色方式</span><select id="how"><option value="mode">主色（像素图用这个）</option><option value="smart">智能（杂色多的图）</option><option value="avg">平均色（照片用这个）</option></select></label>
+            <label class="f ph"><span class="lbl">取色方式</span><select id="how"><option value="mode">主色（适合像素图）</option><option value="smart">智能（杂色多的图）</option><option value="avg">平均色（适合照片）</option></select></label>
             <label class="f ph" title="会挑出最有代表性的几种颜色"><span class="lbl">颜色上限（0 为不限）</span><input id="maxc" class="m" type="number" min="0" max="221" value="0"></label>
           </div>
           <div class="row ph"><span class="lbl">豆板预设</span><div class="presets"><button class="sm" data-p="52,52">52×52</button><button class="sm" data-p="104,52">104×52</button><button class="sm" data-p="52,104">52×104</button><button class="sm" data-p="104,104">104×104</button></div></div>
@@ -378,19 +379,7 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
       <div id="resui" hidden>
         <div id="edWrap">
           <div id="tools">
-            <div class="seg" id="toolSeg" role="group" aria-label="编辑工具">
-              <button data-tool="pan" aria-pressed="true" title="查看与拖动（V）">查看</button>
-              <button data-tool="brush" aria-pressed="false" title="画笔（B）">画笔</button>
-              <button data-tool="eraser" aria-pressed="false" title="橡皮：清空格子（E）">橡皮</button>
-              <button data-tool="smooth" aria-pressed="false" title="抹匀：涂过的格子改成周围最多的颜色（S）">抹匀</button>
-              <button data-tool="pick" aria-pressed="false" title="吸管：吸取格子颜色（I）">吸管</button>
-              <button data-tool="eye" aria-pressed="false" title="原图取色：在原图上取色，推荐最接近的 3 个色号（O）">原图取色</button>
-              <button data-tool="fill" aria-pressed="false" title="填充：替换相连的同色区域（G）">填充</button>
-              <button data-tool="wand" aria-pressed="false" title="魔棒：点击清除相连的相近颜色（W）">魔棒</button>
-              <button data-tool="line" aria-pressed="false" title="直线：拖动画直线（L）">直线</button>
-              <button data-tool="rect" aria-pressed="false" title="矩形：拖动画矩形边框（R）">矩形</button>
-              <button data-tool="sel" aria-pressed="false" title="框选：选中区域后可删除、填充、移动、复制等（M）">框选</button>
-            </div>
+            <div class="row" id="toolSeg" role="group" aria-label="编辑工具" style="gap:6px"><div class="seg tseg" aria-label="常用工具"><button data-tool="pan" aria-pressed="true" title="查看与拖动（V）" aria-label="查看与拖动"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M8 1.5 6 3.5M8 1.5l2 2M8 14.5l-2-2M8 14.5l2-2M1.5 8l2-2M1.5 8l2 2M14.5 8l-2-2M14.5 8l-2 2"/></svg></button><button data-tool="brush" aria-pressed="false" title="画笔（B）" aria-label="画笔"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 2.5l3 3-7 7H3.5v-3z"/><path d="M9 4l3 3"/></svg></button><button data-tool="eraser" aria-pressed="false" title="橡皮：清空格子（E）" aria-label="橡皮"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5l4 4-6.5 6.5H4.5l-2-2z"/><path d="M6 6l4 4M7 13h7"/></svg></button><button data-tool="pick" aria-pressed="false" title="吸管：吸取格子颜色（I）" aria-label="吸管"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2.5a2 2 0 0 1 2.5 2.5l-1.5 1.5-2.5-2.5z"/><path d="M9.5 4l2.5 2.5-6 6-2.5.5.5-2.5z"/></svg></button><button data-tool="fill" aria-pressed="false" title="填充：替换相连的同色区域（G）" aria-label="填充"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7.5 8 2.5l5 5-5 5z"/><path d="M3 7.5h10M13.5 10.5s1.2 1.6 1.2 2.4a1.2 1.2 0 0 1-2.4 0c0-.8 1.2-2.4 1.2-2.4z"/></svg></button></div><div class="seg tseg" aria-label="进阶工具"><button data-tool="smooth" aria-pressed="false" title="抹匀：涂过的格子改成周围最多的颜色（S）" aria-label="抹匀"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11c2-3 3.5-3 5 0s3 3 5 0 2-2 2-2"/><path d="M2 6c2-3 3.5-3 5 0s3 3 5 0"/></svg></button><button data-tool="eye" aria-pressed="false" title="原图取色：推荐最接近的 3 个色号（O）" aria-label="原图取色"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4"/><path d="M9.5 9.5l4.5 4.5"/><circle cx="6.5" cy="6.5" r="1.2"/></svg></button><button data-tool="wand" aria-pressed="false" title="魔棒：清除相连的相近颜色（W）" aria-label="魔棒"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l8-8"/><path d="M11.5 1.5v2M11.5 7.5v2M8.5 4.5h-2M14.5 4.5h2M9.5 2.5l1 1M13.5 2.5l-1 1M13.5 6.5l-1-1"/></svg></button><button data-tool="line" aria-pressed="false" title="直线（L）" aria-label="直线"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3"/><circle cx="3" cy="13" r="1.2"/><circle cx="13" cy="3" r="1.2"/></svg></button><button data-tool="rect" aria-pressed="false" title="矩形边框（R）" aria-label="矩形边框"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="9" rx="1"/></svg></button><button data-tool="sel" aria-pressed="false" title="框选：删除、填充、移动、复制等（M）" aria-label="框选"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5V2.5H5M11 2.5h2.5V5M13.5 11v2.5H11M5 13.5H2.5V11"/><path d="M7 2.5h2M7 13.5h2M2.5 7v2M13.5 7v2"/></svg></button></div></div>
             <button class="sm" id="cleanBtn" title="清理孤立杂点，可撤销">清理杂点</button>
             <button class="sm" id="curCol" title="当前画笔颜色，点击换色"><span class="sw"></span><span class="m"></span></button>
             <span class="row" id="recentCols" style="gap:3px"></span>
@@ -561,6 +550,8 @@ main section{animation:rise 420ms var(--spring)}@keyframes rise{from{opacity:0;t
   <div class="pinTop"><div class="wrap row">
     <button class="gh" id="pinX"><svg class="i" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>退出拼豆模式</button>
     <h2 id="pinName"></h2><span class="info m" id="pinProg" style="margin:0"></span><span class="sp"></span>
+    <label class="chip" title="画布左右翻转显示，适合翻面熨烫"><input type="checkbox" id="pinMirror"> 左右镜像</label>
+    <label class="chip" id="pinWakeW" title="拼豆时屏幕不自动熄灭"><input type="checkbox" id="pinWake"> 保持常亮</label>
     <label class="chip">豆板规格 <select id="pinBoard" class="mini"><option value="52">52×52</option><option value="104">104×104</option></select></label>
   </div></div>
   <div class="wrap pinBody">
@@ -801,8 +792,8 @@ $('#viewer').onpointerup=$('#viewer').onpointercancel=e=>V.pts.delete(e.pointerI
 $('#vIn').onclick=()=>vZoom(1.3);$('#vOut').onclick=()=>vZoom(1/1.3);$('#vFit').onclick=vFit;$('#vX').onclick=()=>{$('#viewer').hidden=true};
 $('#vDel').onclick=async()=>{if(V.onDel&&await V.onDel())$('#viewer').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').hidden)$('#viewer').hidden=true});
-async function deleteRef(p){if(!p?.ref)return false;if(!await ask(`删掉「${p.name}」的原图？`,'仅删除原图，图纸和用量都还在。删了就找不回来啦。','删除原图'))return false;
- try{await ST.delBlob(p.ref);delete p.ref;await ST.putProject(p);if(R&&editing===p.id){R.ref=null;drawRef()}toast('原图删掉啦','ok');if(!$('#t-library').hidden)renderLibrary();return true}catch(e){fail('删除原图失败',e);return false}}
+async function deleteRef(p){if(!p?.ref)return false;if(!await ask(`删掉「${p.name}」的原图？`,'仅删除原图，图纸和用量都还在。删除后无法恢复。','删除原图'))return false;
+ try{await ST.delBlob(p.ref);delete p.ref;await ST.putProject(p);if(R&&editing===p.id){R.ref=null;drawRef()}toast('原图已删除','ok');if(!$('#t-library').hidden)renderLibrary();return true}catch(e){fail('删除原图失败',e);return false}}
 
 /* ================= 路由 ================= */
 const TABS=['add','library','albums','stock'];
@@ -815,7 +806,7 @@ addEventListener('hashchange',route);
 $('[data-m=ai]').hidden=true;
 let kind='img';
 const MODE_TXT={img:['把喜欢的照片、插画、像素图变成拼豆图纸，尺寸和效果都能慢慢调。','照片、插画、像素图都可以，支持 PNG / JPG / WebP','在图上拖出想要的范围；拖边角能调大小，拖框里面能整体挪。'],
- grid:['网上找到的现成图纸（带格子的那种），豆豆帮你一格一格认颜色、数豆子。','截图清楚、没有歪斜的图纸，认得最准','让选框刚好框住格子部分（别框到坐标数字），再填上列数和行数；格线对齐了就能识别啦。'],
+ grid:['网上找到的现成图纸（带格子的那种），豆豆帮你一格一格认颜色、数豆子。','截图清楚、没有歪斜的图纸，认得最准','让选框刚好框住格子区域（不含坐标数字），再填写列数和行数；格线对齐即可识别。'],
  text:['图纸自带色号清单的话，直接贴进来就能算好用量。'],ai:['图纸上印着色号表？上传给 Claude 读一读，原图也会一起存好。（它只读表格，不会去数格子）']};
 function setKind(m){kind=m;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===m));const img2=m==='img'||m==='grid';$('#m-img').hidden=!img2;$('#m-text').hidden=m!=='text';$('#m-ai').hidden=m!=='ai';
  const t=MODE_TXT[m];$('#modeHint').textContent=t[0];if(img2){$('#dropSub').textContent=t[1];$('#cropGuide').textContent=t[2]}
@@ -884,7 +875,7 @@ const OPT_DEF={lcp:'H7'};
 function readOpt(){const o={};for(const[id,k]of Object.entries(OPT)){const e=$('#'+id);o[k]=e.type==='checkbox'?e.checked:'str'in e.dataset?(id==='oLcp'?e.value.trim().toUpperCase():e.value):(+e.value||0)}return o}
 function writeOpt(o){for(const[id,k]of Object.entries(OPT)){const e=$('#'+id),v=o?.[k]??OPT_DEF[k];if(SLD.includes(id)){if(v!=null)e.value=v;continue}if(e.type==='checkbox')e.checked=!!v;else e.value=v??('str'in e.dataset?'':0)}lineUI();$$('.sl output').forEach(x=>x.value=$('#'+x.htmlFor).value);sumAdj()}
 function lineUI(){$('#oLcpW').hidden=$('#oLc').value!=='pick';let c=$('#oLcp').value.trim().toUpperCase();if(IDX[c]==null){c='H7';$('#oLcp').value=c}$('#oLcp').innerHTML=sw(c)+esc(c);const bad=false;
- $('#olHint').textContent=bad?'没有这个色号哦':(+$('#oTk').value&&!+$('#oOl').value)?'线条加粗会顺便打开「保留描边」':''}
+ $('#olHint').textContent=bad?'色号不存在':(+$('#oTk').value&&!+$('#oOl').value)?'线条加粗会顺便打开「保留描边」':''}
 function sumAdj(){const v=adjv(),o=readOpt();$('#adjSum').textContent=(Object.values(v).some(Boolean)||Object.entries(o).some(([k,x])=>k!=='lcp'&&x))?'已调整':''}
 let adjT;function onAdj(){$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);sumAdj();S.prefs.opt=readOpt();savePrefs();
  clearTimeout(adjT);adjT=setTimeout(()=>{applyAdj();drawSrc()},150)}
@@ -892,14 +883,14 @@ SLD.forEach(id=>$('#'+id).oninput=onAdj);Object.keys(OPT).forEach(id=>$('#'+id).
 $('#showOrig').onchange=()=>drawSrc();
 $('#oLcp').onclick=e=>openPicker(e.currentTarget,{allowH1:false,sel:$('#oLcp').value},c=>{$('#oLcp').value=c;lineUI();onAdj()});
 $('#adjReset').onclick=()=>{SLD.forEach(id=>$('#'+id).value=0);writeOpt({});onAdj()};
-$('#oneClick').onclick=()=>{if(!img){toast('先选一张图片吧','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52;
- writeOpt({wb:true,lv:true,dn:2,min:Math.max(3,Math.round(cols*rows/800)),cl:2,dither:false,lc:'',lcp:$('#oLcp').value||'H7',sim:5,maj:1});$('#how').value='smart';$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
- busy($('#oneClick'),'优化中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('变干净啦！还可以在「画面调整」里接着微调','ok')})};
+$('#oneClick').onclick=()=>{if(!img){toast('请先选择图片','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52;
+ SLD.forEach(id=>$('#'+id).value=0);writeOpt({wb:true,lv:true,dn:2,min:Math.max(3,Math.round(cols*rows/800)),cl:2,dither:false,lc:'',lcp:$('#oLcp').value||'H7',sim:5,maj:1});$('#how').value='smart';$$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
+ busy($('#oneClick'),'优化中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('优化完成，可在「画面调整」中继续微调','ok')})};
 
-$('#oneToon').onclick=()=>{if(!img){toast('先选一张图片吧','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52,cell=crop.w/cols;
+$('#oneToon').onclick=()=>{SLD.forEach(id=>$('#'+id).value=0);if(!img){toast('请先选择图片','warn');return}const cols=+$('#cols').value||52,rows=+$('#rows').value||52,cell=crop.w/cols;
  writeOpt({wb:false,lv:true,dn:1,fl:2,ol:2,tk:0,lc:'auto',lcp:$('#oLcp').value||'H7',min:Math.max(3,Math.round(cols*rows/400)),cl:1,dither:false,sim:7,maj:2});$('#aSh').value=35;$('#aS').value=Math.max(+$('#aS').value,10);$('#how').value='mode';
  $$('.sl output').forEach(o=>o.value=$('#'+o.htmlFor).value);S.prefs.opt=readOpt();savePrefs();
- busy($('#oneToon'),'处理中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('描边保住啦！线太粗或太细，可以在「描边与清晰度」里再调','ok')})};
+ busy($('#oneToon'),'处理中…',()=>{clearTimeout(adjT);applyAdj();drawSrc();loadResult(Math.min(400,cols),Math.min(400,rows),compute(Math.min(400,cols),Math.min(400,rows),opts()),queue[cur]?.name);if(!$('#cmp').hidden)runCmp();toast('已应用动漫描边优化，可在「描边与清晰度」中微调','ok')})};
 
 /* ================= 框选（可拖边角、可整体移动） ================= */
 function syncRows(){if($('#lock').value==='1'&&crop)$('#rows').value=Math.max(1,Math.round(+$('#cols').value*crop.h/crop.w))}
@@ -916,7 +907,7 @@ function drawSrc(){if(!img||!work)return;const maxW=Math.max(200,$('#imgui .stag
  sctx.strokeStyle='#FF7EA6';sctx.lineWidth=2;sctx.strokeRect(x+1,y+1,w-2,h-2);
  sctx.fillStyle='#ffffff';sctx.strokeStyle='#FF7EA6';sctx.lineWidth=2;
  for(const[hx,hy]of[[x,y],[x+w/2,y],[x+w,y],[x,y+h/2],[x+w,y+h/2],[x,y+h],[x+w/2,y+h],[x+w,y+h]]){sctx.beginPath();sctx.arc(hx,hy,5.5,0,7);sctx.fill();sctx.stroke()}
- $('#cropinfo').textContent=`选区 ${Math.round(c.w)}×${Math.round(c.h)} 像素 → ${cols}×${rows} 颗 · 需要 ${boardFit(cols,rows)}`}
+ $('#cropinfo').textContent=`选区 ${Math.round(c.w)}×${Math.round(c.h)} 像素 → ${cols}×${rows} 颗 · ${cmOf(cols,rows)} · 需要 ${boardFit(cols,rows)}`}
 addEventListener('resize',()=>{if(img)drawSrc();if(R?.grid)drawOut()});
 let drag=null;
 const ptr=e=>{const r=src.getBoundingClientRect();return{x:Math.max(0,Math.min(img.naturalWidth,(e.clientX-r.left)*src.width/r.width/scale)),y:Math.max(0,Math.min(img.naturalHeight,(e.clientY-r.top)*src.height/r.height/scale)),k:src.width/r.width/scale}};
@@ -932,7 +923,7 @@ src.onpointermove=e=>{if(!img)return;const p=ptr(e);if(!drag){src.style.cursor=C
  syncRows();drawSrc()};
 src.onpointerup=()=>{if(drag?.h==='new'&&crop.w<4&&crop.h<4)crop={x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};drag=null;syncRows();drawSrc()};
 $('#full').onclick=()=>{if(!img)return;crop={x:0,y:0,w:img.naturalWidth,h:img.naturalHeight};syncRows();drawSrc()};
-$('#pix').onclick=()=>{if(!img)return;const w=Math.round(crop.w),h=Math.round(crop.h);if(w>400||h>400){toast('超过 400 颗啦，框小一点或者手动填宽度吧','warn');return}$('#cols').value=w;$('#rows').value=h;$('#lock').value='0';drawSrc()};
+$('#pix').onclick=()=>{if(!img)return;const w=Math.round(crop.w),h=Math.round(crop.h);if(w>400||h>400){toast('超过 400 颗上限，请缩小选区或手动填写宽度','warn');return}$('#cols').value=w;$('#rows').value=h;$('#lock').value='0';drawSrc()};
 
 /* ================= 转换核心（主色 / 平均色 / 抖动） ================= */
 function sampleCrop(cols,rows){const c=crop,cx=c.x*wk,cy=c.y*wk,cw=c.w*wk,ch=c.h*wk,W=Math.max(cols,Math.round(cw)),H=Math.max(rows,Math.round(ch));
@@ -1029,6 +1020,7 @@ function cleanup(grid,cols,rows,lv){if(!lv)return 0;const[s,dm,ps]=[[0,0,0],[0,6
    if(tot<3||same>s)continue;let bu=null,bn=0;for(const[u,n]of c)if(n>bn){bn=n;bu=u}if(bn>=Math.ceil(dm*tot/8)&&grid[k]!==bu){grid[k]=bu;changed++}}}
  return changed}
 const opts=()=>kind==='grid'?{how:'mode',maxc:0,dither:false,min:0,cl:0}:({how:$('#how').value,maxc:+$('#maxc').value|0,dither:$('#dither').checked,min:+$('#oMin').value|0,cl:+$('#oCl').value|0,ol:+$('#oOl').value|0,tk:+$('#oTk').value|0,lc:$('#oLc').value,lcp:$('#oLcp').value.trim().toUpperCase(),sim:+$('#oSim').value|0,maj:+$('#oMaj').value|0,cellPx:crop.w/Math.max(1,+$('#cols').value|0)});
+const cmOf=(w,h)=>{const b=+(S.prefs?.beadSize||2.6);return`约 ${(w*b/10).toFixed(1)}×${(h*b/10).toFixed(1)} cm`};
 function bgOf(grid,cols,rows){const edge={},bump=v=>{if(v>=0)edge[v]=(edge[v]||0)+1};for(let i=0;i<cols;i++){bump(grid[i]);bump(grid[(rows-1)*cols+i])}for(let j=0;j<rows;j++){bump(grid[j*cols]);bump(grid[j*cols+cols-1])}
  const top=Object.entries(edge).sort((a,b)=>b[1]-a[1])[0];return top&&top[1]>2*(cols+rows)*.6?P[+top[0]].c:null}
 function loadResult(cols,rows,grid,name){R={cols,rows,grid,excl:new Set(),extra:{},refFile:$('#keepRef').checked?queue[cur]?.f:null,ref:null,hist:[],fut:[]};if(img&&kind!=='grid'&&img.naturalWidth){const W=img.naturalWidth,H=img.naturalHeight;R.under={im:img,cn:{x:crop.x/W,y:crop.y/H,w:crop.w/W,h:crop.h/H}};R.ulMode='off'}editing=null;R.bg=bgOf(grid,cols,rows);if(name)$('#pname').value=name;zoom=1;showResult();Pet.set('happy',1800)}
@@ -1040,7 +1032,7 @@ function busy(btn,txt,fn){const t=btn.innerHTML;btn.disabled=true;btn.textConten
 let cmpRes=[];
 function drawCmpW(){$('#cmpW').innerHTML=S.prefs.cmpW.map((w,i)=>`<span class="chip m">${w}<button data-i="${i}" title="移除这个宽度" aria-label="移除宽度 ${w}">×</button></span>`).join('');
  $$('#cmpW button').forEach(b=>b.onclick=()=>{S.prefs.cmpW.splice(+b.dataset.i,1);savePrefs();drawCmpW()})}
-$('#cmpAddBtn').onclick=()=>{const v=Math.round(+$('#cmpAdd').value);if(!(v>=4&&v<=400)){toast('宽度要在 4 到 400 之间哦','warn');return}if(!S.prefs.cmpW.includes(v)){S.prefs.cmpW.push(v);S.prefs.cmpW.sort((a,b)=>a-b);savePrefs()}$('#cmpAdd').value='';drawCmpW()};
+$('#cmpAddBtn').onclick=()=>{const v=Math.round(+$('#cmpAdd').value);if(!(v>=4&&v<=400)){toast('宽度需在 4 到 400 之间','warn');return}if(!S.prefs.cmpW.includes(v)){S.prefs.cmpW.push(v);S.prefs.cmpW.sort((a,b)=>a-b);savePrefs()}$('#cmpAdd').value='';drawCmpW()};
 $('#cmpAdd').onkeydown=e=>{if(e.key==='Enter')$('#cmpAddBtn').click()};
 $('#cmpBtn').onclick=()=>{if(!img)return;$('#cmp').hidden=false;drawCmpW();runCmp();$('#cmp').scrollIntoView({behavior:'smooth',block:'start'})};
 $('#cmpGo').onclick=()=>runCmp();$('#cmpClose').onclick=()=>{$('#cmp').hidden=true};
@@ -1048,7 +1040,7 @@ function runCmp(){if(!img)return;const ws=S.prefs.cmpW.slice(0,8);if(!ws.length)
  busy($('#cmpGo'),'生成中…',()=>{const o=opts();cmpRes=ws.map(w=>{const h=Math.max(1,Math.round(w*crop.h/crop.w)),grid=compute(w,h,o),cnt=gridCounts(grid);return{w,h,grid,total:Object.values(cnt).reduce((a,b)=>a+b,0),colors:Object.keys(cnt).length,saved:false}});drawCmp()})}
 function drawCmp(){$('#cmpInfo').textContent=`${cmpRes.length} 个尺寸 · ${$('#dither').checked?'抖动':{mode:'主色',smart:'智能',avg:'平均色'}[$('#how').value]}${+$('#maxc').value?` · 最多 ${$('#maxc').value} 色`:''}`;
  $('#cmpGrid').innerHTML=cmpRes.map((r,i)=>`<article class="card cc" data-i="${i}"><div class="mat" title="查看大图"><canvas></canvas></div><div class="row"><h3 class="m">${r.w}×${r.h}</h3><span class="sp"></span>${r.saved?'<span class="saved">✓ 已保存</span>':''}</div>
-  <div class="meta m">${fmt(r.total)} 颗 · ${r.colors} 色</div><div class="lbl">${boardFit(r.w,r.h)}</div><div class="row"><button class="cta sm" data-a="use">采用此尺寸</button><button class="sm gh" data-a="big">查看大图</button></div></article>`).join('');
+  <div class="meta m">${fmt(r.total)} 颗 · ${r.colors} 色</div><div class="lbl">${cmOf(r.w,r.h)} · ${boardFit(r.w,r.h)}</div><div class="row"><button class="cta sm" data-a="use">采用此尺寸</button><button class="sm gh" data-a="big">查看大图</button></div></article>`).join('');
  $$('#cmpGrid .cc').forEach(el=>{const r=cmpRes[+el.dataset.i],cv=el.querySelector('canvas'),cs=Math.max(1,Math.floor(Math.min(420/r.w,420/r.h)));cv.width=r.w*cs;cv.height=r.h*cs;
   const x=cv.getContext('2d');for(let k=0;k<r.grid.length;k++){const v=r.grid[k];if(v<0)continue;x.fillStyle=P[v].h;x.fillRect((k%r.w)*cs,Math.floor(k/r.w)*cs,cs,cs)}
   const big=()=>{const c=document.createElement('canvas'),s=Math.max(4,Math.floor(1600/Math.max(r.w,r.h)));c.width=r.w*s;c.height=r.h*s;paintGrid(c.getContext('2d'),{cols:r.w,rows:r.h,grid:r.grid},{cs:s,guides:true,exp:true});c.toBlob(b=>showViewer(URL.createObjectURL(b)))};
@@ -1077,10 +1069,10 @@ function paintGrid(ctx,g,o){const{cols,rows,grid,excl}=g,{cs,ox=0,oy=0,codes,gui
 /* ================= 结果面板 + 像素编辑器 ================= */
 const out=$('#out'),octx=out.getContext('2d');let zoom=1,cs0=8,tool='pan',curColor='H7';
 function showResult(){$('#resEmpty').hidden=true;$('#resui').hidden=false;SEL=null;FL=null;PREV=null;$('#selBar').hidden=true;$('#hlBar').hidden=true;$('#canvasPanel').hidden=true;R.hist=R.hist||[];R.fut=R.fut||[];drawOut();drawTable();drawAlbPick();drawRef();updHist();
- $('#bghint').innerHTML=R.bg&&!R.excl.has(R.bg)?`<div class="note">图的四周几乎都是 ${sw(R.bg)} <b class="m">${R.bg}</b>，大概是背景～不用拼的话，在下面勾上「不拼」就好。</div>`:'';
+ $('#bghint').innerHTML=R.bg&&!R.excl.has(R.bg)?`<div class="note">边缘多为 ${sw(R.bg)} <b class="m">${R.bg}</b>，可能是背景色。若无需拼制，可在下方勾选「不拼」。</div>`:'';
  if(innerWidth<1020)$('#res').scrollIntoView({behavior:'smooth',block:'start'})}
 function cellSize(){const maxW=Math.max(240,$('#outStage').clientWidth-26);cs0=Math.max(2,Math.min(maxW/R.cols,560/R.rows));let cs=cs0*zoom;if(S.prefs.codes&&zoom===1)cs=Math.max(cs,18);return Math.max(2,Math.min(64,Math.floor(cs)))}
-function drawOut(){const has=!!R?.grid;$('#edWrap').hidden=!has;$('#resDim').textContent=has?`${R.cols}×${R.rows} · ${boardFit(R.cols,R.rows)}`:'';if(!has)return;
+function drawOut(){const has=!!R?.grid;$('#edWrap').hidden=!has;$('#resDim').textContent=has?`${R.cols}×${R.rows} · ${cmOf(R.cols,R.rows)} · ${boardFit(R.cols,R.rows)}`:'';if(!has)return;
  const pf=S.prefs,cs=cellSize();R._cs=cs;const big=R.cols*cs*R.rows*cs,dpr=big>6e6?1:Math.min(2,devicePixelRatio||1);
  out.width=R.cols*cs*dpr;out.height=R.rows*cs*dpr;out.style.width=R.cols*cs+'px';out.style.height=R.rows*cs+'px';
  octx.setTransform(dpr,0,0,dpr,0,0);paintGrid(octx,R,{cs,codes:pf.codes,guides:pf.guides,seams:+pf.seams,hl:R.hl??null});drawUnder(octx,cs);drawOverlay(octx,cs);$('#zoomL').textContent=Math.round(cs/cs0*100)+'%'}
@@ -1091,8 +1083,8 @@ $('#oSeams').onchange=e=>{S.prefs.seams=+e.target.value;savePrefs();if(R?.grid)d
 $('#oBead').onchange=e=>{S.prefs.bead=e.target.value;savePrefs();if(R?.grid)drawOut();if(cmpRes.length&&!$('#cmp').hidden)drawCmp();if(PK)runPack()};
 const roundBeads=()=>S.prefs?.bead==='round';
 // 工具
-function setTool(t){if(t!=='sel'&&(SEL||FL)){if(FL)dropFL();SEL=null;$('#selBar').hidden=true;if(R?.grid)drawOut()}tool=t;out.dataset.tool=t;if(t==='sel')selUI();$$('#toolSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
-$$('#toolSeg button').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+function setTool(t){if(t!=='sel'&&(SEL||FL)){if(FL)dropFL();SEL=null;$('#selBar').hidden=true;if(R?.grid)drawOut()}tool=t;out.dataset.tool=t;if(t==='sel')selUI();$$('#toolSeg [data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
+$$('#toolSeg [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 function setColor(c,keep){curColor=c;$('#curCol .sw').style.setProperty('--c',P[IDX[c]].h);$('#curCol .m').textContent=c;if(!keep&&S.prefs){const r=(S.prefs.recent||[]).filter(x=>x!==c);r.unshift(c);S.prefs.recent=r.slice(0,8);savePrefs()}drawRecent()}
 function drawRecent(){const r=(S.prefs?.recent||[]).filter(c=>IDX[c]!=null);$('#recentCols').innerHTML=r.map(c=>`<button class="sm" data-c="${c}" title="${c}" aria-label="切换到 ${c}" style="background:${P[IDX[c]].h}"></button>`).join('');$$('#recentCols button').forEach(b=>b.onclick=()=>{setColor(b.dataset.c);if(!['brush','fill','line','rect'].includes(tool))setTool('brush')})}
 $('#curCol').onclick=e=>openPicker(e.currentTarget,{allowH1:true,sel:curColor},c=>{setColor(c);if(tool==='pan'||tool==='eraser'||tool==='pick')setTool('brush')});
@@ -1102,8 +1094,8 @@ function setZoom(z,cx,cy){const st=$('#outStage'),oldCs=R._cs||cellSize(),r=st.g
 $('#zIn').onclick=()=>setZoom(zoom*1.4);$('#zOut').onclick=()=>setZoom(zoom/1.4);$('#zFit').onclick=()=>{zoom=1;drawOut()};
 $('#outStage').addEventListener('wheel',e=>{if(!R?.grid||!(e.ctrlKey||e.metaKey||tool!=='pan'))return;e.preventDefault();const r=$('#outStage').getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.15:1/1.15),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 // 历史
-const snap=()=>{const a=Int16Array.from(R.grid);a._c=R.cols;a._r=R.rows;return a};
-const restore=h=>{R.grid=h;if(h._c){R.cols=h._c;R.rows=h._r}};
+const snap=()=>{const a=Int16Array.from(R.grid);a._c=R.cols;a._r=R.rows;a._u=R.under;return a};
+const restore=h=>{R.grid=h;if(h._c){R.cols=h._c;R.rows=h._r}if(h._u!==undefined)R.under=h._u};
 function pushHist(){R.hist.push(snap());if(R.hist.length>80)R.hist.shift();R.fut=[];updHist()}
 function updHist(){$('#undo').disabled=!R?.hist?.length;$('#redo').disabled=!R?.fut?.length}
 function afterEdit(){R._dirty=true;drawTable();updHist()}
@@ -1125,8 +1117,13 @@ function removeBg(tol){const W=R.cols,H=R.rows,g=R.grid,border=[];for(let i=0;i<
  const groups=[];for(const k of cells){const v=g[k];let gr=groups.find(x=>dE(x.v,v)<=tol);if(!gr){gr={v,ks:[]};groups.push(gr)}gr.ks.push(k)}
  groups.sort((a,b)=>b.ks.length-a.ks.length);const pick=groups.filter((x,i)=>i===0||x.ks.length>=cells.length*.2);
  return growClear(pick.flatMap(x=>x.ks),tol)}
-$('#bgBtn').onclick=()=>{if(!R?.grid)return;pushHist();const n=removeBg(+$('#bgTol').value);if(n){drawOut();afterEdit();R.bg=null;$('#bghint').innerHTML='';toast(`已去除 ${fmt(n)} 颗背景，可撤销；没去干净的地方可以用「魔棒」点一下`,'ok')}else{R.hist.pop();updHist();toast('没有找到可以去除的背景')}};
-function transform(kind){if(!R?.grid)return;pushHist();const W=R.cols,H=R.rows,g=R.grid,o=new Int16Array(W*H);
+$('#bgBtn').onclick=()=>{if(!R?.grid)return;pushHist();const n=removeBg(+$('#bgTol').value);if(n){drawOut();afterEdit();R.bg=null;$('#bghint').innerHTML='';toast(`已去除 ${fmt(n)} 颗背景，可撤销；未清除干净的区域可用「魔棒」点击清除`,'ok')}else{R.hist.pop();updHist();toast('没有找到可以去除的背景')}};
+// 翻转 / 旋转时把底图当前区域画到离屏 canvas 上做同样的变换，保证底图和「原图取色」继续对齐
+function ulTransform(kind){const u=R.under;if(!u)return;const im=u.im,iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,sx=u.cn.x*iw,sy=u.cn.y*ih,sw=Math.max(1,u.cn.w*iw),sh=Math.max(1,u.cn.h*ih);
+ const sc=Math.min(1,1600/Math.max(sw,sh)),w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc)),rot=kind==='l'||kind==='r',c=document.createElement('canvas');c.width=rot?h:w;c.height=rot?w:h;const x=c.getContext('2d');
+ if(kind==='h'){x.translate(w,0);x.scale(-1,1)}else if(kind==='v'){x.translate(0,h);x.scale(1,-1)}else if(kind==='r'){x.translate(h,0);x.rotate(Math.PI/2)}else{x.translate(0,w);x.rotate(-Math.PI/2)}
+ try{x.drawImage(im,sx,sy,sw,sh,0,0,w,h)}catch(e){}R.under={...u,im:c,cn:{x:0,y:0,w:1,h:1}}}
+function transform(kind){if(!R?.grid)return;pushHist();ulTransform(kind);const W=R.cols,H=R.rows,g=R.grid,o=new Int16Array(W*H);
  if(kind==='h')for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[j*W+(W-1-i)]=g[j*W+i];
  else if(kind==='v')for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[(H-1-j)*W+i]=g[j*W+i];
  else if(kind==='r'){for(let j=0;j<H;j++)for(let i=0;i<W;i++)o[i*H+(H-1-j)]=g[j*W+i];R.cols=H;R.rows=W}
@@ -1211,7 +1208,7 @@ out.onpointerup=out.onpointercancel=e=>{if(pd?.shape){const c=cellAt(e),ks=shape
 // 画布尺寸
 $('#canvasBtn').onclick=()=>{$('#canvasPanel').hidden=!$('#canvasPanel').hidden};
 function resizeCanvas(t,b,l,r){const W=R.cols,H=R.rows,nW=W+l+r,nH=H+t+b;if(nW<1||nH<1||nW>400||nH>400){toast('尺寸要在 1 到 400 之间','warn');return false}
- pushHist();const g=new Int16Array(nW*nH).fill(-1);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=i+l,y=j+t;if(x>=0&&y>=0&&x<nW&&y<nH)g[y*nW+x]=R.grid[j*W+i]}
+ pushHist();if(R.under){const u=R.under.cn,cw=u.w/W,ch=u.h/H;R.under={...R.under,cn:{x:u.x-l*cw,y:u.y-t*ch,w:nW*cw,h:nH*ch}}}const g=new Int16Array(nW*nH).fill(-1);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=i+l,y=j+t;if(x>=0&&y>=0&&x<nW&&y<nH)g[y*nW+x]=R.grid[j*W+i]}
  R.grid=g;R.cols=nW;R.rows=nH;SEL=null;FL=null;selUI();drawOut();afterEdit();return true}
 $('#cvApply').onclick=()=>{if(!R?.grid)return;const v=id=>Math.round(+$(id).value||0);if(resizeCanvas(v('#cvT'),v('#cvB'),v('#cvL'),v('#cvR'))){['#cvT','#cvB','#cvL','#cvR'].forEach(i=>$(i).value=0);toast(`画布已改为 ${R.cols}×${R.rows}`,'ok')}};
 $('#cvTrim').onclick=()=>{if(!R?.grid)return;const W=R.cols,H=R.rows;let x0=W,y0=H,x1=-1,y1=-1;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(R.grid[j*W+i]>=0){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}
@@ -1244,7 +1241,7 @@ function eyePick(c,e){if(!R.under){toast('这张图纸没有原图可以取色',
 addEventListener('keydown',e=>{if(e.key==='Escape')closeEye()});
 // 空白描图
 $('#traceBtn').onclick=()=>{if(!img)return;if(kind==='grid'){toast('识别现成图纸时不能描图，请切换到「照片转图纸」','warn');return}const cols=Math.min(400,+$('#cols').value|0),rows=Math.min(400,+$('#rows').value|0);if(cols<1||rows<1){toast('请填写宽度和高度','warn');return}
- loadResult(cols,rows,new Int16Array(cols*rows).fill(-1),(queue[cur]?.name||'图纸')+' 描图');R.ulMode='under';$('#ulOp').value=60;$('output[for=ulOp]').value=60;drawOut();setTool('eye');toast('用「原图取色」点一下选颜色，再用画笔描；底图的透明度可以在上方调整')};
+ loadResult(cols,rows,new Int16Array(cols*rows).fill(-1),(queue[cur]?.name||'图纸')+' 描图');R.ulMode='under';$('#ulOp').value=60;$('output[for=ulOp]').value=60;drawOut();setTool('eye');toast('用「原图取色」点击格子选色，再用画笔描绘；底图透明度可在上方调整')};
 // 高亮颜色
 function setHl(v){R.hl=v;$('#hlBar').hidden=v==null;if(v!=null)$('#hlCode').innerHTML=sw(P[v].c)+`<b class="m">${P[v].c}</b>`;drawOut()}
 $('#hlOff').onclick=()=>setHl(null);
@@ -1263,14 +1260,14 @@ function drawTable(){const raw=rawCounts(),ent=Object.entries(raw).sort((a,b)=>b
   const ei=tr.querySelector('[data-e]');if(ei)ei.onchange=()=>{const v=Math.max(0,+ei.value|0);if(v)R.extra[c]=v;else delete R.extra[c];drawTable()};
   tr.querySelector('[data-r]').onclick=e=>openPicker(e.currentTarget,{allowH1:true,sel:c},to=>replaceColor(c,to))});
  sumUp()}
-function replaceColor(c,to){if(to===c)return;
+function replaceColor(c,to){if(to===c)return;if(R.hl!=null&&R.hl===IDX[c]){R.hl=IDX[to];$('#hlCode').innerHTML=sw(to)+`<b class="m">${to}</b>`}
  if(R.grid){const a=IDX[c],b=IDX[to];if(R.grid.includes(a)){pushHist();for(let i=0;i<R.grid.length;i++)if(R.grid[i]===a)R.grid[i]=b;R._dirty=true}}
  if(R.counts&&R.counts[c]){R.counts[to]=(R.counts[to]||0)+R.counts[c];delete R.counts[c]}
  if(R.extra?.[c]){R.extra[to]=(R.extra[to]||0)+R.extra[c];delete R.extra[c]}
- if(R.excl.has(c)){R.excl.delete(c);R.excl.add(to)}if(R.bg===c)R.bg=to;if(R.grid)drawOut();drawTable();updHist();toast(`${c} 都换成 ${to} 啦`,'ok')}
+ if(R.excl.has(c)){R.excl.delete(c);R.excl.add(to)}if(R.bg===c)R.bg=to;if(R.grid)drawOut();drawTable();updHist();toast(`已将 ${c} 替换为 ${to}`,'ok')}
 function sumUp(){const f=finalCounts(),t=Object.values(f).reduce((a,b)=>a+b,0);$('#tot').textContent=fmt(t);$('#totSub').textContent=`颗 · ${Object.keys(f).length} 色${R.grid?` · ${R.cols}×${R.rows}`:''}`}
 $('#addColor').onclick=e=>{if(!R)return;openPicker(e.currentTarget,{allowH1:true},c=>{
- if(R.grid){R.extra[c]=(R.extra[c]||0)+10;toast(`加上 ${c} 啦，先记 10 颗，可以在表里改`,'ok')}else R.counts[c]=(R.counts[c]||0)+10;drawTable();
+ if(R.grid){R.extra[c]=(R.extra[c]||0)+10;toast(`已添加 ${c}（默认 10 颗，可在表中修改）`,'ok')}else R.counts[c]=(R.counts[c]||0)+10;drawTable();
  const inp=$(`#ctab tr[data-c="${c}"] input[data-e],#ctab tr[data-c="${c}"] input[data-n]`);inp?.focus();inp?.select()})};
 $('#cancel').onclick=()=>{R=null;editing=null;$('#resui').hidden=true;$('#resEmpty').hidden=false;$('#resDim').textContent=''};
 let pickAlbs=new Set();
@@ -1285,7 +1282,7 @@ async function drawRef(){const has=R&&(R.refFile||R.ref);$('#refRow').hidden=!ha
 function parseCounts(t){const o={},bad=new Set();const re=/(^|[^A-Za-z])([A-Za-z])\s*-?\s*(\d{1,3})(?!\d)[^A-Za-z0-9\n]{0,6}?(\d{1,6})/g;let m;
  while((m=re.exec(t))){const c=m[2].toUpperCase()+(+m[3]);if(IDX[c]===undefined){bad.add(m[2].toUpperCase()+m[3]);continue}o[c]=(o[c]||0)+ +m[4];re.lastIndex=m.index+m[0].length}return{o,bad:[...bad]}}
 $('#parse').onclick=()=>{const{o,bad}=parseCounts($('#paste').value);
- $('#parseWarn').innerHTML=bad.length?`<div class="note bad">这几个色号不在 221 色里，先跳过啦，看看是不是打错了：<span class="m">${bad.map(esc).join('、')}</span></div>`:'';
+ $('#parseWarn').innerHTML=bad.length?`<div class="note bad">以下色号不在 221 色色板中，已跳过，请检查是否输入有误：<span class="m">${bad.map(esc).join('、')}</span></div>`:'';
  if(!Object.keys(o).length){toast('未识别到有效色号，请检查格式','warn');return}
  const rf=$('#textRef').files[0]||null;R={grid:null,excl:new Set(),extra:{},counts:o,refFile:rf,ref:null};editing=null;$('#pname').value=rf?rf.name.replace(/\.[^.]+$/,''):'';showResult()};
 $('#aifile').onchange=()=>{$('#aigo').disabled=!$('#aifile').files[0]};
@@ -1294,13 +1291,13 @@ $('#aigo').onclick=async()=>{const f=$('#aifile').files[0];if(!f||!sample)return
   const o={},bad=[];for(const[k,n]of Object.entries(v||{})){const c=String(k).toUpperCase().replace(/\s/g,'');if(IDX[c]===undefined){bad.push(c);continue}if(+n>0)o[c]=Math.round(+n)}
   if(!Object.keys(o).length){$('#aist').textContent='图里没找到色号表，可以试试「识别现成图纸」。'}
   else{$('#aist').textContent=`已识别 ${Object.keys(o).length} 个色号，请在右侧核对。`+(bad.length?` 还有几个没认出来：${bad.join('、')}`:'');R={grid:null,excl:new Set(),extra:{},counts:o,refFile:f,ref:null};editing=null;$('#pname').value=f.name.replace(/\.[^.]+$/,'');showResult()}}
- catch(e){$('#aist').textContent=e?.code==='not_granted'?'还没有授权哦。':e?.code==='rate_limited'?'读得太频繁啦，歇一会儿再试。':'没读出来：'+(e?.message||e)}
+ catch(e){$('#aist').textContent=e?.code==='not_granted'?'尚未授权。':e?.code==='rate_limited'?'请求过于频繁，请稍后再试。':'没读出来：'+(e?.message||e)}
  finally{$('#aigo').disabled=false}};
 
 /* ================= 保存 ================= */
 function thumbOf(g,excl){const t=document.createElement('canvas'),cs=Math.max(1,Math.floor(Math.min(200/g.cols,200/g.rows)));t.width=g.cols*cs;t.height=g.rows*cs;const x=t.getContext('2d');
  for(let i=0;i<g.grid.length;i++){const v=g.grid[i];if(v<0||excl?.has(P[v].c))continue;x.fillStyle=P[v].h;x.fillRect((i%g.cols)*cs,Math.floor(i/g.cols)*cs,cs,cs)}return t.toDataURL('image/png')}
-$('#save').onclick=async()=>{if(!R)return;const counts=finalCounts();if(!Object.keys(counts).length){toast('还没有要算的颜色呢','warn');return}
+$('#save').onclick=async()=>{if(!R)return;const counts=finalCounts();if(!Object.keys(counts).length){toast('图纸中没有需要统计的颜色','warn');return}
  $('#save').disabled=true;
  try{const old=editing&&S.projects.find(p=>p.id===editing);
   const p=old||{id:'p'+uid(),created:Date.now(),status:'plan',inc:true,deducted:false};
@@ -1310,7 +1307,7 @@ $('#save').onclick=async()=>{if(!R)return;const counts=finalCounts();if(!Object.
   if(R.refFile){try{const b=await prepImage(R.refFile);const ref=await ST.putBlob(b);if(old?.ref)ST.delBlob(old.ref).catch(()=>{});p.ref=ref}catch(e){fail('原图没存上',e)}}
   await ST.putProject(p);if(!old)S.projects.push(p);
   for(const a of S.albums){const has=!!a.items[p.id],want=pickAlbs.has(a.id);if(has!==want){if(want)a.items[p.id]=1;else delete a.items[p.id];saveAlb(a)}}
-  toast(old?'图纸改好啦':'存好啦！在「我的图纸」里','ok');{const[cx,cy]=at($('#save'));confetti(cx,cy)}renderCounts();Pet.set('love',2200);petHearts();
+  toast(old?'图纸已更新':'存好啦，可在「我的图纸」中查看','ok');{const[cx,cy]=at($('#save'));confetti(cx,cy)}renderCounts();Pet.set('love',2200);petHearts();
   if(R.fromCmp){R.fromCmp.saved=true;drawCmp();editing=null;R=null;$('#resui').hidden=true;$('#resEmpty').hidden=false;$('#resDim').textContent='';$('#pqty').value=1;$('#cmp').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(cur>=0&&queue[cur]&&!old){queue[cur].done=true;const nx=queue.findIndex(q=>!q.done);drawQueue();if(nx>=0)openQ(nx)}
   editing=null;R=null;$('#resui').hidden=true;$('#resEmpty').hidden=false;$('#resDim').textContent='';$('#pqty').value=1;$('#textRef').value='';$('#parseWarn').innerHTML=''}
@@ -1325,7 +1322,7 @@ function exportPNG(g,name){const pf=S.prefs,big=Math.max(g.cols,g.rows),cs=big>1
  x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
  const total=Object.values(f).reduce((a,b)=>a+b,0);x.fillStyle='#2a2026';x.textBaseline='alphabetic';x.textAlign='left';
  x.font='800 20px Nunito,"PingFang SC","Noto Sans SC",sans-serif';x.fillText(name,pad,pad+22);
- x.fillStyle='#6b5a65';x.font='700 13px Nunito,"PingFang SC",sans-serif';x.fillText(`${g.cols}×${g.rows} 颗 · 共 ${fmt(total)} 颗 · ${ent.length} 色 · 需要 ${boardFit(g.cols,g.rows)}`,pad,pad+46);
+ x.fillStyle='#6b5a65';x.font='700 13px Nunito,"PingFang SC",sans-serif';x.fillText(`${g.cols}×${g.rows} 颗 · ${cmOf(g.cols,g.rows)}（${S.prefs.beadSize||2.6}mm 豆） · 共 ${fmt(total)} 颗 · ${ent.length} 色 · 需要 ${boardFit(g.cols,g.rows)}`,pad,pad+46);
  const ox=pad+cw,oy=pad+head+cw;paintGrid(x,g,{cs,ox,oy,codes:cs>=16,guides:pf.guides,seams:+pf.seams,exp:true});
  if(pf.coords){x.fillStyle='#6b5a65';x.font=`700 ${Math.min(11,cs*.5)}px Nunito,sans-serif`;x.textAlign='center';x.textBaseline='middle';
   const step=cs>=16?1:5;for(let i=0;i<g.cols;i++){const n=i+1;if(step>1&&n%5&&n!==1)continue;const X=ox+i*cs+cs/2;x.fillText(n,X,oy-cw/2);x.fillText(n,X,oy+g.rows*cs+cw/2)}
@@ -1375,7 +1372,7 @@ function renderLibrary(){renderCounts();Pet.setBase(S.projects.length?'normal':'
     if(a==='pin')openPin(p);
     if(a==='done')markDone(p);
     if(a==='undo')undoDone(p);
-    if(a==='del'&&await ask(`删除「${p.name}」？`,'图纸和原图都会删掉，也会从相册里拿出来。删了就找不回来啦。','删除')){try{await ST.delProject(p);if(p.ref)ST.delBlob(p.ref).catch(()=>{});S.projects=S.projects.filter(x=>x!==p);for(const al of S.albums)if(al.items[p.id]){delete al.items[p.id];saveAlb(al)}renderLibrary();toast('图纸删掉啦')}catch(err){fail('删除失败',err)}}}})})}
+    if(a==='del'&&await ask(`删除「${p.name}」？`,'图纸和原图都会删掉，也会从相册里拿出来。删除后无法恢复。','删除')){try{await ST.delProject(p);if(p.ref)ST.delBlob(p.ref).catch(()=>{});S.projects=S.projects.filter(x=>x!==p);for(const al of S.albums)if(al.items[p.id]){delete al.items[p.id];saveAlb(al)}renderLibrary();toast('图纸已删除')}catch(err){fail('删除失败',err)}}}})})}
 function renderDone(q){const L=S.projects.filter(p=>p.status==='done'&&(!q||p.name.includes(q))).sort((a,b)=>(b.doneDate||'').localeCompare(a.doneDate||'')||b.created-a.created);
  if(!L.length){$('#libDone').innerHTML=`<div class="empty"><span class="petbig" data-mood="normal"></span><div>还没有拼好的作品～拼完后在图纸卡片上点「✓」，就会记到这里。</div></div>`;petRender();return}
  let h='',last=null;for(const p of L){const mk=p.doneDate?p.doneDate.slice(0,7):'';if(mk!==last){last=mk;h+=`<div class="month">${mk?`${+mk.slice(0,4)}年${+mk.slice(5)}月`:'没记日期'}</div>`}
@@ -1385,16 +1382,16 @@ function renderDone(q){const L=S.projects.filter(p=>p.status==='done'&&(!q||p.na
  $$('#libDone .drow').forEach(el=>{const p=S.projects.find(x=>x.id===el.dataset.id);el.querySelector('[data-a=rec]').onclick=()=>markDone(p,true);el.querySelector('[data-a=undo]').onclick=()=>undoDone(p)})}
 $('#libFind').oninput=renderLibrary;$('#goAdd').onclick=()=>{location.hash='#add'};
 function doneDialog(p,edit){return new Promise(res=>{$('#doneT').textContent=edit?`编辑记录：${p.name}`:`拼好啦：${p.name}`;$('#doneDate').value=p.doneDate||todayStr();$('#doneHrs').value=p.doneHrs||'';$('#doneNote').value=p.doneNote||'';
- $('#doneDeductRow').hidden=!!edit;$('#doneDeduct').checked=true;$('#doneY').textContent=edit?'存好':'拼好啦！';$('#doneDlg').hidden=false;
+ $('#doneDeductRow').hidden=!!edit;$('#doneDeduct').checked=true;$('#doneY').textContent=edit?'保存':'确认完成';$('#doneDlg').hidden=false;
  const close=v=>{$('#doneDlg').hidden=true;res(v)};$('#doneN').onclick=()=>close(null);
  $('#doneY').onclick=()=>close({date:$('#doneDate').value||todayStr(),hrs:Math.max(0,+$('#doneHrs').value||0)||null,note:$('#doneNote').value.trim(),deduct:!edit&&$('#doneDeduct').checked})})}
 async function markDone(p,edit){const r=await doneDialog(p,edit);if(!r)return;p.doneDate=r.date;p.doneHrs=r.hrs;p.doneNote=r.note;
  if(!edit){p.status='done';if(r.deduct){const items={};for(const[c,n]of Object.entries(p.counts))items[c]=-n*p.qty;const e=addLog('use',items,{note:`拼完「${p.name}」`,ref:p.id});p.useLog=e.id;p.deducted=true}
-  Pet.set('love',2200);petHearts(true);confetti();toast(r.deduct?'恭喜拼好啦！用掉的豆子已经从库存扣掉':'恭喜拼好啦！','ok')}else toast('记录改好啦','ok');
+  Pet.set('love',2200);petHearts(true);confetti();toast(r.deduct?'恭喜拼好啦！用掉的豆子已经从库存扣掉':'恭喜拼好啦！','ok')}else toast('记录已更新','ok');
  saveProj(p);renderLibrary()}
-async function undoDone(p){const n=sumOf(p.counts)*p.qty;if(!await ask(`撤销「${p.name}」的完成状态？`,p.deducted?`会改回「${pinPct(p)?'正在拼':'待拼'}」，扣掉的 ${fmt(n)} 颗豆子也会加回库存。`:`会改回「${pinPct(p)?'正在拼':'待拼'}」。`,'改回来'))return;
+async function undoDone(p){const n=sumOf(p.counts)*p.qty;if(!await ask(`撤销「${p.name}」的完成状态？`,p.deducted?`会改回「${pinPct(p)?'正在拼':'待拼'}」，扣掉的 ${fmt(n)} 颗豆子也会加回库存。`:`会改回「${pinPct(p)?'正在拼':'待拼'}」。`,'撤销完成'))return;
  if(p.deducted){const e=S.log.find(x=>x.id===p.useLog);if(e&&!e.undone)undoLog(e,true);else{const items={};for(const[c,v]of Object.entries(p.counts))items[c]=v*p.qty;addLog('adjust',items,{note:`「${p.name}」改回没拼完，豆子加回来`})}p.deducted=false;delete p.useLog}
- p.status=pinPct(p)?'doing':'plan';delete p.doneDate;delete p.doneHrs;delete p.doneNote;saveProj(p);renderLibrary();toast('好的，改回来啦')}
+ p.status=pinPct(p)?'doing':'plan';delete p.doneDate;delete p.doneHrs;delete p.doneNote;saveProj(p);renderLibrary();toast('已撤销完成')}
 async function editProject(p){try{const grid=p._grid||await ST.loadGrid(p);if(grid)p._grid=grid;
  R={grid:grid?Int16Array.from(grid):null,cols:p.cols,rows:p.rows,excl:new Set(p.excl||[]),extra:{...(p.extra||{})},counts:grid?null:{...p.counts},ref:p.ref||null,refFile:null,hist:[],fut:[]};
  if(grid&&p.ref){ST.blobURL(p.ref).then(u=>{if(!u)return;const im=new Image();im.onload=()=>{if(R&&R.ref===p.ref){R.under={im,cn:p.cropN||{x:0,y:0,w:1,h:1}};R.ulMode=R.ulMode||'off';drawOut()}};im.src=u}).catch(()=>{})}
@@ -1420,7 +1417,7 @@ function renderAlbums(){renderCounts();Pet.setBase('normal');if(curAlb&&!S.album
   el.querySelectorAll('img[data-ref]').forEach(async im=>{const p=S.projects.find(x=>x.id===im.dataset.ref);im.src=await ST.blobURL(p.ref).catch(()=>'')})})}
 function newAlbum(){const a={id:'a'+uid(),name:'新相册',created:Date.now(),items:{}};S.albums.push(a);saveAlb(a);curAlb=a.id;renderAlbums();setTimeout(()=>{$('#albName').focus();$('#albName').select()},30)}
 $('#newAlb').onclick=newAlbum;$('#newAlb2').onclick=newAlbum;$('#albBack').onclick=()=>{curAlb=null;renderAlbums()};
-$('#albName').onchange=()=>{const a=S.albums.find(x=>x.id===curAlb);a.name=$('#albName').value.trim()||'未命名相册';saveAlb(a);toast('相册改好名字啦','ok')};
+$('#albName').onchange=()=>{const a=S.albums.find(x=>x.id===curAlb);a.name=$('#albName').value.trim()||'未命名相册';saveAlb(a);toast('相册已重命名','ok')};
 $('#albDel').onclick=async()=>{const a=S.albums.find(x=>x.id===curAlb);if(!await ask(`删除相册「${a.name}」？`,'只删相册，里面的图纸还会留在「我的图纸」里。','删除'))return;
  try{await ST.delAlbum(a);S.albums=S.albums.filter(x=>x!==a);delete S.prefs.checklist[a.id];S.prefs.demandAlbums=S.prefs.demandAlbums.filter(x=>x!==a.id);savePrefs();curAlb=null;renderAlbums()}catch(e){fail('删除失败',e)}};
 $('#albAdd').onclick=e=>{const a=S.albums.find(x=>x.id===curAlb),el=document.createElement('div');el.style.width='310px';
@@ -1458,7 +1455,7 @@ function packRects(items,B,gap,rot){const bins=[],S=B+gap,skipped=[];
 async function runPack(){const a=S.albums.find(x=>x.id===curAlb);if(!a)return;const off=albOff(a),B=+$('#packB').value,gap=+$('#packGap').value,rot=$('#packRot').checked,items=[],noGrid=[];
  for(const[pid,mult]of Object.entries(a.items)){if(off.has(pid))continue;const p=S.projects.find(x=>x.id===pid);if(!p)continue;
   let g=p._grid;if(!g){try{g=await ST.loadGrid(p);p._grid=g}catch(e){g=null}}if(!g){noGrid.push(p.name);continue}
-  const t=trimGrid(g,p.cols,p.rows,new Set(p.excl||[]));if(!t)continue;const n=Math.max(1,mult|0)*Math.max(1,p.qty|0);
+  const t=trimGrid(g,p.cols,p.rows,new Set(p.excl||[]));if(!t)continue;const n=Math.max(1,mult|0);
   for(let c=0;c<n;c++)items.push({p,t,label:n>1?`${p.name} #${c+1}`:p.name})}
  if(!items.length){PK=null;$('#packGrid').innerHTML='';$('#packSum').textContent='';$('#packNote').textContent=noGrid.length?'勾选的图纸都只有用量、没有格子，无法排版。':'请先在左侧勾选要排版的图纸。';$('#packSave').disabled=true;return}
  const{bins,skipped}=packRects(items,B,gap,rot);
@@ -1486,10 +1483,10 @@ function renderBom(){const a=S.albums.find(x=>x.id===curAlb);if(!a)return;const 
  {const all=Object.keys(a.items).filter(id=>S.projects.some(p=>p.id===id)).length,off=albOff(a),on=Object.keys(a.items).filter(id=>!off.has(id)&&S.projects.some(p=>p.id===id)).length;$('#bomSum').textContent=nC?`${on<all?`已选 ${on} / ${all} 张 · `:''}${fmt(T)} 颗 · ${nC} 色 · 约 ${fmtW(T*gp/1000)}`:''}$('#bomProg').innerHTML=nC?`<span class="m">备好啦 ${done} / ${nC}</span><div class="bar3" style="max-width:260px"><i style="width:${done/nC*100}%;--c:var(--mint)"></i></div>`:'';
  $('#bom tbody').innerHTML=L.map(([c,n])=>{const st=S.inv.stock[c]??500,o=openRows.has(c);
   return`<tr class="cl ${chk[c]?'done':''} ${o?'open':''}" data-c="${c}"><td><input type="checkbox" ${chk[c]?'checked':''} aria-label="${c} 备好啦"></td><td><div class="row" style="gap:8px"><svg class="i chev" viewBox="0 0 16 16">${ICON.chev}</svg>${sw(c)}<b class="m">${c}</b></div></td><td class="n m">${fmt(n)}</td><td class="n m">${fmtW(n*gp/1000)}</td><td class="n m ${st<n?'short':''}">${fmt(st)}</td></tr>`+
-  (o?by[c].sort((x,y)=>y.v-x.v).map(r=>`<tr class="tr"><td colspan="2">${esc(r.p.name)}${r.mult>1?` <span class="m">×${r.mult}</span>`:''}</td><td class="n m">${fmt(r.v)}</td><td class="n m">${fmtW(r.v*gp/1000)}</td><td></td></tr>`).join(''):'')}).join('')||`<tr><td colspan="5" class="lbl">${nC?'没找到这个色号':Object.keys(a.items).length?'左边还没勾选图纸哦，勾上就会算进来':'这个相册还空着，点「添加图纸」吧'}</td></tr>`;
+  (o?by[c].sort((x,y)=>y.v-x.v).map(r=>`<tr class="tr"><td colspan="2">${esc(r.p.name)}${r.mult>1?` <span class="m">×${r.mult}</span>`:''}</td><td class="n m">${fmt(r.v)}</td><td class="n m">${fmtW(r.v*gp/1000)}</td><td></td></tr>`).join(''):'')}).join('')||`<tr><td colspan="5" class="lbl">${nC?'没找到这个色号':Object.keys(a.items).length?'左侧尚未勾选图纸，勾选后即计入统计':'这个相册还空着，点「添加图纸」吧'}</td></tr>`;
  $$('#bom tr.cl').forEach(tr=>{const c=tr.dataset.c;tr.onclick=e=>{if(e.target.matches('input'))return;openRows.has(c)?openRows.delete(c):openRows.add(c);renderBom()};
   tr.querySelector('input').onchange=e=>{const m=S.prefs.checklist[a.id]=S.prefs.checklist[a.id]||{};if(e.target.checked)m[c]=true;else delete m[c];savePrefs();renderBom()}})}
-$$('#beadSize button').forEach(b=>b.onclick=()=>{S.prefs.beadSize=b.dataset.s;savePrefs();renderBom()});
+$$('#beadSize button').forEach(b=>b.onclick=()=>{S.prefs.beadSize=b.dataset.s;savePrefs();renderBom();if(R?.grid)drawOut()});
 $('#gPer').oninput=()=>{S.prefs.gPer[S.prefs.beadSize]=Math.max(0,+$('#gPer').value||0);savePrefs();renderBom()};
 $('#bomSort').onchange=renderBom;$('#bomFind').oninput=renderBom;
 function bomRows(){const a=S.albums.find(x=>x.id===curAlb),{tot}=albumCounts(a,true),gp=+S.prefs.gPer[S.prefs.beadSize]||0;return{a,gp,rows:Object.entries(tot).sort((x,y)=>order(x[0])-order(y[0]))}}
@@ -1532,7 +1529,7 @@ function renderOver(){const pf=S.prefs;$('#pack').value=S.inv.pack;$('#margin').
  const f=$('#filter').value,q=$('#find').value.trim().toUpperCase();
  const L=rows.filter(r=>(f==='all'||(f==='used'?r.nd>0:r.packs>0))&&(!q||r.c.includes(q))).sort(f==='all'?(a,b)=>order(a.c)-order(b.c):(a,b)=>a.left-b.left);
  $('#stab tbody').innerHTML=L.length?L.map(r=>{const pct=Math.min(100,r.st?r.nd/r.st*100:100);return`<tr data-c="${r.c}"><td><button class="gh sm" data-cd="${r.c}" title="查看 ${r.c} 详情">${sw(r.c)}<b class="m">${r.c}</b></button></td><td class="n"><input type="number" min="0" value="${r.st}" class="m" style="text-align:end" aria-label="${r.c} 当前库存"></td><td class="n m">${fmt(r.nd)}<div class="bar3 ${r.left<0?'x':''}" style="margin-inline-start:auto;max-width:120px"><i style="width:${pct}%"></i></div></td><td class="n m ${r.nd&&r.left<S.inv.keep?'short':'fine'}">${fmt(r.left)}</td><td class="n m">${r.packs?`<span class="short">${r.packs} 包</span>`:'<span class="mut">—</span>'}</td><td>${r.subs.map(s=>`<span class="row" style="display:inline-flex;gap:4px;margin-inline-end:8px">${sw(s)}<span class="m">${s}</span></span>`).join('')}</td></tr>`}).join(''):`<tr><td colspan="6" class="lbl">${f==='short'?'豆子都够用，暂时不用补 ✿':'没找到这个色号'}</td></tr>`;
- $$('#stab tbody input').forEach(i=>i.onchange=()=>{const c=i.closest('tr').dataset.c,o=S.inv.stock[c]??500,n=Math.max(0,+i.value|0);if(n!==o){addLog('adjust',{[c]:n-o},{note:'在库存页手动调整'});toast(`${c} 改成 ${fmt(n)} 颗啦，已记在「变动记录」里`,'ok')}renderOver()});
+ $$('#stab tbody input').forEach(i=>i.onchange=()=>{const c=i.closest('tr').dataset.c,o=S.inv.stock[c]??500,n=Math.max(0,+i.value|0);if(n!==o){addLog('adjust',{[c]:n-o},{note:'在库存页手动调整'});toast(`${c} 已调整为 ${fmt(n)} 颗，已记入「变动记录」`,'ok')}renderOver()});
  $$('#stab [data-cd]').forEach(b=>b.onclick=()=>colorDetail(b.dataset.cd))}
 $('#copylist').onclick=async()=>{const s=plan().filter(r=>r.packs).sort((a,b)=>order(a.c)-order(b.c));if(!s.length){toast('豆子都够用，暂时不用补');return}
  const t='要买的豆子（小舞 221 色）\n'+s.map(r=>`${r.c}\t${r.packs} 包（${r.packs*S.inv.pack} 颗）`).join('\n');try{await navigator.clipboard.writeText(t);toast(`补货清单已复制，共 ${s.length} 个色号`,'ok')}catch(e){fail('复制没成功，浏览器拦住了剪贴板',e)}};
@@ -1553,11 +1550,11 @@ function renderIn(){if(!$('#inDate').value)$('#inDate').value=todayStr();
  $$('#intab tbody tr[data-c]').forEach(tr=>{const c=tr.dataset.c;tr.querySelector('input').onchange=e=>{inItems[c]=Math.max(1,+e.target.value|0);renderIn()};tr.querySelector('button').onclick=()=>{delete inItems[c];renderIn()}});
  $('#inSum').textContent=ent.length?`共 ${ent.length} 个色号，${fmt(sumOf(inItems))} 颗`:''}
 $('#inParse').onclick=()=>{const{o,bad}=parseCounts($('#inPaste').value);for(const[c,n]of Object.entries(o))inItems[c]=(inItems[c]||0)+n;
- $('#inWarn').textContent=bad.length?`这些色号不在色板里，先跳过啦：${bad.join('、')}`:'';if(!Object.keys(o).length)toast('未识别到有效色号，请检查格式','warn');else $('#inPaste').value='';renderIn()};
+ $('#inWarn').textContent=bad.length?`以下色号不在色板中，已跳过：${bad.join('、')}`:'';if(!Object.keys(o).length)toast('未识别到有效色号，请检查格式','warn');else $('#inPaste').value='';renderIn()};
 $('#inPick').onclick=e=>openPicker(e.currentTarget,{allowH1:true},c=>{inItems[c]=inItems[c]||1000;renderIn();const i=$(`#intab tr[data-c="${c}"] input`);i?.focus();i?.select()});
 $('#inClear').onclick=()=>{inItems={};$('#inPaste').value='';$('#inWarn').textContent='';renderIn()};
-$('#inGo').onclick=()=>{if(!Object.keys(inItems).length){toast('先加几个买到的色号吧','warn');return}const n=sumOf(inItems),k=Object.keys(inItems).length;
- addLog('in',{...inItems},{date:$('#inDate').value||todayStr(),shop:$('#inShop').value.trim(),note:$('#inNote').value.trim()});inItems={};$('#inNote').value='';renderIn();Pet.set('happy',1600);toast(`记好啦！买了 ${k} 个色号，共 ${fmt(n)} 颗`,'ok')};
+$('#inGo').onclick=()=>{if(!Object.keys(inItems).length){toast('请先添加入库色号','warn');return}const n=sumOf(inItems),k=Object.keys(inItems).length;
+ addLog('in',{...inItems},{date:$('#inDate').value||todayStr(),shop:$('#inShop').value.trim(),note:$('#inNote').value.trim()});inItems={};$('#inNote').value='';renderIn();Pet.set('happy',1600);toast(`已入库 ${k} 个色号，共 ${fmt(n)} 颗`,'ok')};
 // 库存流水
 $('#logType').onchange=renderLog;$('#logFind').oninput=renderLog;
 function renderLog(){const t=$('#logType').value,q=$('#logFind').value.trim().toUpperCase();
@@ -1573,8 +1570,8 @@ $('#initBtn').onclick=()=>{$('#initDlg').hidden=false};$('#initN').onclick=()=>$
 $('#initList').onfocus=()=>{$$('[name=initM]')[1].checked=true};
 $('#initY').onclick=async()=>{const mode=$$('[name=initM]').find(r=>r.checked).value,items={};
  if(mode==='all'){const v=Math.max(0,+$('#initAll').value|0);for(const p of P)items[p.c]=v-(S.inv.stock[p.c]??500)}
- else{const{o,bad}=parseCounts($('#initList').value);if(!Object.keys(o).length){toast('未识别到有效色号，请检查格式','warn');return}for(const[c,v]of Object.entries(o))items[c]=v-(S.inv.stock[c]??500);if(bad.length)toast(`这些色号不在色板里，先跳过啦：${bad.join('、')}`,'warn')}
- $('#initDlg').hidden=true;const e=addLog('init',items,{note:mode==='all'?`每个色号都设成 ${fmt(+$('#initAll').value|0)} 颗`:'按清单设'});toast(`初始库存设好啦（改了 ${Object.keys(e.items).length} 个色号）`,'ok');renderStock()};
+ else{const{o,bad}=parseCounts($('#initList').value);if(!Object.keys(o).length){toast('未识别到有效色号，请检查格式','warn');return}for(const[c,v]of Object.entries(o))items[c]=v-(S.inv.stock[c]??500);if(bad.length)toast(`以下色号不在色板中，已跳过：${bad.join('、')}`,'warn')}
+ $('#initDlg').hidden=true;const e=addLog('init',items,{note:mode==='all'?`每个色号都设成 ${fmt(+$('#initAll').value|0)} 颗`:'按清单设'});toast(`初始库存已设置（更新 ${Object.keys(e.items).length} 个色号）`,'ok');renderStock()};
 
 /* ================= 拼豆模式 ================= */
 const PN={p:null,g:null,b:52,bi:0,mode:'color',sel:null,row:0,placed:null,zoom:1,t:0};
@@ -1582,10 +1579,10 @@ const b64e=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.ap
 const b64d=(s,n)=>{const u=new Uint8Array(Math.ceil(n/8));try{const t=atob(s);for(let i=0;i<Math.min(t.length,u.length);i++)u[i]=t.charCodeAt(i)}catch(e){}return u};
 const isP=k=>(PN.placed[k>>3]>>(k&7))&1,setP=(k,v)=>{if(v)PN.placed[k>>3]|=1<<(k&7);else PN.placed[k>>3]&=~(1<<(k&7))};
 const need=k=>{const v=PN.g[k];return v>=0&&!PN.ex.has(v)};
-async function openPin(p){try{const g=p._grid||await ST.loadGrid(p);if(!g){toast('这张图纸只有用量、没有格子，没法开拼哦','warn');return}p._grid=g;
+async function openPin(p){try{const g=p._grid||await ST.loadGrid(p);if(!g){toast('该图纸仅有用量清单，没有格子数据，无法进入拼豆模式','warn');return}p._grid=g;
  PN.p=p;PN.g=g;PN.ex=new Set((p.excl||[]).map(c=>IDX[c]));const st=p.pin||{};PN.b=+st.b||(p.cols<=52&&p.rows<=52?52:p.cols<=104&&p.rows<=104?104:52);
  PN.placed=st.placed?b64d(st.placed,g.length):new Uint8Array(Math.ceil(g.length/8));PN.bi=Math.min(+st.bi||0,boards().length-1);PN.doneSet=new Set(boards().map((B,i)=>{const s=boardStat(B);return s.t&&s.d===s.t?i+'@'+PN.b:null}).filter(Boolean));PN.mode=st.mode||'color';PN.sel=null;PN.row=0;PN.zoom=1;
- $('#pinName').textContent=p.name;$('#pinBoard').value=String(PN.b);$('#pin').hidden=false;document.body.style.overflow='hidden';Pet.set('happy',1500);pinAll()}catch(e){fail('打开拼豆模式失败',e)}}
+ $('#pinName').textContent=p.name;$('#pinBoard').value=String(PN.b);$('#pinMirror').checked=!!S.prefs.pinMirror;$('#pinWake').checked=!!S.prefs.pinWake;setTimeout(wakeOn,0);$('#pin').hidden=false;document.body.style.overflow='hidden';Pet.set('happy',1500);pinAll()}catch(e){fail('打开拼豆模式失败',e)}}
 function boards(){const p=PN.p,b=PN.b,nx=Math.ceil(p.cols/b),ny=Math.ceil(p.rows/b),L=[];for(let y=0;y<ny;y++)for(let x=0;x<nx;x++)L.push({x0:x*b,y0:y*b,w:Math.min(b,p.cols-x*b),h:Math.min(b,p.rows-y*b),bx:x,by:y,nx,ny});return L}
 function boardStat(B){let t=0,d=0;const W=PN.p.cols;for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(need(k)){t++;if(isP(k))d++}}return{t,d}}
 function bName(B){return B.nx*B.ny===1?'整张图':`第 ${B.by+1} 行第 ${B.bx+1} 块`}
@@ -1597,44 +1594,44 @@ function pinAll(){const L=boards();if(PN.bi>=L.length)PN.bi=0;
  $('#pinBoards').innerHTML=L.map((B,i)=>{const s=boardStat(B),pc=s.t?Math.round(s.d/s.t*100):100;return`<button data-i="${i}" aria-pressed="${i===PN.bi}" title="${bName(B)}"><span>${B.nx*B.ny===1?'整张':`${B.by+1}-${B.bx+1}`}</span><span class="m lbl">${pc}%</span><span class="bar3"><i style="width:${pc}%"></i></span></button>`}).join('');
  $$('#pinBoards button').forEach(b=>b.onclick=()=>{PN.bi=+b.dataset.i;PN.sel=null;PN.row=0;pinAll()});
  $$('#pinMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===PN.mode));$('#pinHint').textContent=PN.mode==='row'?'点击画布可切换到对应行，也支持键盘 ↑ / ↓ 换行；完成后点击左侧按钮标记本行。':'点击画布上的豆子可高亮对应颜色，拼好后点击右侧圆勾标记进度，自动保存。';pinSave();pinSide();pinDraw();
- {const s=boardStat(L[PN.bi]),ok=s.t&&s.d===s.t,bt=$('#pinBoardDone');bt.textContent=ok?'这块板已经拼好啦 ✓（点这里撤销）':(L.length>1?'这块板拼好啦！':'整张拼好啦！');bt.className=ok?'':'cta';bt.style.cssText='width:100%;margin-top:10px;justify-content:center'}}
+ {const s=boardStat(L[PN.bi]),ok=s.t&&s.d===s.t,bt=$('#pinBoardDone');bt.textContent=ok?'本板已完成 ✓（点击撤销）':(L.length>1?'这块板拼好啦！':'整张拼好啦！');bt.className=ok?'':'cta';bt.style.cssText='width:100%;margin-top:10px;justify-content:center'}}
 function pinSide(){const B=boards()[PN.bi],W=PN.p.cols,st=boardStat(B);
- $('#pinBoardName').textContent=bName(B);$('#pinBoardInfo').textContent=` · ${B.w}×${B.h} · 第 ${B.x0+1}–${B.x0+B.w} 列，第 ${B.y0+1}–${B.y0+B.h} 行 · 放了 ${st.d} / ${st.t}`;
+ $('#pinBoardName').textContent=bName(B);$('#pinBoardInfo').textContent=` · ${B.w}×${B.h} · 第 ${B.x0+1}–${B.x0+B.w} 列，第 ${B.y0+1}–${B.y0+B.h} 行 · 已完成 ${st.d} / ${st.t}`;
  if(PN.mode==='color'){const m=new Map();for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(!need(k))continue;const v=PN.g[k],o=m.get(v)||{t:0,d:0};o.t++;if(isP(k))o.d++;m.set(v,o)}
   const L=[...m].sort((a,b)=>(a[1].d===a[1].t)-(b[1].d===b[1].t)||b[1].t-a[1].t);
   const fin=L.filter(([,o])=>o.d===o.t).length;
-  $('#pinSide').innerHTML=`<p class="lbl" style="margin:0 0 8px">点色号看它在哪儿；拼好一个颜色，就点右边的圆勾 ✓</p><div class="lbl m" style="margin-bottom:6px">这块板拼好了 ${fin} / ${L.length} 个颜色</div><div class="pcl">${L.map(([v,o])=>{const ok=o.d===o.t;return`<div class="pcrow ${ok?'fin':''}"><button class="pcsel" data-v="${v}" aria-pressed="${PN.sel===v}" title="在图上高亮 ${P[v].c}">${sw(P[v].c)}<b class="m">${P[v].c}</b><span class="m cnt">${o.t} 颗${o.d&&!ok?` · 已拼 ${o.d}`:''}</span></button><button class="pchk" data-chk="${v}" aria-pressed="${ok}" title="${ok?'取消「拼好了」':'这个颜色拼好了'}" aria-label="${P[v].c} ${ok?'取消拼好':'拼好了'}">✓</button></div>`}).join('')}</div>${PN.sel!=null?`<div class="row" style="margin-top:10px"><button class="sm gh" id="pinClrSel">取消高亮，显示全部</button></div>`:''}`;
+  $('#pinSide').innerHTML=`<p class="lbl" style="margin:0 0 8px">点击色号可高亮其位置；完成一种颜色后点击右侧圆勾 ✓</p><div class="lbl m" style="margin-bottom:6px">本板已完成 ${fin} / ${L.length} 种颜色</div><div class="pcl">${L.map(([v,o])=>{const ok=o.d===o.t;return`<div class="pcrow ${ok?'fin':''}"><button class="pcsel" data-v="${v}" aria-pressed="${PN.sel===v}" title="在图上高亮 ${P[v].c}">${sw(P[v].c)}<b class="m">${P[v].c}</b><span class="m cnt">${o.t} 颗${o.d&&!ok?` · 已拼 ${o.d}`:''}</span></button><button class="pchk" data-chk="${v}" aria-pressed="${ok}" title="${ok?'取消完成':'标记该颜色完成'}" aria-label="${P[v].c} ${ok?'取消完成':'标记完成'}">✓</button></div>`}).join('')}</div>${PN.sel!=null?`<div class="row" style="margin-top:10px"><button class="sm gh" id="pinClrSel">取消高亮，显示全部</button></div>`:''}`;
   $$('.pcsel').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;PN.sel=PN.sel===v?null:v;pinSide();pinDraw()});
   $$('.pchk').forEach(b=>b.onclick=()=>{const v=+b.dataset.chk,on=b.getAttribute('aria-pressed')!=='true';for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(PN.g[k]===v&&need(k))setP(k,on)}if(on&&PN.sel===v)PN.sel=null;if(on){const r=b.getBoundingClientRect();confettiMini(r.left+r.width/2,r.top+r.height/2)}afterPin()});
   $('#pinClrSel')&&($('#pinClrSel').onclick=()=>{PN.sel=null;pinSide();pinDraw()})}
  else{const r=Math.min(PN.row,B.h-1),runs=[];let cur=null;for(let i=0;i<B.w;i++){const k=(B.y0+r)*W+B.x0+i,v=need(k)?PN.g[k]:-1;if(cur&&cur.v===v)cur.n++;else runs.push(cur={v,n:1})}
   let rd=0,rt=0;for(let i=0;i<B.w;i++){const k=(B.y0+r)*W+B.x0+i;if(need(k)){rt++;if(isP(k))rd++}}
   $('#pinSide').innerHTML=`<div class="row" style="flex-wrap:nowrap"><button class="sm ic" id="pinUp" title="上一行（↑）" ${r===0?'disabled':''}>↑</button><b class="m" style="flex:1;text-align:center">第 ${r+1} 行</b><button class="sm ic" id="pinDn" title="下一行（↓）" ${r>=B.h-1?'disabled':''}>↓</button></div><div class="lbl" style="text-align:center;margin-top:4px">本板共 ${B.h} 行 · 对应整张图纸第 ${B.y0+r+1} 行</div>
-   <p class="lbl" style="margin:10px 0 0">从左往右依次是：</p><div class="rowseq">${runs.map(x=>x.v<0?`<span class="lbl">空 ×${x.n}</span>`:`<span>${sw(P[x.v].c)}<b class="m">${P[x.v].c}</b> ×${x.n}</span>`).join('')}</div>
-   <div class="row"><span class="lbl m">这行放了 ${rd} / ${rt}</span><span class="sp"></span><button class="sm" id="pinRowDone">标记本行完成</button></div>`;
+   <p class="lbl" style="margin:10px 0 0">从左往右依次是${S.prefs.pinMirror?'（已镜像）':''}：</p><div class="rowseq">${(S.prefs.pinMirror?[...runs].reverse():runs).map(x=>x.v<0?`<span class="lbl">空 ×${x.n}</span>`:`<span>${sw(P[x.v].c)}<b class="m">${P[x.v].c}</b> ×${x.n}</span>`).join('')}</div>
+   <div class="row"><span class="lbl m">本行已完成 ${rd} / ${rt}</span><span class="sp"></span><button class="sm" id="pinRowDone">标记本行完成</button></div>`;
   $('#pinUp').onclick=()=>{PN.row=Math.max(0,r-1);pinSide();pinDraw()};$('#pinDn').onclick=()=>{PN.row=Math.min(B.h-1,r+1);pinSide();pinDraw()};
   $('#pinRowDone').onclick=()=>{for(let i=0;i<B.w;i++){const k=(B.y0+r)*W+B.x0+i;if(need(k))setP(k,1)}if(r<B.h-1)PN.row=r+1;afterPin()}}}
 const pinCv=$('#pinCv'),pctx=pinCv.getContext('2d');let pinCs=20,pinM=22;
-function pinDraw(){const B=boards()[PN.bi],W=PN.p.cols,maxW=Math.max(260,$('#pinStage').clientWidth-30),maxH=Math.max(300,innerHeight-260);
+function pinDraw(){const B=boards()[PN.bi],W=PN.p.cols,mir=!!S.prefs.pinMirror,CI=i=>mir?B.w-1-i:i,maxW=Math.max(260,$('#pinStage').clientWidth-30),maxH=Math.max(300,innerHeight-260);
  pinCs=Math.max(8,Math.min(48,Math.floor(Math.min((maxW-pinM)/B.w,(maxH-pinM)/B.h)*PN.zoom)));const w=pinM+B.w*pinCs,h=pinM+B.h*pinCs,dpr=w*h>5e6?1:Math.min(2,devicePixelRatio||1);
  pinCv.width=w*dpr;pinCv.height=h*dpr;pinCv.style.width=w+'px';pinCv.style.height=h+'px';const x=pctx;x.setTransform(dpr,0,0,dpr,0,0);
  x.fillStyle=cssv('--mat');x.fillRect(0,0,w,h);x.fillStyle=cssv('--t2');x.font=`700 ${Math.min(11,pinCs*.5)}px "Press Start 2P",sans-serif`;x.textAlign='center';x.textBaseline='middle';
- for(let i=0;i<B.w;i++){const n=B.x0+i+1;if(pinCs>=16||n%5===0||i===0)x.fillText(n,pinM+i*pinCs+pinCs/2,pinM/2)}
+ for(let i=0;i<B.w;i++){const n=B.x0+i+1;if(pinCs>=16||n%5===0||i===0)x.fillText(n,pinM+CI(i)*pinCs+pinCs/2,pinM/2)}
  for(let j=0;j<B.h;j++){const n=B.y0+j+1;if(pinCs>=16||n%5===0||j===0)x.fillText(n,pinM/2,pinM+j*pinCs+pinCs/2)}
  const rowMode=PN.mode==='row',r=Math.min(PN.row,B.h-1);
  if(rowMode){x.fillStyle=cssv('--pinkS');x.fillRect(pinM,pinM+r*pinCs,B.w*pinCs,pinCs)}
- for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i,v=PN.g[k],cx=pinM+i*pinCs+pinCs/2,cy=pinM+j*pinCs+pinCs/2;
+ for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i,v=PN.g[k],cx=pinM+CI(i)*pinCs+pinCs/2,cy=pinM+j*pinCs+pinCs/2;
   if(v<0){x.fillStyle=cssv('--gl');x.beginPath();x.arc(cx,cy,pinCs*.1,0,7);x.fill();continue}
   const focus=rowMode?j===r:(PN.sel==null||PN.sel===v),pl=isP(k),ex=PN.ex.has(v);
   x.globalAlpha=ex?.12:!focus?.16:pl?.4:1;x.fillStyle=P[v].h;if(roundBeads()){x.beginPath();x.arc(cx,cy,pinCs*.45,0,7);x.fill();
-  if(P[v].lab[0]>88||P[v].lab[0]<12){x.strokeStyle=cssv('--rim');x.lineWidth=1;x.stroke()}}else x.fillRect(pinM+i*pinCs,pinM+j*pinCs,pinCs,pinCs);
+  if(P[v].lab[0]>88||P[v].lab[0]<12){x.strokeStyle=cssv('--rim');x.lineWidth=1;x.stroke()}}else x.fillRect(pinM+CI(i)*pinCs,pinM+j*pinCs,pinCs,pinCs);
   if(focus&&!pl&&!ex&&pinCs>=18){x.globalAlpha=1;x.fillStyle=P[v].lab[0]>58?'#2a2026':'#fff';x.font=`700 ${Math.floor(pinCs*.32)}px "Press Start 2P",sans-serif`;x.fillText(P[v].c,cx,cy+.5)}
   if(pl&&focus){x.globalAlpha=1;x.strokeStyle=P[v].lab[0]>58?'#2a2026':'#ffffff';x.lineWidth=Math.max(1.5,pinCs*.09);x.beginPath();x.moveTo(cx-pinCs*.18,cy);x.lineTo(cx-pinCs*.04,cy+pinCs*.14);x.lineTo(cx+pinCs*.2,cy-pinCs*.14);x.stroke()}}
- x.globalAlpha=1;const line=(ev,c,wd)=>{x.strokeStyle=c;x.lineWidth=wd;x.beginPath();for(let i=1;i<B.w;i++)if((B.x0+i)%ev===0){const X=Math.round(pinM+i*pinCs)+.5;x.moveTo(X,pinM);x.lineTo(X,pinM+B.h*pinCs)}for(let j=1;j<B.h;j++)if((B.y0+j)%ev===0){const Y=Math.round(pinM+j*pinCs)+.5;x.moveTo(pinM,Y);x.lineTo(pinM+B.w*pinCs,Y)}x.stroke()};
+ x.globalAlpha=1;const line=(ev,c,wd)=>{x.strokeStyle=c;x.lineWidth=wd;x.beginPath();for(let i=1;i<B.w;i++)if((B.x0+i)%ev===0){const X=Math.round(pinM+(mir?B.w-i:i)*pinCs)+.5;x.moveTo(X,pinM);x.lineTo(X,pinM+B.h*pinCs)}for(let j=1;j<B.h;j++)if((B.y0+j)%ev===0){const Y=Math.round(pinM+j*pinCs)+.5;x.moveTo(pinM,Y);x.lineTo(pinM+B.w*pinCs,Y)}x.stroke()};
  if(!roundBeads())line(1,'rgba(0,0,0,.13)',1);line(5,cssv('--g5'),1);line(10,cssv('--g10'),pinCs>=14?2:1);x.strokeStyle=cssv('--bd2');x.lineWidth=1.5;x.strokeRect(pinM+.5,pinM+.5,B.w*pinCs-1,B.h*pinCs-1)}
 function checkBoard(){const B=boards()[PN.bi],s=boardStat(B),k=PN.bi+'@'+PN.b;if(s.t&&s.d===s.t&&!PN.doneSet.has(k)){PN.doneSet.add(k);return true}if(s.d<s.t)PN.doneSet.delete(k);return false}
 function afterPin(){const nb=checkBoard();const{t,d}=pinSave();pinAll();const all=t&&d===t&&PN.p.status!=='done';if(nb||all){confetti();if(!all){Pet.set('love',1800);petHearts(true);toast(boards().length>1?'这块板拼好啦！':'全部拼完啦！','ok')}}if(all){Pet.set('love',2500);petHearts(true);setTimeout(async()=>{const pp=PN.p;if(await ask('全部拼完啦！','太厉害啦！要把它记成「拼好啦」吗？可以顺便记下日期、用时，再从库存扣掉用掉的豆子。','确认完成')){closePin();markDone(pp)}},250)}}
-pinCv.onclick=e=>{const r=pinCv.getBoundingClientRect(),B=boards()[PN.bi],i=Math.floor((e.clientX-r.left-pinM)/pinCs),j=Math.floor((e.clientY-r.top-pinM)/pinCs);if(i<0||j<0||i>=B.w||j>=B.h)return;
+pinCv.onclick=e=>{const r=pinCv.getBoundingClientRect(),B=boards()[PN.bi],i0=Math.floor((e.clientX-r.left-pinM)/pinCs),i=S.prefs.pinMirror&&i0>=0&&i0<B.w?B.w-1-i0:i0,j=Math.floor((e.clientY-r.top-pinM)/pinCs);if(i<0||j<0||i>=B.w||j>=B.h)return;
  const k=(B.y0+j)*PN.p.cols+B.x0+i;if(!need(k))return;const v=PN.g[k];
  if(PN.mode==='color'){PN.sel=PN.sel===v?null:v;pinSide();pinDraw();const el=$(`.pcsel[data-v="${v}"]`);el?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  PN.row=j;pinSide();pinDraw()};
@@ -1642,14 +1639,21 @@ $$('#pinMode button').forEach(b=>b.onclick=()=>{PN.mode=b.dataset.pm;pinAll()});
 $('#pinBoardDone').onclick=async()=>{const B=boards()[PN.bi],s=boardStat(B),ok=s.t&&s.d===s.t,W=PN.p.cols;if(ok&&!await ask('撤销这块板的进度？','这块板上的颜色会全部变回没拼。','撤销'))return;for(let j=0;j<B.h;j++)for(let i=0;i<B.w;i++){const k=(B.y0+j)*W+B.x0+i;if(need(k))setP(k,!ok)}afterPin()};
 $('#pinBoard').onchange=()=>{PN.b=+$('#pinBoard').value;PN.bi=0;PN.row=0;PN.sel=null;pinAll()};
 $('#pinZIn').onclick=()=>{PN.zoom=Math.min(4,PN.zoom*1.3);pinDraw()};$('#pinZOut').onclick=()=>{PN.zoom=Math.max(.4,PN.zoom/1.3);pinDraw()};$('#pinZFit').onclick=()=>{PN.zoom=1;pinDraw()};
-function closePin(){if(!PN.p)return;clearTimeout(PN.t);saveProj(PN.p);$('#pin').hidden=true;document.body.style.overflow='';PN.p=null;if(!$('#t-library').hidden)renderLibrary()}
+// 左右镜像 / 保持常亮
+$('#pinMirror').onchange=e=>{S.prefs.pinMirror=e.target.checked;savePrefs();if(PN.p){pinSide();pinDraw()}};
+let wakeLk=null;const wakeOK='wakeLock' in navigator;$('#pinWakeW').hidden=!wakeOK;
+async function wakeOn(){if(!wakeOK||!PN.p||!$('#pinWake').checked||document.visibilityState!=='visible')return;try{wakeLk=await navigator.wakeLock.request('screen');wakeLk.addEventListener('release',()=>{wakeLk=null})}catch(e){$('#pinWake').checked=false;toast('当前浏览器无法保持常亮','warn')}}
+function wakeOff(){try{wakeLk?.release()}catch(e){}wakeLk=null}
+$('#pinWake').onchange=e=>{S.prefs.pinWake=e.target.checked;savePrefs();e.target.checked?wakeOn():wakeOff()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PN.p&&$('#pinWake').checked&&!wakeLk)wakeOn()});
+function closePin(){if(!PN.p)return;wakeOff();clearTimeout(PN.t);saveProj(PN.p);$('#pin').hidden=true;document.body.style.overflow='';PN.p=null;if(!$('#t-library').hidden)renderLibrary()}
 $('#pinX').onclick=closePin;
 addEventListener('keydown',e=>{if($('#pin').hidden||e.target.matches('input,textarea,select'))return;if(e.key==='Escape'&&$('#dlg').hidden)closePin();
  if(PN.mode==='row'){if(e.key==='ArrowDown'){e.preventDefault();PN.row=Math.min(boards()[PN.bi].h-1,PN.row+1);pinSide();pinDraw()}if(e.key==='ArrowUp'){e.preventDefault();PN.row=Math.max(0,PN.row-1);pinSide();pinDraw()}}});
 addEventListener('resize',()=>{if(!$('#pin').hidden)pinDraw()});
 
 /* ================= 备份与恢复（.json 文件） ================= */
-$('#bkBtn').onclick=()=>{$('#bkInfo').textContent=ST===Cloud?'数据存在你的 Claude 账号里，换设备也在。':ST===Local?'数据存在这个浏览器里。换浏览器或清理网站数据前，记得先导出备份哦。':'现在没办法长期保存，关掉页面数据就没了，快导出备份吧！';$('#bk').hidden=false};
+$('#bkBtn').onclick=()=>{$('#bkInfo').textContent=ST===Cloud?'数据存在你的 Claude 账号里，换设备也在。':ST===Local?'数据保存在当前浏览器中。更换浏览器或清除网站数据前，请先导出备份。':'当前无法长期保存数据，关闭页面后数据将丢失，请尽快导出备份。';$('#bk').hidden=false};
 $('#bkClose').onclick=()=>$('#bk').hidden=true;
 $('#bkExp').onclick=async()=>{$('#bkExp').disabled=true;try{const projects=[];
   for(const p of S.projects){const d=docOf(p);delete d.gridAsset;const g=p._grid||await ST.loadGrid(p).catch(()=>null);if(g)d.grid=rle(g);if(p.ref){const b=await ST.getBlob(p.ref).catch(()=>null);d.ref=b?{kind:'data',url:await blobToDataURL(b)}:null}projects.push(d)}
@@ -1660,7 +1664,7 @@ $('#bkImpBtn').onclick=()=>$('#bkImp').click();
 $('#bkImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;
  try{o=JSON.parse(await f.text())}catch(err){fail('备份文件无法解析',err);return}
  const projs=o.projects,albs=o.albums||[],inv=o.inventory||o.inv;if(!Array.isArray(projs)||!inv){toast('这好像不是拼拼豆豆子的备份文件','bad');return}
- if(!await ask('用这份备份恢复？',`这份备份里有 ${projs.length} 张图纸、${albs.length} 个相册和 ${(o.log||[]).length} 条库存记录。现在的数据会被全部替换掉哦。`,'替换并恢复'))return;
+ if(!await ask('用这份备份恢复？',`这份备份里有 ${projs.length} 张图纸、${albs.length} 个相册和 ${(o.log||[]).length} 条库存记录。当前数据将被全部替换。`,'替换并恢复'))return;
  $('#bk').hidden=true;toast('正在恢复…');
  try{for(const p of S.projects)if(p.ref)await ST.delBlob(p.ref).catch(()=>{});await ST.clearAll();
   S.projects=[];for(const raw of projs){const p=cleanProject({...raw});if(!p)continue;if(p.grid&&p.cols&&p.rows){p._grid=unrle(p.grid,p.cols*p.rows);p._gridDirty=true;delete p.grid}delete p.gridAsset;
@@ -1670,7 +1674,7 @@ $('#bkImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
   S.inv={...S.inv,...inv,stock:{...S.inv.stock,...(inv.stock||{})}};await ST.putInv(S.inv);
   S.log=(o.log||[]).filter(e=>e&&e.id&&e.items);for(const e of S.log)await ST.putLog(e);
   if(o.prefs){S.prefs={...S.prefs,...o.prefs,gPer:{...S.prefs.gPer,...(o.prefs.gPer||{})}};await ST.putPrefs(S.prefs)}
-  applyPrefs();renderAll();toast(`恢复好啦，共 ${S.projects.length} 张图纸`,'ok')}catch(err){fail('恢复过程中出错',err)}};
+  applyPrefs();renderAll();toast(`已恢复 ${S.projects.length} 张图纸`,'ok')}catch(err){fail('恢复过程中出错',err)}};
 
 /* ================= 小互动：摸摸豆豆、拼豆彩纸 ================= */
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
